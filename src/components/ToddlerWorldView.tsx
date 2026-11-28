@@ -866,11 +866,11 @@ export function ToddlerWorldView({
         <div className="max-w-7xl mx-auto relative z-10" data-testid="wonder-home-header">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-              <div className="wonder-home-teddy w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shadow-lg ring-2 ring-white border border-white flex-shrink-0 animate-float-gentle">
-                <img src={HOME_ART.teddy} alt="" width={48} height={48} decoding="async" />
+              <div className="wonder-home-teddy w-16 h-16 sm:w-20 sm:h-20 rounded-3xl flex items-center justify-center shadow-lg ring-2 ring-white border border-white flex-shrink-0 animate-float-gentle">
+                <img src={HOME_ART.teddy} alt="" width={80} height={80} decoding="async" />
               </div>
               <div className="min-w-0">
-                <p className={`text-[10px] font-black uppercase tracking-wider ${
+                <p className={`text-xs font-black uppercase tracking-wider ${
                   isMeadow ? "text-amber-800" : "text-amber-300"
                 }`}>
                   Ages 2–5
@@ -880,7 +880,7 @@ export function ToddlerWorldView({
                 }`}>
                   Toddler Wonderland
                 </h1>
-                <p className={`text-[11px] font-bold leading-tight ${
+                <p className={`text-[13px] font-bold leading-tight ${
                   isMeadow ? "text-slate-700" : "text-white/80"
                 }`}>
                   Play inside. Every land is a new place.
@@ -955,7 +955,7 @@ export function ToddlerWorldView({
       />
 
       <div className="wonder-home-stage flex-1 flex flex-col w-full">
-      <div className="wonder-home-playroom flex-1 flex items-end px-3 sm:px-4 pt-1 pb-1">
+      <div className="wonder-home-playroom flex-1 flex items-center justify-center px-3 sm:px-4 pt-1 pb-3">
         <ToddlerSpaceNav activeTab={null} onSelect={enterDestination} isMeadow={isMeadow} />
       </div>
 

@@ -249,7 +249,7 @@
  * Toddler Wonderland identity: clay surfaces, illustrated places, full brand.
  */
 .wonder-brand-title {
-  font-size: clamp(1.35rem, 5.2vw, 2.15rem);
+  font-size: clamp(1.6rem, 6.4vw, 2.6rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
   overflow: visible;
@@ -522,6 +522,7 @@
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
+  overflow-x: clip;
 }
 .wonder-home-tray {
   width: 100%;
@@ -583,6 +584,7 @@
   max-width: 72rem;
   width: 100%;
   margin: 0 auto 0.2rem;
+  padding-inline: clamp(0.9rem, 4vw, 1.75rem);
 }
 @media (min-width: 1024px) {
   .wonder-launcher-wrap {
@@ -832,6 +834,40 @@
   .wonder-launch-icon--hero {
     width: 8rem;
     height: 8rem;
+  }
+}
+@media (orientation: portrait) and (max-width: 639px) {
+  .wonder-launcher--playroom .wonder-launch-tile {
+    flex-basis: 22.5%;
+    max-width: 7.4rem;
+  }
+  .wonder-picture-card:nth-child(4n + 1) {
+    --toy-rot: -7deg;
+  }
+  .wonder-picture-card:nth-child(4n) {
+    --toy-rot: 7deg;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .wonder-home-teddy {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .wonder-brand-title {
+    font-size: clamp(1.15rem, 4.2vw, 1.7rem);
+  }
+  .wonder-launcher--playroom .wonder-launch-tile {
+    flex-basis: 11.5%;
+  }
+  .wonder-launch-tile {
+    min-height: 6.5rem;
+  }
+  .wonder-launch-icon--hero {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  .wonder-turn-hint {
+    display: none;
   }
 }
 
