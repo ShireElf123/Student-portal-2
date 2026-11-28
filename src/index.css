@@ -836,16 +836,27 @@
     height: 8rem;
   }
 }
-@media (orientation: portrait) and (max-width: 639px) {
+@media (max-width: 639px) and (orientation: portrait) {
+  .wonder-launcher-wrap {
+    padding-inline: 0.5rem;
+  }
+  .wonder-launcher {
+    gap: 0.8rem 0.3rem;
+  }
   .wonder-launcher--playroom .wonder-launch-tile {
-    flex-basis: 22.5%;
-    max-width: 7.4rem;
+    flex-basis: 24.5%;
+    max-width: 8.25rem;
+    min-height: 8.5rem;
   }
-  .wonder-picture-card:nth-child(4n + 1) {
-    --toy-rot: -7deg;
+  .wonder-launch-icon--hero {
+    width: 5rem;
+    height: 5rem;
   }
-  .wonder-picture-card:nth-child(4n) {
-    --toy-rot: 7deg;
+  .wonder-picture-card[data-place]:nth-child(4n + 1) {
+    --toy-rot: -5deg;
+  }
+  .wonder-picture-card[data-place]:nth-child(4n) {
+    --toy-rot: 5deg;
   }
 }
 @media (orientation: landscape) and (max-height: 520px) {
