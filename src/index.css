@@ -1728,3 +1728,13 @@
   border: 4px solid var(--place-rim);
   border-radius: 1.5rem;
 }
+
+/* Night mode: placeClass is replaced by wonder-place-night; keep dest rims via shell testid */
+.wonder-place[data-testid="wonder-destination-worlds"] { --place-rim: #7dd3fc; }
+.wonder-place[data-testid="wonder-destination-books"] { --place-rim: #fbbf24; }
+.wonder-place[data-testid="wonder-destination-games"] { --place-rim: #2dd4bf; }
+.wonder-place[data-testid="wonder-destination-focus"] { --place-rim: #5eead4; }
+.wonder-place[data-testid="wonder-destination-playhouse"] { --place-rim: #e879f9; }
+.wonder-place[data-testid="wonder-destination-phonics"] { --place-rim: #fb7185; }
+.wonder-place[data-testid="wonder-destination-counting"] { --place-rim: #818cf8; }
+.wonder-place[data-testid="wonder-destination-avatar-studio"] { --place-rim: #f9a8d4; }
