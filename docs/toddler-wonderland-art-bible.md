@@ -7,7 +7,7 @@ The experience is an **illustrated world the interface lives inside** — not pi
 ## Character language
 
 - **Brand teddy** (home mark): honey-brown polymer-clay fur, round head a little larger than the body, cream muzzle, peach inner ears, small stitched smile, glossy dark eyes with a white catchlight. Short round limbs. Cream belly patch. Greeting pose (one paw raised) is the home mark.
-- **Buddy / Pip**: keep the existing customisable SVG companion. Default is a round pink monster, one eye, explorer hat. Do not replace Pip with a fox, robot, or new species. Idle bob + occasional blink. Do not generate a different-looking Pip per destination.
+- **Buddy / Pip**: the primary mascot is a **sculpted purple clay cyclops** with a large eye, explorer hat, and gold bowtie. Default colour is grape-violet (`#7c3aed`), not pink. Home and large sizes use the original transparent clay portrait (`/cast/pip-clay.png`). The customisable SVG companion stays for hats, colours, and archetypes — same species, richer clay lighting. Idle bob + occasional blink. Do not replace Pip with a fox, robot, or new species. Do not generate a different-looking Pip per destination.
 - Proportions: toddler-toy (about 1.2 head-to-body). Eyes sit low on the face.
 - Lighting: soft key from the **upper left**. Warm cream highlights, cool-green bounce in shadow.
 - Outline: none, or a hairline darker-than-local-color edge. No thick cartoon ink.
@@ -55,8 +55,14 @@ Do not impose one accent everywhere. Do not restyle Games or Playhouse meadows t
 
 ## Motion
 
-Idle only: slow cloud drift, gentle teddy bob, Pip blink, one butterfly, tree stays still. Honour `prefers-reduced-motion`. Never animate everything at once.
+Idle only: slow cloud drift, gentle teddy bob, Pip blink / breathe, a few meadow blooms swaying, one butterfly, tree stays still. Honour `prefers-reduced-motion`. Never animate everything at once.
+
+## How to make things (Phase 6)
+
+- **CSS**: clay lighting, contact shadows, letter-blocks, meadow blooms, play-card highlights, restrained motion.
+- **SVG**: customisable Pip parts, ClayMark tokens, meadow sparkles.
+- **Generated artwork**: only where sculpture needs photographic clay detail (default Pip portrait). Do not wallpaper destinations with unrelated AI plates.
 
 ## Preserve
 
-Worlds atlas covers, Games arcade stills, Playhouse posters, book covers/spreads, Buddy SVG, eight-tile launcher, star jar / stickers / quests, Toddler Wonderland name, teddy mark.
+Worlds atlas covers, Games arcade stills, Playhouse posters, book covers/spreads, Buddy customiser engine, eight-tile launcher, cream picture-cards, star jar / stickers / quests, Toddler Wonderland name, teddy mark, Safari photographs when `artSrc` is set.

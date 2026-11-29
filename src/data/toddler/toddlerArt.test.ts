@@ -54,5 +54,6 @@ describe("Toddler Wonderland illustrated art", () => {
     expect(fs.existsSync(publicPath(CHARACTER_ART.fox))).toBe(true);
     expect(fs.existsSync(publicPath(CHARACTER_ART.littleBear))).toBe(true);
     expect(fs.existsSync(publicPath(CHARACTER_ART.teddy))).toBe(true);
+    expect(fs.existsSync(publicPath(CHARACTER_ART.pip))).toBe(true);
   });
 });

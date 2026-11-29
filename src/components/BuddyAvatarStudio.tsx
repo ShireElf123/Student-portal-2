@@ -96,7 +96,7 @@ export function BuddyAvatarStudio({ onDone, onBack }: BuddyAvatarStudioProps) {
     id: "buddy-1",
     name: "Pip",
     archetype: "monster",
-    color: "pink",
+    color: "purple",
     eyeStyle: "cyclops",
     hat: "explorer",
     accessory: "bowtie",

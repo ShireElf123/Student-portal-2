@@ -18,7 +18,7 @@ export const DEFAULT_BUDDY: BuddyCompanionConfig = {
   id: "buddy-pip",
   name: "Pip",
   archetype: "monster",
-  color: "pink",
+  color: "purple",
   eyeStyle: "cyclops",
   hat: "explorer",
   accessory: "bowtie",

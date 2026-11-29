@@ -1,6 +1,7 @@
-import React from "react";
-import { motion } from "motion/react";
+import React, { useId } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { BuddyCompanionConfig, BuddyColor } from "../types";
+import { CHARACTER_ART } from "../data/toddler/toddlerArt";
 
 interface BuddyCompanionBadgeProps {
   buddy?: BuddyCompanionConfig;
@@ -10,14 +11,23 @@ interface BuddyCompanionBadgeProps {
   onClick?: () => void;
 }
 
-const COLOR_MAP: Record<BuddyColor, { body: string; dark: string; light: string; glow: string }> = {
-  pink: { body: "#ec4899", dark: "#be185d", light: "#f472b6", glow: "rgba(236,72,153,0.35)" },
-  blue: { body: "#0ea5e9", dark: "#0369a1", light: "#38bdf8", glow: "rgba(14,165,233,0.35)" },
-  lime: { body: "#84cc16", dark: "#4d7c0f", light: "#a3e635", glow: "rgba(132,204,22,0.35)" },
-  amber: { body: "#f59e0b", dark: "#b45309", light: "#fbbf24", glow: "rgba(245,158,11,0.35)" },
-  purple: { body: "#a855f7", dark: "#7e22ce", light: "#c084fc", glow: "rgba(168,85,247,0.35)" },
-  coral: { body: "#f97316", dark: "#c2410c", light: "#fb923c", glow: "rgba(249,115,22,0.35)" },
+const COLOR_MAP: Record<BuddyColor, { body: string; dark: string; light: string; glow: string; mid: string }> = {
+  pink: { body: "#ec4899", dark: "#9d174d", light: "#fbcfe8", mid: "#f472b6", glow: "rgba(236,72,153,0.32)" },
+  blue: { body: "#0ea5e9", dark: "#075985", light: "#bae6fd", mid: "#38bdf8", glow: "rgba(14,165,233,0.32)" },
+  lime: { body: "#65a30d", dark: "#3f6212", light: "#d9f99d", mid: "#84cc16", glow: "rgba(132,204,22,0.32)" },
+  amber: { body: "#d97706", dark: "#92400e", light: "#fde68a", mid: "#fbbf24", glow: "rgba(245,158,11,0.32)" },
+  purple: { body: "#7c3aed", dark: "#4c1d95", light: "#ddd6fe", mid: "#a78bfa", glow: "rgba(109,40,217,0.38)" },
+  coral: { body: "#ea580c", dark: "#9a3412", light: "#fed7aa", mid: "#fb923c", glow: "rgba(249,115,22,0.32)" },
 };
+
+function isSculptedPip(buddy: BuddyCompanionConfig) {
+  return (
+    buddy.archetype === "monster" &&
+    buddy.color === "purple" &&
+    buddy.eyeStyle === "cyclops" &&
+    buddy.hat === "explorer"
+  );
+}
 
 export function BuddyCompanionBadge({
   buddy,
@@ -30,14 +40,17 @@ export function BuddyCompanionBadge({
     id: "default",
     name: "Pip",
     archetype: "monster",
-    color: "pink",
+    color: "purple",
     eyeStyle: "cyclops",
     hat: "explorer",
     accessory: "bowtie",
     catchphrase: "Ready for adventure!",
   };
 
-  const colors = COLOR_MAP[current.color] || COLOR_MAP.pink;
+  const colors = COLOR_MAP[current.color] || COLOR_MAP.purple;
+  const reduceMotion = useReducedMotion();
+  const uid = useId().replace(/:/g, "");
+  const bob = animated && !reduceMotion;
 
   const sizePx = {
     sm: 40,
@@ -46,42 +59,47 @@ export function BuddyCompanionBadge({
     xl: 200,
   }[size];
 
-  return (
+  const frame = (
     <motion.div
-      whileHover={onClick ? { scale: 1.08, rotate: [0, -3, 3, 0] } : undefined}
+      data-testid="wonder-pip"
+      data-pip-size={size}
+      whileHover={onClick && !reduceMotion ? { scale: 1.08 } : undefined}
       whileTap={onClick ? { scale: 0.95 } : undefined}
       onClick={onClick}
       className={`relative select-none flex items-center justify-center ${
         onClick ? "cursor-pointer" : ""
       } ${className}`}
       style={{ width: sizePx, height: sizePx }}
+      animate={bob ? { y: [0, -3, 0] } : undefined}
+      transition={bob ? { repeat: Infinity, duration: 3.4, ease: "easeInOut" } : undefined}
     >
-      <motion.svg
+      {isSculptedPip(current) ? (
+        <img
+          src={CHARACTER_ART.pip}
+          alt=""
+          width={sizePx}
+          height={sizePx}
+          decoding="async"
+          className="w-full h-full object-contain pointer-events-none"
+        />
+      ) : (
+      <svg
         viewBox="0 0 100 100"
-        className="w-full h-full drop-shadow-md overflow-visible"
-        animate={
-          animated
-            ? {
-                y: [0, -3, 0],
-                rotate: [0, 1, -1, 0],
-              }
-            : undefined
-        }
-        transition={{
-          repeat: Infinity,
-          duration: 3.2,
-          ease: "easeInOut",
-        }}
+        className="w-full h-full overflow-visible"
+        aria-hidden
       >
         <defs>
-          <linearGradient id={`grad-${current.color}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <radialGradient id={`clay-${uid}`} cx="32%" cy="26%" r="78%">
             <stop offset="0%" stopColor={colors.light} />
+            <stop offset="42%" stopColor={colors.mid} />
             <stop offset="100%" stopColor={colors.body} />
-          </linearGradient>
-          <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="4" stdDeviation="3" floodColor={colors.dark} floodOpacity="0.3" />
-          </filter>
+          </radialGradient>
+          <radialGradient id={`spec-${uid}`} cx="30%" cy="22%" r="55%">
+            <stop offset="0%" stopColor="#fffdf7" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#fffdf7" stopOpacity="0" />
+          </radialGradient>
         </defs>
+        <ellipse cx="50" cy="94" rx="22" ry="5" fill="rgba(15,23,42,0.18)" />
 
         {/* ACCESSORY: CAPE (BEHIND) */}
         {current.accessory === "cape" && (
@@ -95,30 +113,26 @@ export function BuddyCompanionBadge({
 
         {/* BODY SHAPES PER ARCHETYPE */}
         {current.archetype === "monster" && (
-          <g filter="url(#softGlow)">
-            {/* Monster Horns / Ear Tufts */}
-            <path d="M 22 30 Q 15 15 28 22 Z" fill={colors.dark} />
-            <path d="M 78 30 Q 85 15 72 22 Z" fill={colors.dark} />
-            {/* Main Rounded Pear Body */}
-            <ellipse cx="50" cy="58" rx="36" ry="34" fill={`url(#grad-${current.color})`} />
-            {/* Belly highlight */}
-            <ellipse cx="50" cy="65" rx="20" ry="17" fill="white" opacity="0.25" />
-            {/* Cute Little Feet */}
-            <ellipse cx="36" cy="90" rx="9" ry="6" fill={colors.dark} />
-            <ellipse cx="64" cy="90" rx="9" ry="6" fill={colors.dark} />
-            {/* Little Hands */}
-            <ellipse cx="15" cy="62" rx="6" ry="8" fill={colors.dark} transform="rotate(15 15 62)" />
-            <ellipse cx="85" cy="62" rx="6" ry="8" fill={colors.dark} transform="rotate(-15 85 62)" />
+          <g>
+            <path d="M24 34 Q16 16 30 24 Z" fill={colors.dark} />
+            <path d="M76 34 Q84 16 70 24 Z" fill={colors.dark} />
+            <ellipse cx="50" cy="58" rx="34" ry="32" fill={`url(#clay-${uid})`} />
+            <ellipse cx="40" cy="48" rx="16" ry="12" fill={`url(#spec-${uid})`} />
+            <ellipse cx="50" cy="68" rx="16" ry="12" fill={colors.light} opacity="0.18" />
+            <ellipse cx="36" cy="88" rx="8" ry="5.5" fill={colors.dark} />
+            <ellipse cx="64" cy="88" rx="8" ry="5.5" fill={colors.dark} />
+            <ellipse cx="16" cy="62" rx="6" ry="8" fill={colors.dark} transform="rotate(12 16 62)" />
+            <ellipse cx="84" cy="62" rx="6" ry="8" fill={colors.dark} transform="rotate(-12 84 62)" />
           </g>
         )}
 
         {current.archetype === "alien" && (
-          <g filter="url(#softGlow)">
+          <g>
             {/* Antenna with glowing orb */}
             <path d="M 50 28 L 50 12" stroke={colors.dark} strokeWidth="3" strokeLinecap="round" />
             <circle cx="50" cy="10" r="5" fill="#38bdf8" stroke="white" strokeWidth="1.5" />
             {/* Tear-drop Alien Head */}
-            <ellipse cx="50" cy="55" rx="35" ry="32" fill={`url(#grad-${current.color})`} />
+            <ellipse cx="50" cy="55" rx="35" ry="32" fill={`url(#clay-${uid})`} />
             <path d="M 30 75 Q 50 88 70 75 Q 50 92 30 75" fill={colors.dark} opacity="0.4" />
             {/* Floating saucer rim or little feet */}
             <ellipse cx="50" cy="85" rx="26" ry="6" fill="#0284c7" opacity="0.8" />
@@ -126,28 +140,28 @@ export function BuddyCompanionBadge({
         )}
 
         {current.archetype === "robot" && (
-          <g filter="url(#softGlow)">
+          <g>
             {/* Antenna & Ear bolts */}
             <rect x="47" y="14" width="6" height="12" fill="#64748b" />
             <circle cx="50" cy="12" r="4" fill="#ef4444" />
             <rect x="12" y="44" width="6" height="12" rx="2" fill="#94a3b8" />
             <rect x="82" y="44" width="6" height="12" rx="2" fill="#94a3b8" />
             {/* Squircle Robotic Head */}
-            <rect x="18" y="26" width="64" height="58" rx="16" fill={`url(#grad-${current.color})`} stroke={colors.dark} strokeWidth="2" />
+            <rect x="18" y="26" width="64" height="58" rx="16" fill={`url(#clay-${uid})`} stroke={colors.dark} strokeWidth="2" />
             {/* Screen border */}
             <rect x="25" y="34" width="50" height="42" rx="10" fill="#0f172a" />
           </g>
         )}
 
         {current.archetype === "forest-bunny" && (
-          <g filter="url(#softGlow)">
+          <g>
             {/* Long Floppy Bunny Ears */}
-            <ellipse cx="32" cy="22" rx="8" ry="18" fill={`url(#grad-${current.color})`} transform="rotate(-12 32 22)" />
+            <ellipse cx="32" cy="22" rx="8" ry="18" fill={`url(#clay-${uid})`} transform="rotate(-12 32 22)" />
             <ellipse cx="32" cy="23" rx="4" ry="12" fill="#fbcfe8" transform="rotate(-12 32 23)" />
-            <ellipse cx="68" cy="22" rx="8" ry="18" fill={`url(#grad-${current.color})`} transform="rotate(12 68 22)" />
+            <ellipse cx="68" cy="22" rx="8" ry="18" fill={`url(#clay-${uid})`} transform="rotate(12 68 22)" />
             <ellipse cx="68" cy="23" rx="4" ry="12" fill="#fbcfe8" transform="rotate(12 68 23)" />
             {/* Round Chubby Bunny Face */}
-            <ellipse cx="50" cy="60" rx="35" ry="30" fill={`url(#grad-${current.color})`} />
+            <ellipse cx="50" cy="60" rx="35" ry="30" fill={`url(#clay-${uid})`} />
             {/* Rosy Cheeks */}
             <circle cx="28" cy="68" r="6" fill="#f43f5e" opacity="0.4" />
             <circle cx="72" cy="68" r="6" fill="#f43f5e" opacity="0.4" />
@@ -161,11 +175,13 @@ export function BuddyCompanionBadge({
 
         {/* EYES STYLES */}
         {current.eyeStyle === "cyclops" && (
-          <g className={animated ? "wonder-buddy-eye" : undefined}>
-            <circle cx="50" cy="52" r="14" fill="white" stroke="#1e293b" strokeWidth="2.5" />
-            <circle cx="51" cy="52" r="7" fill="#0284c7" />
-            <circle cx="52" cy="51" r="3.5" fill="#0f172a" />
-            <circle cx="54" cy="49" r="2.5" fill="white" />
+          <g className={bob ? "wonder-buddy-eye" : undefined}>
+            <ellipse cx="50" cy="53" rx="16" ry="15" fill="#fff7ed" />
+            <ellipse cx="50" cy="53" rx="14" ry="13" fill="#fefce8" stroke="#4c1d95" strokeWidth="1.6" />
+            <circle cx="51" cy="53" r="8" fill="#22d3ee" />
+            <circle cx="51" cy="53" r="5" fill="#0369a1" />
+            <circle cx="51" cy="53" r="2.6" fill="#0f172a" />
+            <circle cx="54" cy="49" r="2.2" fill="#fffdf7" />
           </g>
         )}
 
@@ -224,11 +240,12 @@ export function BuddyCompanionBadge({
         {/* HATS & HEADWEAR */}
         {current.hat === "explorer" && (
           <g>
-            {/* Summer Camp Explorer Hat (Inspired by KidCamp) */}
-            <ellipse cx="50" cy="27" rx="30" ry="7" fill="#65a30d" stroke="#365314" strokeWidth="2" />
-            <path d="M 32 27 Q 35 10 50 9 Q 65 10 68 27 Z" fill="#84cc16" stroke="#365314" strokeWidth="2" />
-            <rect x="33" y="22" width="34" height="4" fill="#b45309" />
-            <circle cx="50" cy="24" r="2.5" fill="#facc15" />
+            <ellipse cx="50" cy="28" rx="32" ry="7" fill="#3f6212" />
+            <ellipse cx="50" cy="26.5" rx="30" ry="6" fill="#4d7c0f" />
+            <path d="M33 26 Q36 9 50 8 Q64 9 67 26 Z" fill="#65a30d" />
+            <path d="M38 14 Q50 10 62 14 Q58 22 50 23 Q42 22 38 14 Z" fill="#a3e635" opacity="0.45" />
+            <rect x="34" y="21" width="32" height="4" rx="1.5" fill="#92400e" />
+            <circle cx="50" cy="23" r="2.4" fill="#facc15" />
           </g>
         )}
 
@@ -327,7 +344,9 @@ export function BuddyCompanionBadge({
             <circle cx="78" cy="66" r="3" fill="#fde68a" />
           </g>
         )}
-      </motion.svg>
+      </svg>
+      )}
     </motion.div>
   );
+  return frame;
 }

@@ -39,4 +39,5 @@ export const CHARACTER_ART = {
   teddy: "/art/home/teddy.png",
   fox: "/art/characters/fox.png",
   littleBear: "/art/characters/little-bear.png",
+  pip: "/cast/pip-clay.png",
 } as const;

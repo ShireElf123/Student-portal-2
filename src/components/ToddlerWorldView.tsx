@@ -60,6 +60,7 @@ import {
 import { ToddlerDailyMissionsModal } from "./ToddlerDailyMissionsModal";
 import { ToddlerStickerAlbumModal } from "./ToddlerStickerAlbumModal";
 import { BuddyCompanionBadge } from "./BuddyCompanionBadge";
+import { MeadowLife } from "./wonderland/MeadowLife";
 import { BuddyAvatarStudio } from "./BuddyAvatarStudio";
 import { getGamificationState, setWonderlandTheme, subscribeGamification, awardStars, DEFAULT_BUDDY } from "../utils/gamification";
 import {
@@ -853,6 +854,7 @@ export function ToddlerWorldView({
     }`}>
       {destination === null ? (
       <>
+      {isMeadow && <MeadowLife />}
       <div className={`relative overflow-hidden px-3 pt-2 sm:pt-2.5 pb-1.5 transition-all duration-500 ${
         isMeadow
           ? "wonder-home-sky text-slate-900"
@@ -862,6 +864,7 @@ export function ToddlerWorldView({
           <>
             <img src={HOME_ART.sun} alt="" className="wonder-art-sun" width={72} height={72} decoding="async" />
             <img src={HOME_ART.cloud} alt="" className="wonder-art-cloud hidden sm:block" style={{ top: "0.2rem", left: "10%" }} width={120} height={70} decoding="async" />
+            <img src={HOME_ART.cloud} alt="" className="wonder-art-cloud wonder-art-cloud-b hidden md:block" style={{ top: "1.1rem", right: "22%" }} width={96} height={56} decoding="async" />
           </>
         )}
 
