@@ -7,7 +7,7 @@ The experience is an **illustrated world the interface lives inside** — not pi
 ## Character language
 
 - **Brand teddy** (home mark): honey-brown polymer-clay fur, round head a little larger than the body, cream muzzle, peach inner ears, small stitched smile, glossy dark eyes with a white catchlight. Short round limbs. Cream belly patch. Greeting pose (one paw raised) is the home mark.
-- **Buddy / Pip**: a **soft purple clay cyclops monster**, not a humanoid toy. Round grape-blob body, one enormous glossy eye, small nubby horns, a tuft of purple hair, stubby feet, mischievous smile. Default colour grape-violet (`#7c3aed`). Portrait: `/cast/pip-clay.png`. Hats and colours overlay the same blob species via SVG — never a second character. Idle bob + blink. Do not replace Pip with a fox, robot, or person.
+- **Buddy / Pip**: a **cute purple cyclops monster mascot** in SVG (not a photographic clay figurine). Round grape body, one enormous eye with iris, pupil and catchlights, nubby horns, a hair tuft, stubby feet, smile. Default colour grape-violet (`#7c3aed`). Hats, colours and archetypes stay on the same SVG companion. Idle bob + blink. Do not replace Pip with a fox, robot, or person.
 - Proportions: toddler-toy (about 1.2 head-to-body). Eyes sit low on the face.
 - Lighting: soft key from the **upper left**. Warm cream highlights, cool-green bounce in shadow.
 - Outline: none, or a hairline darker-than-local-color edge. No thick cartoon ink.
@@ -60,8 +60,9 @@ Idle only: slow cloud drift, gentle teddy bob, Pip blink / breathe, a few meadow
 ## How to make things (Phase 7)
 
 - **CSS**: clay lighting, per-room stage washes, dest chips/choices, playhouse theatre plate, restrained motion.
-- **SVG**: customisable Pip parts (hats/accessories overlay the clay portrait), ClayMark tokens, meadow sparkles.
-- **Generated artwork**: only where sculpture needs photographic clay detail (default Pip portrait). Do not wallpaper destinations with unrelated AI plates. Keep existing room photographs.
+- **SVG**: Pip mascot (body, eye, hats, accessories), meadow sparkles.
+- **Emoji**: restored as the visible artwork for animals, focus chips, and play tokens — ClayMark geometric stand-ins flattened faces.
+- **Generated artwork**: do not generate replacement characters this phase. Keep existing room photographs.
 
 ## Preserve
 

@@ -54,7 +54,10 @@ export type ClayToken =
   | "umbrella"
   | "ear"
   | "cloud"
-  | "rainbow";
+  | "rainbow"
+  | "elephant"
+  | "monkey"
+  | "giraffe";
 
 const EMOJI_TOKEN: Record<string, ClayToken> = {
   "🍎": "apple",
@@ -132,6 +135,15 @@ const EMOJI_TOKEN: Record<string, ClayToken> = {
   "🔊": "ear",
   "😴": "moon",
   "🙂": "flower",
+  "🐘": "elephant",
+  "🐵": "monkey",
+  "🦒": "giraffe",
+  "🐄": "cow",
+  "🐔": "bird",
+  "🐥": "bird",
+  "🦜": "bird",
+  "🐴": "dog",
+  "🐑": "bunny",
 };
 
 function tokenOf(emoji?: string, token?: string): ClayToken | "ear" | string {
@@ -218,6 +230,23 @@ export function ClayMark({
   );
 }
 
+function eyes(x1: number, y1: number, x2?: number, y2?: number, r = 3.4) {
+  const one = (x: number, y: number) => (
+    <g>
+      <circle cx={x} cy={y} r={r} fill="#fffdf7" />
+      <circle cx={x + r * 0.15} cy={y + r * 0.1} r={r * 0.52} fill="#1c1917" />
+      <circle cx={x - r * 0.3} cy={y - r * 0.32} r={r * 0.28} fill="#fff" />
+    </g>
+  );
+  if (x2 == null || y2 == null) return one(x1, y1);
+  return (
+    <>
+      {one(x1, y1)}
+      {one(x2, y2)}
+    </>
+  );
+}
+
 function glyph(kind: string): React.ReactNode {
   switch (kind) {
     case "apple":
@@ -245,74 +274,79 @@ function glyph(kind: string): React.ReactNode {
     case "cat":
       return (
         <>
-          {body("M16 22l8 8H16z", "#fb923c")}
-          {body("M48 22l-8 8h8z", "#fb923c")}
-          <ellipse cx="32" cy="36" rx="16" ry="14" fill="#fdba74" />
-          <circle cx="26" cy="34" r="2.2" fill="#1c1917" />
-          <circle cx="38" cy="34" r="2.2" fill="#1c1917" />
-          <ellipse cx="32" cy="40" rx="3" ry="2" fill="#fb7185" />
+          {body("M14 16l10 14H16z", "#fb923c")}
+          {body("M50 16l-10 14h8z", "#fb923c")}
+          <ellipse cx="32" cy="38" rx="17" ry="15" fill="#fdba74" />
+          {eyes(25, 36, 39, 36, 3.6)}
+          <ellipse cx="32" cy="44" rx="3.2" ry="2.2" fill="#fb7185" />
+          <path d="M32 46v4" stroke="#9a3412" strokeWidth="1.4" />
         </>
       );
     case "dog":
       return (
         <>
-          <ellipse cx="32" cy="36" rx="16" ry="14" fill="#d97706" />
-          {body("M14 22c0 8 6 12 10 10z", "#b45309")}
-          {body("M50 22c0 8-6 12-10 10z", "#b45309")}
-          <circle cx="26" cy="34" r="2.2" fill="#1c1917" />
-          <circle cx="38" cy="34" r="2.2" fill="#1c1917" />
+          {body("M12 20c0 10 8 14 12 10z", "#b45309")}
+          {body("M52 20c0 10-8 14-12 10z", "#b45309")}
+          <ellipse cx="32" cy="38" rx="17" ry="15" fill="#d97706" />
+          {eyes(25, 36, 39, 36, 3.6)}
+          <ellipse cx="32" cy="44" rx="4" ry="2.6" fill="#fed7aa" />
         </>
       );
     case "fox":
       return (
         <>
-          {body("M14 20l12 12H16z", "#ea580c")}
-          {body("M50 20L38 32h10z", "#ea580c")}
-          <ellipse cx="32" cy="38" rx="15" ry="13" fill="#f97316" />
-          <ellipse cx="32" cy="42" rx="7" ry="5" fill="#fff7ed" />
+          {body("M12 14l14 16H16z", "#ea580c")}
+          {body("M52 14L38 30h10z", "#ea580c")}
+          <ellipse cx="32" cy="40" rx="16" ry="14" fill="#f97316" />
+          <ellipse cx="32" cy="46" rx="7" ry="5" fill="#fff7ed" />
+          {eyes(25, 36, 39, 36, 3.4)}
         </>
       );
     case "bear":
       return (
         <>
-          <circle cx="18" cy="20" r="8" fill="#b45309" />
-          <circle cx="46" cy="20" r="8" fill="#b45309" />
-          <ellipse cx="32" cy="36" rx="16" ry="15" fill="#d97706" />
-          <ellipse cx="32" cy="42" rx="6" ry="4" fill="#fed7aa" />
+          <circle cx="16" cy="20" r="8" fill="#b45309" />
+          <circle cx="48" cy="20" r="8" fill="#b45309" />
+          <ellipse cx="32" cy="38" rx="17" ry="16" fill="#d97706" />
+          {eyes(25, 36, 39, 36, 3.6)}
+          <ellipse cx="32" cy="46" rx="6" ry="4.2" fill="#fed7aa" />
         </>
       );
     case "bunny":
       return (
         <>
-          {body("M22 8c-2 14 4 18 8 18 0-8-2-18-8-18z", "#fecdd3")}
-          {body("M42 8c2 14-4 18-8 18 0-8 2-18 8-18z", "#fecdd3")}
-          <ellipse cx="32" cy="40" rx="14" ry="13" fill="#fda4af" />
+          {body("M22 6c-2 16 4 20 8 18 0-8-2-18-8-18z", "#fecdd3")}
+          {body("M42 6c2 16-4 20-8 18 0-8 2-18 8-18z", "#fecdd3")}
+          <ellipse cx="32" cy="42" rx="15" ry="14" fill="#fda4af" />
+          {eyes(26, 40, 38, 40, 3.4)}
+          <ellipse cx="32" cy="48" rx="3" ry="2" fill="#fb7185" />
         </>
       );
     case "frog":
       return (
         <>
-          <ellipse cx="32" cy="38" rx="18" ry="14" fill="#4ade80" />
-          <circle cx="22" cy="28" r="7" fill="#86efac" />
-          <circle cx="42" cy="28" r="7" fill="#86efac" />
-          <circle cx="22" cy="28" r="2.4" fill="#1c1917" />
-          <circle cx="42" cy="28" r="2.4" fill="#1c1917" />
+          <ellipse cx="32" cy="40" rx="18" ry="14" fill="#4ade80" />
+          <circle cx="22" cy="26" r="8" fill="#86efac" />
+          <circle cx="42" cy="26" r="8" fill="#86efac" />
+          {eyes(22, 26, 42, 26, 3.8)}
+          <ellipse cx="32" cy="44" rx="5" ry="3" fill="#166534" opacity="0.35" />
         </>
       );
     case "fish":
       return (
         <>
-          {body("M14 32c8-14 30-14 36 0-6 14-28 14-36 0z", "#38bdf8")}
+          {body("M12 32c8-14 32-14 38 0-6 14-30 14-38 0z", "#38bdf8")}
           {body("M50 32l12-10v20z", "#0ea5e9")}
-          <circle cx="24" cy="30" r="2.2" fill="#1c1917" />
+          {eyes(24, 30, undefined, undefined, 3.2)}
         </>
       );
     case "bird":
       return (
         <>
-          <ellipse cx="30" cy="36" rx="16" ry="12" fill="#38bdf8" />
+          <ellipse cx="30" cy="38" rx="16" ry="13" fill="#38bdf8" />
           {body("M44 34c8-8 16-2 14 8-8 2-12 0-14-8z", "#0ea5e9")}
-          <circle cx="24" cy="32" r="2" fill="#1c1917" />
+          {body("M16 36l-8 2 8 2z", "#f59e0b")}
+          {eyes(24, 34, undefined, undefined, 3.2)}
         </>
       );
     case "bus":
@@ -456,45 +490,89 @@ function glyph(kind: string): React.ReactNode {
     case "turtle":
       return (
         <>
-          <ellipse cx="32" cy="34" rx="18" ry="14" fill="#16a34a" />
-          <ellipse cx="50" cy="34" rx="7" ry="6" fill="#4ade80" />
+          <ellipse cx="32" cy="36" rx="18" ry="14" fill="#16a34a" />
+          <ellipse cx="50" cy="34" rx="8" ry="7" fill="#4ade80" />
+          {eyes(48, 33, undefined, undefined, 2.6)}
+          <path d="M22 32h6M32 28v6M38 32h6" stroke="#14532d" strokeWidth="2" />
         </>
       );
     case "bee":
       return (
         <>
-          <ellipse cx="32" cy="36" rx="14" ry="10" fill="#facc15" />
-          <rect x="24" y="28" width="5" height="16" fill="#1c1917" />
+          <ellipse cx="32" cy="38" rx="14" ry="11" fill="#facc15" />
+          <rect x="24" y="30" width="5" height="16" fill="#1c1917" />
           <ellipse cx="22" cy="22" rx="8" ry="6" fill="#e0f2fe" />
+          {eyes(28, 36, 38, 36, 2.8)}
         </>
       );
     case "lion":
       return (
         <>
-          <circle cx="32" cy="34" r="18" fill="#f59e0b" />
-          <circle cx="32" cy="34" r="11" fill="#fde68a" />
+          <circle cx="32" cy="34" r="20" fill="#d97706" />
+          <circle cx="32" cy="34" r="13" fill="#fde68a" />
+          {eyes(27, 32, 37, 32, 3.4)}
+          <ellipse cx="32" cy="40" rx="4" ry="3" fill="#f59e0b" />
+          <path d="M28 44 Q32 47 36 44" stroke="#92400e" strokeWidth="1.6" fill="none" />
+        </>
+      );
+    case "elephant":
+      return (
+        <>
+          <ellipse cx="32" cy="36" rx="18" ry="16" fill="#94a3b8" />
+          {body("M36 40c10 8 8 18-2 18-6 0-8-6-6-12z", "#64748b")}
+          <ellipse cx="14" cy="22" rx="6" ry="10" fill="#64748b" />
+          <ellipse cx="50" cy="22" rx="6" ry="10" fill="#64748b" />
+          {eyes(24, 32, 36, 32, 3.4)}
+        </>
+      );
+    case "monkey":
+      return (
+        <>
+          <circle cx="16" cy="38" r="8" fill="#b45309" />
+          <circle cx="48" cy="38" r="8" fill="#b45309" />
+          <ellipse cx="32" cy="36" rx="16" ry="15" fill="#d97706" />
+          <ellipse cx="32" cy="40" rx="11" ry="10" fill="#fed7aa" />
+          {eyes(26, 36, 38, 36, 3.4)}
+        </>
+      );
+    case "giraffe":
+      return (
+        <>
+          <rect x="28" y="8" width="8" height="22" rx="4" fill="#f59e0b" />
+          <ellipse cx="32" cy="40" rx="16" ry="14" fill="#fbbf24" />
+          <circle cx="24" cy="36" r="3.5" fill="#d97706" />
+          <circle cx="40" cy="42" r="3" fill="#d97706" />
+          {eyes(26, 14, 36, 14, 2.4)}
         </>
       );
     case "pig":
       return (
         <>
-          <ellipse cx="32" cy="36" rx="16" ry="14" fill="#fda4af" />
-          <ellipse cx="32" cy="40" rx="6" ry="4" fill="#fb7185" />
+          <ellipse cx="14" cy="28" rx="5" ry="7" fill="#fb7185" />
+          <ellipse cx="50" cy="28" rx="5" ry="7" fill="#fb7185" />
+          <ellipse cx="32" cy="38" rx="17" ry="15" fill="#fda4af" />
+          {eyes(25, 34, 39, 34, 3.4)}
+          <ellipse cx="32" cy="44" rx="6" ry="4" fill="#fb7185" />
+          <circle cx="30" cy="44" r="1.1" fill="#9f1239" />
+          <circle cx="34" cy="44" r="1.1" fill="#9f1239" />
         </>
       );
     case "cow":
       return (
         <>
-          <ellipse cx="32" cy="36" rx="16" ry="14" fill="#fffdf7" />
-          <circle cx="24" cy="30" r="4" fill="#1c1917" />
-          <circle cx="40" cy="38" r="5" fill="#1c1917" />
+          <ellipse cx="32" cy="38" rx="17" ry="15" fill="#fffdf7" />
+          <circle cx="22" cy="28" r="5" fill="#1c1917" />
+          <circle cx="42" cy="44" r="5" fill="#1c1917" />
+          {eyes(25, 36, 39, 36, 3.4)}
+          <ellipse cx="32" cy="46" rx="5" ry="3" fill="#fda4af" />
         </>
       );
     case "duck":
       return (
         <>
-          <ellipse cx="30" cy="38" rx="16" ry="12" fill="#facc15" />
-          {body("M44 30c8 0 12 6 8 10h-12z", "#fb923c")}
+          <ellipse cx="30" cy="40" rx="16" ry="13" fill="#facc15" />
+          {body("M44 30c10 0 14 8 8 12h-14z", "#fb923c")}
+          {eyes(24, 34, undefined, undefined, 3.4)}
         </>
       );
     case "butterfly":
@@ -526,7 +604,13 @@ function glyph(kind: string): React.ReactNode {
         </>
       );
     default:
-      return <ellipse cx="32" cy="34" rx="16" ry="14" fill="#fda4af" />;
+      return (
+        <>
+          <ellipse cx="32" cy="36" rx="18" ry="16" fill="#fda4af" />
+          {eyes(25, 34, 39, 34, 3.6)}
+          <path d="M26 44 Q32 48 38 44" stroke="#9f1239" strokeWidth="1.8" fill="none" />
+        </>
+      );
   }
 }
 

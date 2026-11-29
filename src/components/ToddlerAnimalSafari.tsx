@@ -346,7 +346,7 @@ export function ToddlerAnimalSafari({
                 ) : (
                   <div className="text-5xl sm:text-6xl">
                     <span className="sr-only">{animal.emoji}</span>
-                    <ClayMark emoji={animal.emoji} className="w-20 h-20 sm:w-24 sm:h-24 mx-auto" size={96} />
+                    <ClayMark emoji={animal.emoji} token={animal.id} className="w-20 h-20 sm:w-24 sm:h-24 mx-auto" size={96} />
                   </div>
                 )}
               </div>
@@ -370,16 +370,16 @@ export function ToddlerAnimalSafari({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="play-panel p-4 sm:p-5 flex items-center gap-4 bg-white"
+          className="play-panel p-4 sm:p-5 flex items-center gap-4"
         >
           {selectedAnimal.artSrc ? (
             <img
               src={selectedAnimal.artSrc}
               alt={selectedAnimal.name}
-              className="w-16 h-16 object-cover rounded-2xl border-2 border-amber-300"
+              className="w-16 h-16 object-cover rounded-2xl border-2 border-emerald-200"
             />
           ) : (
-            <ClayMark emoji={selectedAnimal.emoji} className="w-16 h-16" size={64} />
+            <ClayMark emoji={selectedAnimal.emoji} token={selectedAnimal.id} className="w-16 h-16" size={64} />
           )}
           <div className="space-y-1 text-left">
             <h4 className="text-lg font-black text-slate-900 flex items-center gap-2 flex-wrap">
