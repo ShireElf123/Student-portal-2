@@ -186,7 +186,7 @@ export function BuddyAvatarStudio({ onDone, onBack }: BuddyAvatarStudioProps) {
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
           Make your Buddy
         </h1>
-        <p className="text-slate-700 text-sm sm:text-base max-w-xl mx-auto font-semibold">
+        <p className="dest-intro text-slate-700 text-sm sm:text-base max-w-xl mx-auto font-semibold">
           Dress your friend. Tap a hat, a color, a name. Buddy comes with you on every land.
         </p>
 

@@ -33,3 +33,10 @@ export const HOME_ART = {
   tree: "/art/home/tree.png",
   butterfly: "/art/home/butterfly.png",
 } as const;
+
+/** Clay companions placed on purpose — never a second Buddy. */
+export const CHARACTER_ART = {
+  teddy: "/art/home/teddy.png",
+  fox: "/art/characters/fox.png",
+  littleBear: "/art/characters/little-bear.png",
+} as const;

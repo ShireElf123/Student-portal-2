@@ -17,6 +17,7 @@ import { soundEffects } from "../utils/soundEffects";
 import { recordPhonicsLetterTapped } from "../data/toddler/toddlerDailyAdventure";
 import { ToddlerLetterTrace } from "./ToddlerLetterTrace";
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
+import { CHARACTER_ART } from "../data/toddler/toddlerArt";
 
 type Mode = "letters" | "hunt" | "blend" | "families" | "sight" | "order";
 
@@ -69,9 +70,9 @@ export function ToddlerPhonicsBoard({
   return (
     <div className="relative">
       <div className="hidden sm:block">
-        <CharacterAnchor emoji="🧸" title="Teddy" subtitle="Tap a letter!" position="top-right" />
+        <CharacterAnchor image={CHARACTER_ART.teddy} title="Teddy" subtitle="Tap a letter!" position="top-right" />
       </div>
-      <p className={`text-sm sm:text-base font-black mb-4 ${isMeadow ? "text-slate-800" : "text-white/90"}`}>
+      <p className="dest-intro text-sm sm:text-base font-black mb-4">
         Letters, first sounds, blending, families, sight words, and ABC order. Neighborhood words. Trace if you like.
       </p>
 

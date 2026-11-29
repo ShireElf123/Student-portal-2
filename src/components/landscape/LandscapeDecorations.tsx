@@ -233,7 +233,8 @@ export function FloatingCloudDecoration({
  * Character Anchor Badge (breaks outside container borders like in Smeshariki / KidCamp)
  */
 interface CharacterAnchorProps {
-  emoji: string;
+  emoji?: string;
+  image?: string;
   title: string;
   subtitle?: string;
   badge?: string;
@@ -243,6 +244,7 @@ interface CharacterAnchorProps {
 
 export function CharacterAnchor({
   emoji,
+  image,
   title,
   subtitle,
   badge,
@@ -262,9 +264,20 @@ export function CharacterAnchor({
       onClick={onClick}
       className={`absolute ${posClasses} z-20 flex items-center gap-2 bg-gradient-to-tr from-white to-amber-50 rounded-2xl p-2 sm:p-2.5 shadow-xl border-2 border-amber-300 select-none cursor-pointer`}
     >
-      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-400/20 flex items-center justify-center text-2xl sm:text-3xl shadow-inner animate-bounce">
-        {emoji}
-      </div>
+      {image ? (
+        <img
+          src={image}
+          alt=""
+          width={48}
+          height={48}
+          decoding="async"
+          className="w-10 h-10 sm:w-12 sm:h-12 object-contain drop-shadow-sm"
+        />
+      ) : (
+        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-400/20 flex items-center justify-center text-2xl sm:text-3xl shadow-inner animate-bounce">
+          {emoji}
+        </div>
+      )}
       <div className="pr-2 text-left">
         {badge && (
           <span className="inline-block px-1.5 py-0.2 rounded-md bg-amber-400 text-amber-950 text-[9px] font-black uppercase tracking-wider">

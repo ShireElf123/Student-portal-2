@@ -50,7 +50,7 @@ import {
   WONDERLAND_HISTORY_KEY,
   type ToddlerSpaceTabId,
 } from "../data/toddler/toddlerSpaceTabs";
-import { HOME_ART } from "../data/toddler/toddlerArt";
+import { CHARACTER_ART, HOME_ART } from "../data/toddler/toddlerArt";
 import {
   readWonderlandPlace,
   scheduleWonderlandScrollReset,
@@ -1078,12 +1078,10 @@ export function ToddlerWorldView({
           <div className="relative">
             {/* Mascot peeking over story shelf */}
             <div className="hidden sm:block">
-              <CharacterAnchor emoji="🧸" title="Story Bear" subtitle="Choose a tale!" position="top-right" />
+              <CharacterAnchor image={CHARACTER_ART.fox} title="Fox" subtitle="A story in a box" position="top-right" />
             </div>
 
-            <p className={`text-sm sm:text-base font-black mb-4 ${
-              isMeadow ? "text-slate-800" : "text-white/85"
-            }`}>
+            <p className="dest-intro text-sm sm:text-base font-black mb-4">
               Series rows, long tales, first words, look-and-learn. Tap a cover. Tap any word.
             </p>
 

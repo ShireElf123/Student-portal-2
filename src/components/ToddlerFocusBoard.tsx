@@ -22,6 +22,7 @@ import { SHARED_VOICE } from "../data/toddler/sharedVoiceLines";
 import { soundEffects } from "../utils/soundEffects";
 import { recordFocusRoundDone } from "../data/toddler/toddlerDailyAdventure";
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
+import { CHARACTER_ART } from "../data/toddler/toddlerArt";
 import { ToddlerSteadyLane } from "./ToddlerSteadyLane";
 
 type Mode = "check" | "slow" | "move" | "push" | "freeze" | "breathe" | "look" | "quiet";
@@ -171,9 +172,9 @@ export function ToddlerFocusBoard({
   return (
     <div className="relative">
       <div className="hidden sm:block">
-        <CharacterAnchor emoji="🧸" title="Teddy" subtitle="Slow, then settle." position="top-right" />
+        <CharacterAnchor image={CHARACTER_ART.littleBear} title="Little Bear" subtitle="Slow, then settle." position="top-right" />
       </div>
-      <p className={`text-sm sm:text-base font-black mb-4 ${isMeadow ? "text-slate-800" : "text-white/90"}`}>
+      <p className="dest-intro text-sm sm:text-base font-black mb-4">
         Check the body. Slow gold paths buzz if you rush. Move, push, freeze, breathe, look, then quiet.
       </p>
 

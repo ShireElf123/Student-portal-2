@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { DESTINATION_ICON, HOME_ART, PLACE_ART } from "./toddlerArt";
+import { CHARACTER_ART, DESTINATION_ICON, HOME_ART, PLACE_ART } from "./toddlerArt";
 import { TODDLER_SPACE_TABS } from "./toddlerSpaceTabs";
 
 const root = path.resolve(__dirname, "../../..");
@@ -41,5 +41,11 @@ describe("Toddler Wonderland illustrated art", () => {
       expect(rel, tab.id).toBeTruthy();
       expect(fs.existsSync(publicPath(rel!)), rel).toBe(true);
     }
+  });
+
+  it("ships clay Fox and Little Bear as standalone companions", () => {
+    expect(fs.existsSync(publicPath(CHARACTER_ART.fox))).toBe(true);
+    expect(fs.existsSync(publicPath(CHARACTER_ART.littleBear))).toBe(true);
+    expect(fs.existsSync(publicPath(CHARACTER_ART.teddy))).toBe(true);
   });
 });

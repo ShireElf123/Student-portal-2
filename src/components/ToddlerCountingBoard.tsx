@@ -15,6 +15,7 @@ import { SHARED_VOICE } from "../data/toddler/sharedVoiceLines";
 import { soundEffects } from "../utils/soundEffects";
 import { recordCountingCardTapped } from "../data/toddler/toddlerDailyAdventure";
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
+import { CHARACTER_ART } from "../data/toddler/toddlerArt";
 
 type Mode = "frames" | "more" | "ten" | "peek" | "shapes" | "pattern" | "after";
 
@@ -137,9 +138,9 @@ export function ToddlerCountingBoard({
   return (
     <div className="relative">
       <div className="hidden sm:block">
-        <CharacterAnchor emoji="🧸" title="Teddy" subtitle="Count with me!" position="top-right" />
+        <CharacterAnchor image={CHARACTER_ART.teddy} title="Teddy" subtitle="Count with me!" position="top-right" />
       </div>
-      <p className={`text-sm sm:text-base font-black mb-4 ${isMeadow ? "text-slate-800" : "text-white/90"}`}>
+      <p className="dest-intro text-sm sm:text-base font-black mb-4">
         Ten-frames, more and less, make ten, a quick look, stoop shapes, patterns, and what number comes after.
       </p>
 

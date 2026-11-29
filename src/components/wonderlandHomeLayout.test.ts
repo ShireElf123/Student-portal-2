@@ -32,6 +32,8 @@ describe("Toddler Wonderland home composition", () => {
     expect(css).toContain("wonderToyOpen");
     expect(css).toContain("border: 4px solid #fde68a");
     expect(css).toContain(".wonder-place-mark");
+    expect(css).toContain("background: transparent");
+    expect(css).toContain(".wonder-place-stage");
     expect(css).toContain(".wonder-home-stage");
     expect(css).toContain(".wonder-launcher--playroom");
     expect(css).toContain("--toy-rot");
@@ -78,6 +80,28 @@ describe("Toddler Wonderland home composition", () => {
     expect(view).toContain("wonder-home-stage");
     expect(view).toContain('data-testid="wonder-home-tip"');
     expect(view.indexOf("wonder-home-playroom")).toBeLessThan(view.indexOf('data-testid="wonder-companion-band"'));
+  });
+
+  it("uses a 4-by-2 home launcher on landscape and desktop, not eight tiny tiles", () => {
+    expect(css).not.toMatch(/flex-basis:\s*11(\.5|\.8)?%/);
+    expect(css).toContain("flex: 0 0 calc(25% - 1.05rem)");
+    expect(css).toContain("flex: 0 0 calc(25% - 0.55rem)");
+    expect(css).toContain("aspect-ratio: 1 / 1.05");
+    const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+    const manifest = fs.readFileSync(path.join(root, "public/manifest.webmanifest"), "utf8");
+    expect(html).toContain("/manifest.webmanifest");
+    expect(manifest).toContain('"orientation": "landscape"');
+    expect(view).not.toMatch(/screen\.orientation\.lock/);
+    expect(css).not.toContain("rotate: 90deg");
+  });
+
+  it("places clay Fox on Stories and Little Bear on Focus", () => {
+    expect(view).toContain("CHARACTER_ART.fox");
+    expect(view).toContain("A story in a box");
+    const focus = fs.readFileSync(path.join(root, "src/components/ToddlerFocusBoard.tsx"), "utf8");
+    expect(focus).toContain("CHARACTER_ART.littleBear");
+    expect(focus).toContain("Little Bear");
+    expect(css).toContain(".dest-intro");
   });
 
   it("keeps star digits on .count-num and does not hide rewards", () => {

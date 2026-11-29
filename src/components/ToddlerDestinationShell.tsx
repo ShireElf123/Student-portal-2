@@ -75,7 +75,7 @@ export function ToddlerDestinationShell({
           </button>
         </div>
       </header>
-      <div className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-4 py-4 sm:py-6">{children}</div>
+      <div className="flex-1 max-w-7xl mx-auto w-full px-3 sm:px-4 py-4 sm:py-6 wonder-place-stage">{children}</div>
     </div>
   );
 }
