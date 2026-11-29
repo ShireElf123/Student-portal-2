@@ -43,6 +43,13 @@ describe("Toddler Wonderland illustrated art", () => {
     }
   });
 
+  it("keeps destination header icons transparent, not cream plates", () => {
+    const css = fs.readFileSync(path.join(root, "src/index.css"), "utf8");
+    const mark = css.slice(css.indexOf(".wonder-place-mark {"), css.indexOf(".wonder-home-back"));
+    expect(mark).toContain("background: transparent");
+    expect(mark).not.toContain("#fffdf7");
+  });
+
   it("ships clay Fox and Little Bear as standalone companions", () => {
     expect(fs.existsSync(publicPath(CHARACTER_ART.fox))).toBe(true);
     expect(fs.existsSync(publicPath(CHARACTER_ART.littleBear))).toBe(true);

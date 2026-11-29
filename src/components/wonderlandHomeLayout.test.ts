@@ -82,6 +82,12 @@ describe("Toddler Wonderland home composition", () => {
     expect(view.indexOf("wonder-home-playroom")).toBeLessThan(view.indexOf('data-testid="wonder-companion-band"'));
   });
 
+  it("sizes landscape Home tiles from remaining viewport height", () => {
+    expect(css).toContain("--wonder-tile: clamp(5.5rem");
+    expect(css).toContain(".wonder-home-root");
+    expect(view).toContain("wonder-home-root");
+  });
+
   it("uses a 4-by-2 home launcher on landscape and desktop, not eight tiny tiles", () => {
     expect(css).not.toMatch(/flex-basis:\s*11(\.5|\.8)?%/);
     expect(css).toContain("flex: 0 0 calc(25% - 1.05rem)");

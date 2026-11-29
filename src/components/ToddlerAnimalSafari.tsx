@@ -16,6 +16,7 @@ import {
   recordDailySetMember,
 } from "../data/toddler/toddlerDailyAdventure";
 import { DEFAULT_SAFARI_FRIENDS, type SafariFriend } from "../data/toddler/toddlerWorldPlayThemes";
+import { ClayMark } from "./wonderland/ClayMark";
 
 type Animal = SafariFriend;
 
@@ -242,15 +243,12 @@ export function ToddlerAnimalSafari({
 
   return (
     <div className="play-board play-theme-safari space-y-4" data-testid="play-board-safari">
-      <div className="play-panel p-5 sm:p-6 text-center space-y-2">
-        <div className="play-chip inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider">
-          <span>🌿</span> {sceneTitle}
-        </div>
-        <h2 className="play-title text-2xl sm:text-3xl">
+      <div className="play-panel p-3 sm:p-4 text-center space-y-2">
+        <h2 className="play-title text-xl sm:text-2xl">
           {sceneTitle}
         </h2>
         <p className="play-copy text-xs sm:text-sm max-w-lg mx-auto">
-          Hear friendly animal voices, meet cute creatures, and solve safari mystery sounds!
+          Hear a call. Tap the friend.
         </p>
 
         <div className="flex items-center justify-center gap-2 pt-2 flex-wrap">
@@ -347,7 +345,10 @@ export function ToddlerAnimalSafari({
                     className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-2xl mx-auto border-2 border-amber-200"
                   />
                 ) : (
-                  <div className="text-5xl sm:text-6xl">{animal.emoji}</div>
+                  <div className="text-5xl sm:text-6xl">
+                    <span className="sr-only">{animal.emoji}</span>
+                    <ClayMark emoji={animal.emoji} className="w-20 h-20 sm:w-24 sm:h-24 mx-auto" size={96} />
+                  </div>
                 )}
               </div>
 
@@ -379,7 +380,7 @@ export function ToddlerAnimalSafari({
               className="w-16 h-16 object-cover rounded-2xl border-2 border-amber-300"
             />
           ) : (
-            <div className="text-5xl">{selectedAnimal.emoji}</div>
+            <ClayMark emoji={selectedAnimal.emoji} className="w-16 h-16" size={64} />
           )}
           <div className="space-y-1 text-left">
             <h4 className="text-lg font-black text-slate-900 flex items-center gap-2 flex-wrap">

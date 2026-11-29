@@ -39,6 +39,7 @@ import {
   studioAccent,
 } from "../data/toddler/toddlerArcadeCatalog";
 import type { BubblePopBlueprint } from "../contentEngine/types";
+import { ClayMark } from "./wonderland/ClayMark";
 
 interface ToddlerQuizzesAndGamesProps {
   starsCount: number;
@@ -313,25 +314,11 @@ interface ShapeQuestion {
 }
 
 function ShapeGlyph({ option }: { option: ShapeQuestion["options"][number] }) {
-  if (option.id === "square" || option.id === "circle" || option.id === "triangle") {
-    const clip =
-      option.id === "circle"
-        ? "circle(50% at 50% 50%)"
-        : option.id === "triangle"
-        ? "polygon(50% 8%, 4% 92%, 96% 92%)"
-        : undefined;
-    return (
-      <span
-        aria-hidden
-        data-testid={`shape-glyph-${option.id}`}
-        className={`inline-block h-14 w-14 sm:h-16 sm:w-16 mb-2 bg-gradient-to-br ${option.color} ${
-          option.id === "square" ? "rounded-sm border-2 border-white/80" : ""
-        }`}
-        style={clip ? { clipPath: clip } : undefined}
-      />
-    );
-  }
-  return <span className="text-6xl sm:text-7xl mb-2 filter drop-shadow-md">{option.emoji}</span>;
+  return (
+    <span data-testid={`shape-glyph-${option.id}`} className="mb-2 inline-flex">
+      <ClayMark token={option.id} emoji={option.emoji} className="w-16 h-16 sm:w-20 sm:h-20" size={80} />
+    </span>
+  );
 }
 
 const SHAPE_QUESTIONS: ShapeQuestion[] = [
@@ -1342,8 +1329,9 @@ export function ToddlerQuizzesAndGames({
                           : "play-card hover:border-amber-300 text-slate-900"
                       }`}
                     >
-                      <span className="text-5xl sm:text-7xl mb-2 filter drop-shadow-md">
-                        {option.emoji}
+                      <span className="mb-2 filter drop-shadow-md">
+                        <span className="sr-only">{option.emoji}</span>
+                        <ClayMark emoji={option.emoji} className="w-16 h-16 sm:w-20 sm:h-20" size={80} />
                       </span>
                       <span className="text-lg sm:text-xl font-black text-slate-900">
                         {option.label}
@@ -1613,8 +1601,9 @@ export function ToddlerQuizzesAndGames({
                     }}
                     className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr ${bubble.color} p-1 shadow-lg shadow-pink-500/20 flex items-center justify-center cursor-pointer border-2 border-white/60 hover:scale-110 active:scale-90 transition-transform`}
                   >
-                    <span className="text-3xl sm:text-4xl filter drop-shadow">
-                      {bubble.emoji}
+                    <span className="filter drop-shadow">
+                      <span className="sr-only">{bubble.emoji}</span>
+                      <ClayMark emoji={bubble.emoji} className="w-10 h-10 sm:w-12 sm:h-12" size={48} />
                     </span>
                   </motion.button>
                 ))}

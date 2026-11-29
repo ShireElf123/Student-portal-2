@@ -9,6 +9,7 @@ import { markGameBlueprintCompleted } from "../services/gameContentService";
 import { createGameResponseSessionId, recordBlueprintSessionCompletion, recordBubblePopBlueprintResponse } from "../contentEngine/gameAdapters";
 import type { BubblePopBlueprint } from "../contentEngine/types";
 import type { BubbleWord } from "../data/toddler/toddlerWorldPlayThemes";
+import { ClayMark } from "./wonderland/ClayMark";
 
 interface Bubble {
   id: string;
@@ -371,7 +372,7 @@ export function ToddlerBubblePopGame({ onAddStar, onComplete, onBack, blueprint,
               <span className="text-2xl sm:text-3xl font-black drop-shadow filter drop-shadow-md">
                 {b.letter}
               </span>
-              <span className="text-lg filter drop-shadow">{b.emoji}</span>
+              <ClayMark emoji={b.emoji} className="w-8 h-8" size={32} />
             </motion.button>
           ))}
         </AnimatePresence>

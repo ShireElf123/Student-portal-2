@@ -213,7 +213,7 @@ function StoryCoverCard({
             loading={eager ? "eager" : "lazy"}
             decoding="async"
             fetchPriority={eager ? "high" : "low"}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
           />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-7xl drop-shadow">{book.coverEmoji}</span>
@@ -845,6 +845,8 @@ export function ToddlerWorldView({
 
   return (
     <div className={`min-h-dvh flex flex-col pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] transition-colors duration-500 ${
+      destination === null ? "wonder-home-root" : ""
+    } ${
       isMeadow
         ? "wonder-home-meadow text-slate-900"
         : "bg-[#0c0d14] text-white"
@@ -1127,7 +1129,7 @@ export function ToddlerWorldView({
                       <h3 className={`text-lg sm:text-xl font-black mb-3 px-1 ${isMeadow ? "text-slate-900" : "text-white"}`}>
                         {row.emoji} {row.label}
                       </h3>
-                      <div className="flex gap-4 overflow-x-auto pb-3 snap-x">
+                      <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory px-1 scroll-ps-3">
                         {rowBooks.map((book, index) => (
                           <StoryCoverCard
                             key={`${row.id}-${book.id}`}

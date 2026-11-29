@@ -5,6 +5,8 @@ import { soundEffects } from "../utils/soundEffects";
 import { recordLearningEvent, getActiveLearnerId } from "../utils/learnerBrain";
 import { getK1StudioGame, type K1StudioGameId, type K1StudioChoice } from "../data/toddler/k1StudioGames";
 import { SHARED_VOICE } from "../data/toddler/sharedVoiceLines";
+import { ClayMark } from "./wonderland/ClayMark";
+import { K1_STUDIO_ART } from "../data/toddler/toddlerArcadeCatalog";
 
 interface ToddlerK1StudioProps {
   gameId: K1StudioGameId;
@@ -129,8 +131,12 @@ export function ToddlerK1Studio({ gameId, onAddStar, onComplete, closedKit = fal
       <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs sm:text-sm font-black uppercase tracking-wider play-copy">Skill studio</p>
-          <h3 className="mt-1 text-2xl font-black play-title sm:text-3xl">
-            <span className="mr-2">{game.emoji}</span>
+          <h3 className="mt-1 text-2xl font-black play-title sm:text-3xl flex items-center gap-2">
+            {K1_STUDIO_ART[gameId] ? (
+              <img src={K1_STUDIO_ART[gameId]} alt="" className="w-12 h-12 rounded-2xl object-cover border-2 border-white" />
+            ) : (
+              <ClayMark emoji={game.emoji} className="w-10 h-10" size={40} />
+            )}
             {game.title}
           </h3>
           <p className="mt-1 max-w-2xl text-sm sm:text-base font-semibold play-copy">{game.tagline}</p>
@@ -172,7 +178,7 @@ export function ToddlerK1Studio({ gameId, onAddStar, onComplete, closedKit = fal
                   shakeId === choice.id ? "animate-pulse border-rose-600" : "border-slate-300 hover:border-slate-500"
                 }`}
               >
-                <span className="block text-4xl sm:text-5xl">{choice.emoji}</span>
+                <ClayMark emoji={choice.emoji} className="mx-auto w-12 h-12 sm:w-14 sm:h-14" size={56} />
                 <span className="mt-2 block text-base sm:text-lg">{choice.label}</span>
               </button>
             ))}

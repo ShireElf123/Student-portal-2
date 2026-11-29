@@ -23,6 +23,7 @@ import { soundEffects } from "../utils/soundEffects";
 import { recordFocusRoundDone } from "../data/toddler/toddlerDailyAdventure";
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
 import { CHARACTER_ART } from "../data/toddler/toddlerArt";
+import { ClayMark, DestModeChip } from "./wonderland/ClayMark";
 import { ToddlerSteadyLane } from "./ToddlerSteadyLane";
 
 type Mode = "check" | "slow" | "move" | "push" | "freeze" | "breathe" | "look" | "quiet";
@@ -180,9 +181,12 @@ export function ToddlerFocusBoard({
 
       <div className="flex flex-wrap gap-2 mb-5">
         {MODES.map((item) => (
-          <button
+          <DestModeChip
             key={item.id}
-            type="button"
+            label={item.label}
+            emoji={item.emoji}
+            active={mode === item.id}
+            tone="teal"
             onClick={() => {
               setMode(item.id);
               setTrack(null);
@@ -194,12 +198,7 @@ export function ToddlerFocusBoard({
               if (item.id === "slow") speakText("Pick a path. Finger stays in the gold. Red edge buzzes.", { pitch: 1.1, rate: 0.88 });
               if (item.id === "check") speakText("How does the body feel right now?", { pitch: 1.12, rate: 0.9 });
             }}
-            className={`dest-mode ${
-              mode === item.id ? "bg-teal-400 border-teal-700 text-teal-950" : "bg-white border-teal-200 text-slate-800"
-            }`}
-          >
-            {item.emoji} {item.label}
-          </button>
+          />
         ))}
       </div>
 
@@ -219,7 +218,7 @@ export function ToddlerFocusBoard({
                   body === item.id ? "dest-choice-on bg-teal-100" : ""
                 }`}
               >
-                <p className="text-4xl">{item.emoji}</p>
+                <ClayMark emoji={item.emoji} className="w-10 h-10" size={40} />
                 <p className="text-base font-black mt-1">{item.label}</p>
               </button>
             ))}
@@ -243,7 +242,7 @@ export function ToddlerFocusBoard({
                     }}
                     className="dest-choice p-4 text-left"
                   >
-                    <p className="text-4xl">{item.emoji}</p>
+                    <ClayMark emoji={item.emoji} className="w-10 h-10" size={40} />
                     <p className="text-base font-black mt-1">{item.title}</p>
                   </button>
                 ))}
@@ -286,14 +285,14 @@ export function ToddlerFocusBoard({
                   }}
                   className="dest-choice p-4 text-left"
                 >
-                  <p className="text-4xl">{item.emoji}</p>
+                  <ClayMark emoji={item.emoji} className="w-10 h-10" size={40} />
                   <p className="text-base font-black mt-1">{item.title}</p>
                 </button>
               ))}
             </div>
           ) : (
             <>
-              <p className="text-5xl mb-2">{move.emoji}</p>
+              <ClayMark emoji={move.emoji} className="w-14 h-14 mb-2" size={56} />
               <p className="text-2xl font-black">{move.title}</p>
               <p className="text-lg font-black mb-3">{move.spoken}</p>
               <button
@@ -338,14 +337,14 @@ export function ToddlerFocusBoard({
                   }}
                   className="dest-choice p-4 text-left"
                 >
-                  <p className="text-4xl">{item.emoji}</p>
+                  <ClayMark emoji={item.emoji} className="w-10 h-10" size={40} />
                   <p className="text-base font-black mt-1">{item.title}</p>
                 </button>
               ))}
             </div>
           ) : (
             <>
-              <p className="text-5xl mb-2">{push.emoji}</p>
+              <ClayMark emoji={push.emoji} className="w-14 h-14 mb-2" size={56} />
               <p className="text-2xl font-black">{push.title}</p>
               <p className="text-lg font-black mb-3">{push.spoken}</p>
               <button
@@ -389,14 +388,14 @@ export function ToddlerFocusBoard({
                   }}
                   className="dest-choice p-4 text-left"
                 >
-                  <p className="text-4xl">{item.emoji}</p>
+                  <ClayMark emoji={item.emoji} className="w-10 h-10" size={40} />
                   <p className="text-base font-black mt-1">{item.title}</p>
                 </button>
               ))}
             </div>
           ) : (
             <>
-              <p className="text-5xl mb-2">{freeze.emoji}</p>
+              <ClayMark emoji={freeze.emoji} className="w-14 h-14 mb-2" size={56} />
               <p className="text-2xl font-black">{freeze.title}</p>
               <p className="text-4xl font-black my-3">{canFreeze ? "FREEZE" : <span className="count-num">{freezeLeft}</span>}</p>
               <button
@@ -438,11 +437,11 @@ export function ToddlerFocusBoard({
                 }}
                 className={`min-h-16 rounded-2xl px-3 py-2 font-black border-4 ${breath.id === item.id ? "bg-teal-200 border-teal-700" : ghost}`}
               >
-                {item.emoji} {item.title}
+                <span className="inline-flex items-center gap-2"><ClayMark emoji={item.emoji} className="w-7 h-7" size={28} />{item.title}</span>
               </button>
             ))}
           </div>
-          <p className="text-5xl mb-2">{breath.emoji}</p>
+          <ClayMark emoji={breath.emoji} className="w-14 h-14 mb-2" size={56} />
           <p className="text-lg font-black mb-4">{breath.spoken}</p>
           <button
             type="button"
@@ -477,7 +476,7 @@ export function ToddlerFocusBoard({
                 }}
                 className={`min-h-16 rounded-2xl px-3 py-2 font-black border-4 ${look.id === item.id ? "bg-teal-200 border-teal-700" : ghost}`}
               >
-                {item.emoji} {item.title}
+                <span className="inline-flex items-center gap-2"><ClayMark emoji={item.emoji} className="w-7 h-7" size={28} />{item.title}</span>
               </button>
             ))}
           </div>
@@ -504,9 +503,10 @@ export function ToddlerFocusBoard({
                       speakText("You found them.", { pitch: 1.12, rate: 0.9 });
                     }
                   }}
-                  className={`min-h-20 rounded-2xl text-4xl border-4 ${on ? "bg-teal-200 border-teal-700" : ghost}`}
+                  className={`min-h-20 rounded-2xl border-4 flex items-center justify-center ${on ? "bg-teal-200 border-teal-700" : ghost}`}
                 >
-                  {cell.emoji}
+                  <span className="sr-only">{cell.emoji}</span>
+                  <ClayMark emoji={cell.emoji} className="w-10 h-10" size={40} />
                 </button>
               );
             })}
@@ -530,11 +530,11 @@ export function ToddlerFocusBoard({
                 }}
                 className={`min-h-16 rounded-2xl px-3 py-2 font-black border-4 ${quiet.id === item.id ? "bg-teal-200 border-teal-700" : ghost}`}
               >
-                {item.emoji} {item.title}
+                <span className="inline-flex items-center gap-2"><ClayMark emoji={item.emoji} className="w-7 h-7" size={28} />{item.title}</span>
               </button>
             ))}
           </div>
-          <p className="text-5xl mb-2">{quiet.emoji}</p>
+          <ClayMark emoji={quiet.emoji} className="w-14 h-14 mb-2" size={56} />
           <p className="text-lg font-black mb-3">{quiet.spoken}</p>
           {!quietStarted ? (
             <button

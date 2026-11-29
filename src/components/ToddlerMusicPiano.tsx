@@ -5,6 +5,7 @@ import { soundEffects } from "../utils/soundEffects";
 import { speakText } from "../utils/speechUtils";
 import { awardXP, triggerCelebrationConfetti } from "../utils/gamification";
 import { payDailyMissionIfMatches } from "../data/toddler/toddlerDailyAdventure";
+import { ClayMark } from "./wonderland/ClayMark";
 
 interface KeyConfig {
   note: string;
@@ -257,7 +258,7 @@ export function ToddlerMusicPiano({
                     : "bg-white text-slate-700 border-2 border-pink-200 hover:bg-pink-50"
                 }`}
               >
-                <span>{song.emoji}</span>
+                <ClayMark emoji={song.emoji} className="w-5 h-5" size={20} />
                 <span>{song.title}</span>
               </button>
             );
