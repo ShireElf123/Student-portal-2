@@ -16,7 +16,7 @@ import { soundEffects } from "../utils/soundEffects";
 import { recordCountingCardTapped } from "../data/toddler/toddlerDailyAdventure";
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
 import { CHARACTER_ART } from "../data/toddler/toddlerArt";
-import { ClayMark, DestModeChip } from "./wonderland/ClayMark";
+import { DestModeChip } from "./wonderland/ClayMark";
 
 type Mode = "frames" | "more" | "ten" | "peek" | "shapes" | "pattern" | "after";
 
@@ -58,7 +58,7 @@ function TenFrames({
                 }}
                 className={`min-h-14 min-w-14 rounded-2xl border-4 text-xl font-black ${
                   on
-                    ? "ten-cell-on border-amber-700 text-amber-950"
+                    ? "bg-amber-300 border-amber-700 text-amber-950"
                     : n > target
                       ? "opacity-20 border-slate-300"
                       : next
@@ -66,7 +66,7 @@ function TenFrames({
                         : "bg-white/70 border-slate-300"
                 }`}
               >
-                {on ? <span className="count-num">{n}</span> : n > target ? "" : ""}
+                {on ? <span className="count-num">{n}</span> : n > target ? "" : "·"}
               </button>
             );
           })}
@@ -173,11 +173,10 @@ export function ToddlerCountingBoard({
               >
                 <p className="text-3xl font-black count-num">{item.num}</p>
                 <p className="text-sm font-black uppercase">{item.word}</p>
-                <div className="count-pebble-row mt-1">
-                  {Array.from({ length: Math.min(item.num, 5) }, (_, index) => (
-                    <ClayMark key={index} emoji={item.emoji} className="w-6 h-6" size={24} />
-                  ))}
-                </div>
+                <p className="text-2xl mt-1">
+                  {Array.from({ length: Math.min(item.num, 5) }, () => item.emoji).join("")}
+                  {item.num > 5 ? "…" : ""}
+                </p>
               </button>
             ))}
           </div>
@@ -186,8 +185,8 @@ export function ToddlerCountingBoard({
               <div className="flex flex-wrap items-center gap-3 mb-4">
                 <span className="text-6xl font-black text-indigo-600 count-num">{card.num}</span>
                 <div className="min-w-0">
-                  <p className="text-2xl font-black flex items-center gap-2">
-                    {card.word} <ClayMark emoji={card.emoji} className="w-8 h-8" size={32} />
+                  <p className="text-2xl font-black">
+                    {card.word} {card.emoji}
                   </p>
                   <p className="text-sm font-semibold opacity-80">{card.scene}</p>
                 </div>
@@ -237,11 +236,7 @@ export function ToddlerCountingBoard({
                     soundEffects.playPop();
                   }}
                 >
-                  <div className="count-pebble-row justify-center">
-                    {Array.from({ length: n }, (_, index) => (
-                      <ClayMark key={index} emoji={more.emoji} className="w-7 h-7" size={28} />
-                    ))}
-                  </div>
+                  {Array.from({ length: n }, () => more.emoji).join("")}
                   <p className="text-xl font-black mt-2 count-num">{n}</p>
                 </button>
               );
@@ -267,8 +262,7 @@ export function ToddlerCountingBoard({
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-lg font-black mb-3">{ten.spoken}</p>
           <p className="text-sm font-black mb-2">
-            <span className="count-num">{tenFilled}</span> of <span className="count-num">10</span>{" "}
-            <ClayMark emoji={ten.emoji} className="inline-block w-6 h-6 align-middle" size={24} />
+            <span className="count-num">{tenFilled}</span> of <span className="count-num">10</span> {ten.emoji}
           </p>
           <TenFrames
             filled={tenFilled}
@@ -304,11 +298,9 @@ export function ToddlerCountingBoard({
       {mode === "peek" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-lg font-black mb-3">Look. Then tap how many.</p>
-          <div className={`count-pebble-row min-h-16 mb-4 ${peekHidden ? "opacity-0" : ""}`}>
-            {Array.from({ length: peek.n }, (_, index) => (
-              <ClayMark key={index} emoji={peek.emoji} className="w-10 h-10" size={40} />
-            ))}
-          </div>
+          <p className={`text-5xl min-h-16 mb-4 ${peekHidden ? "opacity-0" : ""}`}>
+            {Array.from({ length: peek.n }, () => peek.emoji).join(" ")}
+          </p>
           <div className="flex flex-wrap gap-3">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
@@ -339,7 +331,7 @@ export function ToddlerCountingBoard({
 
       {mode === "shapes" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
-          <ClayMark emoji={shape.emoji} className="w-16 h-16 mb-2" size={64} />
+          <p className="text-5xl mb-2">{shape.emoji}</p>
           <p className="text-lg font-black mb-4">{shape.spoken}</p>
           <div className="flex flex-wrap gap-3">
             {shape.options.map((option) => (

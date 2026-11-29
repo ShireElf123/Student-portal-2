@@ -7,7 +7,7 @@ import { awardXP, awardStars, triggerCelebrationConfetti } from "../utils/gamifi
 import { recordLearningEvent, getActiveLearnerId } from "../utils/learnerBrain";
 import type { MemoryPair } from "../data/toddler/toddlerWorldPlayThemes";
 import { SHARED_VOICE } from "../data/toddler/sharedVoiceLines";
-import { ClayMark } from "./wonderland/ClayMark";
+
 
 interface CardItem {
   id: number;
@@ -279,7 +279,7 @@ export function ToddlerMemoryGame({
                     transition={{ duration: 0.2 }}
                     className="flex flex-col items-center justify-center"
                   >
-                    <ClayMark emoji={card.emoji} className="w-10 h-10 sm:w-12 sm:h-12" size={48} />
+                    <span className="text-3xl sm:text-4xl filter drop-shadow-md">{card.emoji}</span>
                     <span className="text-[10px] sm:text-xs font-black text-slate-900 mt-1 leading-none">{card.name}</span>
                   </motion.div>
                 ) : (

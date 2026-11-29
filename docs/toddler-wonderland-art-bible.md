@@ -61,7 +61,7 @@ Idle only: slow cloud drift, gentle teddy bob, Pip blink / breathe, a few meadow
 
 - **CSS**: clay lighting, per-room stage washes, dest chips/choices, playhouse theatre plate, restrained motion.
 - **SVG**: Pip mascot (body, eye, hats, accessories), meadow sparkles.
-- **Emoji**: restored as the visible artwork for animals, focus chips, and play tokens — ClayMark geometric stand-ins flattened faces.
+- **Game tokens**: Phase 8 restores the Phase 4 (`755fdfe`) emoji/CSS artwork in games, Phonics, Counting, and Focus. ClayMark glyphs are not used on those boards. Pip stays the SVG cyclops.
 - **Generated artwork**: do not generate replacement characters this phase. Keep existing room photographs.
 
 ## Preserve

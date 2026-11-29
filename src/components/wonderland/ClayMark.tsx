@@ -631,7 +631,9 @@ export function DestModeChip({
 }) {
   return (
     <button type="button" onClick={onClick} className={`dest-mode ${active ? "is-on" : "is-idle"} is-${tone}`}>
-      <ClayMark emoji={emoji} token={token} className="w-8 h-8" size={32} />
+      <span className="text-xl leading-none" aria-hidden>
+        {emoji}
+      </span>
       <span>{label}</span>
     </button>
   );

@@ -369,10 +369,9 @@ export function ToddlerColorLab({
             animate={{ scale: 1, opacity: 1 }}
             className="flex flex-col items-center justify-center space-y-3"
           >
-            <div
-              aria-hidden
-              className={`w-28 h-28 rounded-full bg-gradient-to-br ${currentResult.bgGradient} shadow-2xl animate-pulse ring-8 ring-white/20`}
-            />
+            <div className={`w-28 h-28 rounded-full bg-gradient-to-br ${currentResult.bgGradient} flex items-center justify-center text-6xl shadow-2xl animate-pulse ring-8 ring-white/20`}>
+              {currentResult.emoji}
+            </div>
             <h4 className="text-2xl font-black text-slate-900">{currentResult.title}</h4>
             <p className="text-sm text-amber-800 font-semibold max-w-sm">{currentResult.phrase}</p>
             <button
@@ -384,37 +383,12 @@ export function ToddlerColorLab({
           </motion.div>
         ) : (
           <div className="flex flex-col items-center space-y-4">
-            <div className="w-24 h-24 rounded-3xl bg-amber-50 border-2 border-dashed border-amber-300 flex items-center justify-center">
-              {selectedDrops.length === 0 && (
-                <span
-                  aria-hidden
-                  className="w-12 h-12 rounded-full opacity-40 animate-pulse"
-                  style={{ background: "radial-gradient(circle at 32% 28%, #fff7ed, #fdba74)" }}
-                />
-              )}
+            <div className="w-24 h-24 rounded-3xl bg-amber-50 border-2 border-dashed border-amber-300 flex items-center justify-center text-4xl">
+              {selectedDrops.length === 0 && <span className="opacity-40 animate-pulse">⚗️</span>}
               {selectedDrops.length === 1 && (
-                <span
-                  aria-hidden
-                  className="w-14 h-14 rounded-full animate-bounce border-4 border-white/70 shadow-inner"
-                  style={{
-                    background:
-                      selectedDrops[0].id === "red"
-                        ? "radial-gradient(circle at 32% 28%, #fecaca, #e11d48)"
-                        : selectedDrops[0].id === "yellow"
-                          ? "radial-gradient(circle at 32% 28%, #fef08a, #ca8a04)"
-                          : selectedDrops[0].id === "blue"
-                            ? "radial-gradient(circle at 32% 28%, #bfdbfe, #2563eb)"
-                            : "radial-gradient(circle at 32% 28%, #ffffff, #cbd5e1)",
-                  }}
-                />
+                <span className="text-5xl animate-bounce">{selectedDrops[0].emoji}</span>
               )}
-              {selectedDrops.length === 2 && (
-                <span
-                  aria-hidden
-                  className="w-14 h-14 rounded-full animate-spin"
-                  style={{ background: "radial-gradient(circle at 32% 28%, #fef08a, #f59e0b 42%, #fb7185)" }}
-                />
-              )}
+              {selectedDrops.length === 2 && <span className="text-5xl animate-spin">✨</span>}
             </div>
 
             <div className="text-sm font-bold text-slate-800">
@@ -456,20 +430,7 @@ export function ToddlerColorLab({
                   : `bg-gradient-to-b ${color.colorClass} border-black/40 border-b-black/60 text-white ${color.glowColor}`
               }`}
             >
-              <span
-                aria-hidden
-                className="w-12 h-12 rounded-full border-4 border-white/70 shadow-inner"
-                style={{
-                  background:
-                    color.id === "red"
-                      ? "radial-gradient(circle at 32% 28%, #fecaca, #e11d48)"
-                      : color.id === "yellow"
-                        ? "radial-gradient(circle at 32% 28%, #fef08a, #ca8a04)"
-                        : color.id === "blue"
-                          ? "radial-gradient(circle at 32% 28%, #bfdbfe, #2563eb)"
-                          : "radial-gradient(circle at 32% 28%, #ffffff, #cbd5e1)",
-                }}
-              />
+              <span className="text-4xl filter drop-shadow">{color.emoji}</span>
               <span className="text-xs sm:text-sm font-black text-white drop-shadow-sm">{color.name}</span>
             </motion.button>
           );

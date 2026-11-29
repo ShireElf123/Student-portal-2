@@ -18,7 +18,7 @@ import { recordPhonicsLetterTapped } from "../data/toddler/toddlerDailyAdventure
 import { ToddlerLetterTrace } from "./ToddlerLetterTrace";
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
 import { CHARACTER_ART } from "../data/toddler/toddlerArt";
-import { ClayMark, DestModeChip } from "./wonderland/ClayMark";
+import { DestModeChip } from "./wonderland/ClayMark";
 
 type Mode = "letters" | "hunt" | "blend" | "families" | "sight" | "order";
 
@@ -115,7 +115,7 @@ export function ToddlerPhonicsBoard({
                     {item.letter}
                     <span className="text-2xl font-bold opacity-70">{item.letter.toLowerCase()}</span>
                   </span>
-                  <ClayMark emoji={item.emoji} className="w-9 h-9 my-0.5" size={36} />
+                  <span className="text-3xl">{item.emoji}</span>
                   <span className="text-sm font-black">{item.word}</span>
                 </button>
               );
@@ -130,8 +130,7 @@ export function ToddlerPhonicsBoard({
                 </span>
                 <div>
                   <p className="text-2xl font-black">
-                    {tile.letter} for {tile.word}{" "}
-                    <ClayMark emoji={tile.emoji} className="inline-block w-8 h-8 align-middle" size={32} />
+                    {tile.letter} for {tile.word} {tile.emoji}
                   </p>
                   <p className="text-sm font-semibold opacity-80">{tile.sound}</p>
                 </div>
@@ -151,7 +150,7 @@ export function ToddlerPhonicsBoard({
                     className={`min-h-20 rounded-3xl p-4 text-left border-b-4 ${isMeadow ? "bg-pink-50 border-pink-300" : "bg-white/10 border-pink-400"}`}
                     onClick={() => speakText(`${tile.letter} in ${example.word}.`, { pitch: 1.16, rate: 0.9 })}
                   >
-                    <ClayMark emoji={example.emoji} className="w-10 h-10" size={40} />
+                    <span className="text-4xl">{example.emoji}</span>
                     <p className="text-xl font-black">{example.word}</p>
                   </button>
                 ))}
@@ -183,7 +182,7 @@ export function ToddlerPhonicsBoard({
       {mode === "hunt" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-sm font-black uppercase tracking-wide opacity-70">Hear the word. Tap the first letter.</p>
-          <ClayMark emoji={hunt.emoji} className="w-16 h-16 my-3" size={64} />
+          <p className="text-5xl my-3">{hunt.emoji}</p>
           <p className="text-3xl font-black mb-4">{hunt.word}</p>
           <button
             type="button"
@@ -225,9 +224,7 @@ export function ToddlerPhonicsBoard({
       {mode === "blend" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-sm font-black uppercase tracking-wide opacity-70">Tap the letters in order. Then the word.</p>
-          <div className="my-3">
-            {blendStep >= 3 ? <ClayMark emoji={blend.emoji} className="w-16 h-16" size={64} /> : <span className="text-5xl">▢</span>}
-          </div>
+          <p className="text-5xl my-3">{blendStep >= 3 ? blend.emoji : "◻️"}</p>
           <p className="text-3xl font-black mb-4">{blendStep >= 3 ? blend.word : "· · ·"}</p>
           <div className="flex flex-wrap gap-3">
             {blend.letters.map((letter, index) => (
@@ -286,7 +283,7 @@ export function ToddlerPhonicsBoard({
                 }}
                 className={`min-h-24 rounded-3xl p-4 text-left border-b-4 ${family?.rime === item.rime ? "bg-pink-200 border-pink-600" : ghost}`}
               >
-                <ClayMark emoji={item.emoji} className="w-9 h-9" size={36} />
+                <span className="text-3xl">{item.emoji}</span>
                 <p className="text-xl font-black">-{item.rime}</p>
                 <p className="text-sm font-bold">{item.words.map((word) => word.word).join(" · ")}</p>
               </button>
@@ -301,7 +298,7 @@ export function ToddlerPhonicsBoard({
                   className={`min-h-24 rounded-[2rem] p-5 text-left border-4 ${panel}`}
                   onClick={() => speakText(`${word.word}. /${family.rime}/.`, { pitch: 1.16, rate: 0.88 })}
                 >
-                  <ClayMark emoji={word.emoji} className="w-12 h-12" size={48} />
+                  <span className="text-5xl">{word.emoji}</span>
                   <p className="text-2xl font-black mt-1">{word.word}</p>
                 </button>
               ))}
@@ -341,7 +338,7 @@ export function ToddlerPhonicsBoard({
 
       {mode === "sight" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
-          <ClayMark emoji={sight.emoji} className="w-16 h-16 mb-2" size={64} />
+          <p className="text-5xl mb-2">{sight.emoji}</p>
           <p className="text-lg font-black mb-1">Find {sight.word}</p>
           <p className="text-sm font-semibold mb-4 opacity-80">{sight.spoken}</p>
           <div className="flex flex-wrap gap-2">

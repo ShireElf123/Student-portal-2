@@ -27,6 +27,7 @@ const games = [
   "color-magic",
   "bubble-pop",
   "shape-match",
+  "bus-stop",
 ];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -87,6 +88,19 @@ const browser = await puppeteer.launch({
 
 const page = await browser.newPage();
 await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+
+const emojiFont = process.env.EMOJI_FONT || "/tmp/noto-emoji/package/files/noto-color-emoji-emoji-400-normal.woff2";
+if (fs.existsSync(emojiFont)) {
+  const b64 = fs.readFileSync(emojiFont).toString("base64");
+  await page.evaluateOnNewDocument((css) => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const style = document.createElement("style");
+      style.textContent = css;
+      document.head.appendChild(style);
+    });
+  }, `@font-face{font-family:"Noto Color Emoji";src:url(data:font/woff2;base64,${b64}) format("woff2");}
+html,body,button,span,p,div{font-family:Fredoka,Nunito,system-ui,"Noto Color Emoji",sans-serif;}`);
+}
 
 await page.goto(BASE, { waitUntil: "networkidle0", timeout: 60000 });
 await page.evaluate(() => {

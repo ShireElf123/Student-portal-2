@@ -16,7 +16,6 @@ import {
   recordDailySetMember,
 } from "../data/toddler/toddlerDailyAdventure";
 import { DEFAULT_SAFARI_FRIENDS, type SafariFriend } from "../data/toddler/toddlerWorldPlayThemes";
-import { ClayMark } from "./wonderland/ClayMark";
 
 type Animal = SafariFriend;
 
@@ -344,10 +343,7 @@ export function ToddlerAnimalSafari({
                     className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-2xl mx-auto border-2 border-amber-200"
                   />
                 ) : (
-                  <div className="text-5xl sm:text-6xl">
-                    <span className="sr-only">{animal.emoji}</span>
-                    <ClayMark emoji={animal.emoji} token={animal.id} className="w-20 h-20 sm:w-24 sm:h-24 mx-auto" size={96} />
-                  </div>
+                  <div className="text-5xl sm:text-6xl">{animal.emoji}</div>
                 )}
               </div>
 
@@ -379,7 +375,7 @@ export function ToddlerAnimalSafari({
               className="w-16 h-16 object-cover rounded-2xl border-2 border-emerald-200"
             />
           ) : (
-            <ClayMark emoji={selectedAnimal.emoji} token={selectedAnimal.id} className="w-16 h-16" size={64} />
+            <div className="text-5xl">{selectedAnimal.emoji}</div>
           )}
           <div className="space-y-1 text-left">
             <h4 className="text-lg font-black text-slate-900 flex items-center gap-2 flex-wrap">
