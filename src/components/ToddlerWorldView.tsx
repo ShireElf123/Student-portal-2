@@ -1101,9 +1101,7 @@ export function ToddlerWorldView({
                     className={`snap-start shrink-0 min-h-12 px-4 rounded-2xl font-black text-sm border-b-4 shadow-md ${
                       on
                         ? "bg-amber-400 text-amber-950 border-amber-700"
-                        : isMeadow
-                          ? "bg-white text-slate-800 border-amber-200"
-                          : "bg-white/10 text-white border-white/20"
+                        : "dest-ghost text-slate-800 border-amber-200"
                     }`}
                   >
                     {shelf.emoji} {shelf.label}

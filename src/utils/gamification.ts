@@ -20,8 +20,8 @@ export const DEFAULT_BUDDY: BuddyCompanionConfig = {
   archetype: "monster",
   color: "purple",
   eyeStyle: "cyclops",
-  hat: "explorer",
-  accessory: "bowtie",
+  hat: "none",
+  accessory: "none",
   catchphrase: "Let's explore and discover wonders today!",
 };
 

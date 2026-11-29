@@ -1437,7 +1437,7 @@ export function ToddlerQuizzesAndGames({
 
                 <button
                   onClick={() => speakText(currentShape.spokenPrompt, { pitch: 1.2, rate: 0.88 })}
-                  className="flex items-center gap-1.5 min-h-12 px-3 py-1.5 rounded-xl bg-white text-violet-900 font-bold text-xs border-b-4 border-violet-400 cursor-pointer"
+                  className="flex items-center gap-1.5 min-h-12 px-3 py-1.5 rounded-xl play-chip font-bold text-xs cursor-pointer"
                 >
                   <Volume2 size={15} />
                   <span>Hear Again</span>
@@ -1449,7 +1449,7 @@ export function ToddlerQuizzesAndGames({
                   {currentShape.prompt}
                 </h3>
                 <span className="play-chip inline-block px-4 py-1 rounded-full text-sm font-bold">
-                  ✨ Color & Shape Identification
+                  Color and shape
                 </span>
               </div>
 
@@ -1498,7 +1498,7 @@ export function ToddlerQuizzesAndGames({
 
               <div className="mt-8 pt-4 border-t border-violet-200 flex flex-wrap items-center justify-between gap-2 text-sm play-copy">
                 <span className="flex items-center gap-1.5 font-bold">
-                  <span>🎨</span> Great for visual discrimination and color recognition!
+                  Find the matching clay shape.
                 </span>
                 <span>Tap any shape to answer</span>
               </div>

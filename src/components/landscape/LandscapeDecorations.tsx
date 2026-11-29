@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { soundEffects } from "../../utils/soundEffects";
 
 /**
@@ -251,6 +251,7 @@ export function CharacterAnchor({
   position = "top-right",
   onClick,
 }: CharacterAnchorProps) {
+  const reduceMotion = useReducedMotion();
   const posClasses = {
     "top-left": "-top-7 -left-3 sm:-top-9 sm:-left-5",
     "top-right": "-top-7 -right-3 sm:-top-9 sm:-right-5",
@@ -259,10 +260,10 @@ export function CharacterAnchor({
 
   return (
     <motion.div
-      whileHover={{ scale: 1.08, rotate: [0, -4, 4, 0] }}
-      whileTap={{ scale: 0.94 }}
+      whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
       onClick={onClick}
-      className={`absolute ${posClasses} z-20 flex items-center gap-2 bg-gradient-to-tr from-white to-amber-50 rounded-2xl p-2 sm:p-2.5 shadow-xl border-2 border-amber-300 select-none cursor-pointer`}
+      className={`wonder-character-anchor absolute ${posClasses} z-20 flex items-center gap-2 rounded-2xl p-2 sm:p-2.5 select-none ${onClick ? "cursor-pointer" : ""}`}
     >
       {image ? (
         <img

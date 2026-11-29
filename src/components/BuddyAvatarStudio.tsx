@@ -98,8 +98,8 @@ export function BuddyAvatarStudio({ onDone, onBack }: BuddyAvatarStudioProps) {
     archetype: "monster",
     color: "purple",
     eyeStyle: "cyclops",
-    hat: "explorer",
-    accessory: "bowtie",
+    hat: "none",
+    accessory: "none",
     catchphrase: "Let's explore and discover wonders today!",
   };
 

@@ -117,7 +117,7 @@ export function ToddlerFocusBoard({
   const [canFreeze, setCanFreeze] = useState(false);
 
   const panel = "dest-panel dest-focus-panel text-slate-900";
-  const ghost = "bg-white text-slate-900 border-teal-200";
+  const ghost = "dest-ghost text-slate-900 border-teal-200";
   const movePool = body === "floppy" ? MOVE_ROUNDS.filter((round) => round.kind === "cardio") : MOVE_ROUNDS;
 
   useEffect(() => {

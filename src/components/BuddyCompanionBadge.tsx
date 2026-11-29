@@ -21,12 +21,7 @@ const COLOR_MAP: Record<BuddyColor, { body: string; dark: string; light: string;
 };
 
 function isSculptedPip(buddy: BuddyCompanionConfig) {
-  return (
-    buddy.archetype === "monster" &&
-    buddy.color === "purple" &&
-    buddy.eyeStyle === "cyclops" &&
-    buddy.hat === "explorer"
-  );
+  return buddy.archetype === "monster" && buddy.color === "purple" && buddy.eyeStyle === "cyclops";
 }
 
 export function BuddyCompanionBadge({
@@ -42,8 +37,8 @@ export function BuddyCompanionBadge({
     archetype: "monster",
     color: "purple",
     eyeStyle: "cyclops",
-    hat: "explorer",
-    accessory: "bowtie",
+    hat: "none",
+    accessory: "none",
     catchphrase: "Ready for adventure!",
   };
 
@@ -74,14 +69,79 @@ export function BuddyCompanionBadge({
       transition={bob ? { repeat: Infinity, duration: 3.4, ease: "easeInOut" } : undefined}
     >
       {isSculptedPip(current) ? (
-        <img
-          src={CHARACTER_ART.pip}
-          alt=""
-          width={sizePx}
-          height={sizePx}
-          decoding="async"
-          className="w-full h-full object-contain pointer-events-none"
-        />
+        <>
+          <img
+            src={CHARACTER_ART.pip}
+            alt=""
+            width={sizePx}
+            height={sizePx}
+            decoding="async"
+            className="w-full h-full object-contain pointer-events-none"
+          />
+          {(current.hat && current.hat !== "none") || (current.accessory && current.accessory !== "none") ? (
+            <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" aria-hidden>
+              {current.hat === "explorer" && (
+                <g>
+                  <ellipse cx="50" cy="18" rx="28" ry="6" fill="#3f6212" />
+                  <path d="M34 17 Q37 4 50 3 Q63 4 66 17 Z" fill="#65a30d" />
+                  <rect x="36" y="13" width="28" height="3.5" rx="1" fill="#92400e" />
+                </g>
+              )}
+              {current.hat === "party" && <path d="M38 20 L50 2 L62 20 Z" fill="#f43f5e" />}
+              {current.hat === "crown" && (
+                <path d="M32 18 L36 6 L44 14 L50 4 L56 14 L64 6 L68 18 Z" fill="#facc15" />
+              )}
+              {current.hat === "wizard" && (
+                <g>
+                  <ellipse cx="50" cy="20" rx="24" ry="5" fill="#4338ca" />
+                  <path d="M36 20 Q46 2 62 4 Q52 14 64 20 Z" fill="#6366f1" />
+                </g>
+              )}
+              {current.hat === "astronaut" && (
+                <circle cx="50" cy="48" r="36" fill="none" stroke="#e2e8f0" strokeWidth="4" opacity="0.7" />
+              )}
+              {current.hat === "baker" && (
+                <g>
+                  <ellipse cx="50" cy="18" rx="20" ry="7" fill="#fff7ed" />
+                  <ellipse cx="50" cy="10" rx="12" ry="8" fill="#fff" />
+                </g>
+              )}
+              {current.hat === "rain" && (
+                <g>
+                  <path d="M30 20 L50 4 L70 20 Z" fill="#1d4ed8" />
+                  <ellipse cx="50" cy="20" rx="22" ry="4" fill="#2563eb" />
+                </g>
+              )}
+              {current.hat === "sailor" && (
+                <g>
+                  <rect x="32" y="10" width="36" height="10" rx="2" fill="#1e3a8a" />
+                  <rect x="26" y="18" width="48" height="4" fill="#e2e8f0" />
+                </g>
+              )}
+              {current.accessory === "bowtie" && (
+                <g>
+                  <polygon points="42,78 50,81 42,84" fill="#ef4444" />
+                  <polygon points="58,78 50,81 58,84" fill="#ef4444" />
+                  <circle cx="50" cy="81" r="2.2" fill="#fbbf24" />
+                </g>
+              )}
+              {current.accessory === "medal" && (
+                <g>
+                  <circle cx="50" cy="86" r="4.5" fill="#f59e0b" />
+                </g>
+              )}
+              {current.accessory === "balloon" && (
+                <ellipse cx="78" cy="22" rx="8" ry="11" fill="#ec4899" />
+              )}
+              {current.accessory === "letter" && (
+                <rect x="68" y="62" width="18" height="12" rx="1" fill="#fef3c7" />
+              )}
+              {current.accessory === "lantern" && (
+                <rect x="72" y="58" width="12" height="16" rx="2" fill="#f59e0b" />
+              )}
+            </svg>
+          ) : null}
+        </>
       ) : (
       <svg
         viewBox="0 0 100 100"
@@ -114,15 +174,15 @@ export function BuddyCompanionBadge({
         {/* BODY SHAPES PER ARCHETYPE */}
         {current.archetype === "monster" && (
           <g>
-            <path d="M24 34 Q16 16 30 24 Z" fill={colors.dark} />
-            <path d="M76 34 Q84 16 70 24 Z" fill={colors.dark} />
-            <ellipse cx="50" cy="58" rx="34" ry="32" fill={`url(#clay-${uid})`} />
-            <ellipse cx="40" cy="48" rx="16" ry="12" fill={`url(#spec-${uid})`} />
-            <ellipse cx="50" cy="68" rx="16" ry="12" fill={colors.light} opacity="0.18" />
-            <ellipse cx="36" cy="88" rx="8" ry="5.5" fill={colors.dark} />
-            <ellipse cx="64" cy="88" rx="8" ry="5.5" fill={colors.dark} />
-            <ellipse cx="16" cy="62" rx="6" ry="8" fill={colors.dark} transform="rotate(12 16 62)" />
-            <ellipse cx="84" cy="62" rx="6" ry="8" fill={colors.dark} transform="rotate(-12 84 62)" />
+            <ellipse cx="22" cy="28" rx="7" ry="10" fill={colors.dark} transform="rotate(-18 22 28)" />
+            <ellipse cx="78" cy="28" rx="7" ry="10" fill={colors.dark} transform="rotate(18 78 28)" />
+            <path d="M44 14 q6-10 12 0 q-2 8-6 8 q-4 0-6-8z" fill={colors.mid} />
+            <ellipse cx="50" cy="58" rx="36" ry="34" fill={`url(#clay-${uid})`} />
+            <ellipse cx="38" cy="46" rx="14" ry="11" fill={`url(#spec-${uid})`} />
+            <ellipse cx="28" cy="78" rx="9" ry="7" fill={colors.dark} opacity="0.55" />
+            <ellipse cx="72" cy="78" rx="9" ry="7" fill={colors.dark} opacity="0.55" />
+            <ellipse cx="36" cy="90" rx="10" ry="6" fill={colors.dark} />
+            <ellipse cx="64" cy="90" rx="10" ry="6" fill={colors.dark} />
           </g>
         )}
 
@@ -176,12 +236,13 @@ export function BuddyCompanionBadge({
         {/* EYES STYLES */}
         {current.eyeStyle === "cyclops" && (
           <g className={bob ? "wonder-buddy-eye" : undefined}>
-            <ellipse cx="50" cy="53" rx="16" ry="15" fill="#fff7ed" />
-            <ellipse cx="50" cy="53" rx="14" ry="13" fill="#fefce8" stroke="#4c1d95" strokeWidth="1.6" />
-            <circle cx="51" cy="53" r="8" fill="#22d3ee" />
-            <circle cx="51" cy="53" r="5" fill="#0369a1" />
-            <circle cx="51" cy="53" r="2.6" fill="#0f172a" />
-            <circle cx="54" cy="49" r="2.2" fill="#fffdf7" />
+            <ellipse cx="50" cy="52" rx="22" ry="20" fill="#fde68a" />
+            <ellipse cx="50" cy="52" rx="19" ry="17" fill="#fffdf7" />
+            <circle cx="51" cy="53" r="12" fill="#22d3ee" />
+            <circle cx="51" cy="53" r="8" fill="#0e7490" />
+            <circle cx="51" cy="53" r="4.2" fill="#0f172a" />
+            <circle cx="55" cy="48" r="3.2" fill="#fffdf7" />
+            <circle cx="47" cy="50" r="1.4" fill="#fffdf7" opacity="0.8" />
           </g>
         )}
 

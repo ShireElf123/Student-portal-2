@@ -52,7 +52,9 @@ export type ClayToken =
   | "triangle"
   | "turtle"
   | "umbrella"
-  | "ear";
+  | "ear"
+  | "cloud"
+  | "rainbow";
 
 const EMOJI_TOKEN: Record<string, ClayToken> = {
   "🍎": "apple",
@@ -123,6 +125,13 @@ const EMOJI_TOKEN: Record<string, ClayToken> = {
   "🔁": "block",
   "➡️": "block",
   "👂": "ear",
+  "☁️": "cloud",
+  "🌈": "rainbow",
+  "⚡": "star",
+  "🐛": "snail",
+  "🔊": "ear",
+  "😴": "moon",
+  "🙂": "flower",
 };
 
 function tokenOf(emoji?: string, token?: string): ClayToken | "ear" | string {
@@ -500,6 +509,22 @@ function glyph(kind: string): React.ReactNode {
       );
     case "ear":
       return body("M18 20c-6 8-6 24 4 28 8 4 12-6 10-16 8 4 16-2 14-12-2-10-18-12-28 0z", "#fdba74");
+    case "cloud":
+      return (
+        <>
+          <ellipse cx="24" cy="36" rx="12" ry="10" fill="#e0f2fe" />
+          <ellipse cx="40" cy="32" rx="14" ry="12" fill="#fffdf7" />
+          <ellipse cx="48" cy="38" rx="10" ry="8" fill="#bae6fd" />
+        </>
+      );
+    case "rainbow":
+      return (
+        <>
+          <path d="M12 44a20 20 0 0 1 40 0" stroke="#fb7185" strokeWidth="4" fill="none" />
+          <path d="M16 44a16 16 0 0 1 32 0" stroke="#fbbf24" strokeWidth="4" fill="none" />
+          <path d="M20 44a12 12 0 0 1 24 0" stroke="#38bdf8" strokeWidth="4" fill="none" />
+        </>
+      );
     default:
       return <ellipse cx="32" cy="34" rx="16" ry="14" fill="#fda4af" />;
   }
@@ -520,13 +545,8 @@ export function DestModeChip({
   onClick: () => void;
   tone?: "rose" | "indigo" | "teal";
 }) {
-  const tones = {
-    rose: active ? "bg-pink-400 border-pink-700 text-pink-950" : "bg-white border-pink-200 text-slate-800",
-    indigo: active ? "bg-indigo-400 border-indigo-700 text-indigo-950" : "bg-white border-indigo-200 text-slate-800",
-    teal: active ? "bg-teal-400 border-teal-700 text-teal-950" : "bg-white border-teal-200 text-slate-800",
-  } as const;
   return (
-    <button type="button" onClick={onClick} className={`dest-mode ${tones[tone]}`}>
+    <button type="button" onClick={onClick} className={`dest-mode ${active ? "is-on" : "is-idle"} is-${tone}`}>
       <ClayMark emoji={emoji} token={token} className="w-8 h-8" size={32} />
       <span>{label}</span>
     </button>

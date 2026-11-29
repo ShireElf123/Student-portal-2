@@ -260,11 +260,11 @@ export function ToddlerAnimalSafari({
             }}
             className={`px-4 py-2 rounded-2xl font-black text-xs transition-all cursor-pointer border-b-4 ${
               activeMode === "detective"
-                ? "bg-gradient-to-r from-amber-500 to-yellow-400 text-amber-950 border-amber-700 shadow-md scale-105"
-                : "bg-white text-slate-700 border-amber-200 hover:bg-amber-50"
+                ? "bg-emerald-500 text-white border-emerald-800 shadow-md scale-105"
+                : "bg-white/80 text-emerald-900 border-emerald-200 hover:bg-emerald-50"
             }`}
           >
-            🕵️ Safari Sound Detective
+            Safari Sound Detective
           </button>
 
           <button
@@ -276,33 +276,32 @@ export function ToddlerAnimalSafari({
             }}
             className={`px-4 py-2 rounded-2xl font-black text-xs transition-all cursor-pointer border-b-4 ${
               activeMode === "explore"
-                ? "bg-gradient-to-r from-lime-500 to-green-600 text-white border-green-800 shadow-md scale-105"
-                : "bg-white text-slate-700 border-amber-200 hover:bg-amber-50"
+                ? "bg-teal-500 text-white border-teal-800 shadow-md scale-105"
+                : "bg-white/80 text-emerald-900 border-emerald-200 hover:bg-emerald-50"
             }`}
           >
-            🔍 Free Safari Explorer
+            Free Safari Explorer
           </button>
         </div>
       </div>
 
       {activeMode === "detective" && (
-        <div className="play-panel p-5 sm:p-6 text-center space-y-3 bg-white">
+        <div className="play-panel p-5 sm:p-6 text-center space-y-3">
           <div className="flex items-center justify-center gap-2 flex-wrap">
-            <div className="text-xs font-black text-amber-800 uppercase tracking-widest">
+            <div className="text-xs font-black text-emerald-900 uppercase tracking-widest">
               Mystery Animal Call
             </div>
             <div className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-400 font-black text-xs">
-              🕵️ Solved: {score}
+              Solved: {score}
             </div>
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900 flex items-center justify-center gap-3">
-            <span>🔊</span>
             <span className="tracking-wide">"{targetAnimal.soundText}"</span>
           </div>
           <div className="flex justify-center gap-3 pt-1 flex-wrap">
             <button
               onClick={handlePlayTargetSound}
-              className="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-xs border-b-4 border-amber-600 shadow-md cursor-pointer flex items-center gap-2 active:border-b-0 active:translate-y-1"
+              className="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs border-b-4 border-emerald-800 shadow-md cursor-pointer flex items-center gap-2 active:border-b-0 active:translate-y-1"
             >
               <Volume2 size={16} />
               <span>Hear Sound Again</span>

@@ -7,7 +7,7 @@ The experience is an **illustrated world the interface lives inside** — not pi
 ## Character language
 
 - **Brand teddy** (home mark): honey-brown polymer-clay fur, round head a little larger than the body, cream muzzle, peach inner ears, small stitched smile, glossy dark eyes with a white catchlight. Short round limbs. Cream belly patch. Greeting pose (one paw raised) is the home mark.
-- **Buddy / Pip**: the primary mascot is a **sculpted purple clay cyclops** with a large eye, explorer hat, and gold bowtie. Default colour is grape-violet (`#7c3aed`), not pink. Home and large sizes use the original transparent clay portrait (`/cast/pip-clay.png`). The customisable SVG companion stays for hats, colours, and archetypes — same species, richer clay lighting. Idle bob + occasional blink. Do not replace Pip with a fox, robot, or new species. Do not generate a different-looking Pip per destination.
+- **Buddy / Pip**: a **soft purple clay cyclops monster**, not a humanoid toy. Round grape-blob body, one enormous glossy eye, small nubby horns, a tuft of purple hair, stubby feet, mischievous smile. Default colour grape-violet (`#7c3aed`). Portrait: `/cast/pip-clay.png`. Hats and colours overlay the same blob species via SVG — never a second character. Idle bob + blink. Do not replace Pip with a fox, robot, or person.
 - Proportions: toddler-toy (about 1.2 head-to-body). Eyes sit low on the face.
 - Lighting: soft key from the **upper left**. Warm cream highlights, cool-green bounce in shadow.
 - Outline: none, or a hairline darker-than-local-color edge. No thick cartoon ink.
@@ -57,11 +57,11 @@ Do not impose one accent everywhere. Do not restyle Games or Playhouse meadows t
 
 Idle only: slow cloud drift, gentle teddy bob, Pip blink / breathe, a few meadow blooms swaying, one butterfly, tree stays still. Honour `prefers-reduced-motion`. Never animate everything at once.
 
-## How to make things (Phase 6)
+## How to make things (Phase 7)
 
-- **CSS**: clay lighting, contact shadows, letter-blocks, meadow blooms, play-card highlights, restrained motion.
-- **SVG**: customisable Pip parts, ClayMark tokens, meadow sparkles.
-- **Generated artwork**: only where sculpture needs photographic clay detail (default Pip portrait). Do not wallpaper destinations with unrelated AI plates.
+- **CSS**: clay lighting, per-room stage washes, dest chips/choices, playhouse theatre plate, restrained motion.
+- **SVG**: customisable Pip parts (hats/accessories overlay the clay portrait), ClayMark tokens, meadow sparkles.
+- **Generated artwork**: only where sculpture needs photographic clay detail (default Pip portrait). Do not wallpaper destinations with unrelated AI plates. Keep existing room photographs.
 
 ## Preserve
 

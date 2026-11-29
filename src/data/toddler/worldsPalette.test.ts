@@ -37,4 +37,20 @@ describe("Worlds meadow palette", () => {
     expect(games).toContain("255, 253, 247");
     expect(css).toContain("rgba(255, 253, 247, 0.9)");
   });
+
+  it("gives each destination its own stage wash", () => {
+    const css = fs.readFileSync(path.join(root, "src/index.css"), "utf8");
+    for (const place of [
+      "worlds",
+      "books",
+      "games",
+      "focus",
+      "playhouse",
+      "phonics",
+      "counting",
+      "avatar-studio",
+    ]) {
+      expect(css).toContain(`.wonder-place-${place} .wonder-place-stage`);
+    }
+  });
 });

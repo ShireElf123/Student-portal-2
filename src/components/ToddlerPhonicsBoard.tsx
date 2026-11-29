@@ -58,7 +58,7 @@ export function ToddlerPhonicsBoard({
   const huntChoices = useMemo(() => shuffle([hunt.letter, ...hunt.decoys]), [hunt]);
 
   const panel = "dest-panel dest-phonics-panel text-slate-900";
-  const ghost = "bg-white text-slate-900 border-pink-200";
+  const ghost = "dest-ghost text-slate-900 border-pink-200";
 
   const openTile = (next: PhonicsTile) => {
     setTile(next);
