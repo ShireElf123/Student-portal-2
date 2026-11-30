@@ -332,7 +332,37 @@ describe("counting growth bands", () => {
       "Night Lamps!",
       "Click!",
     ]);
-    expect(farmCountingVictoryLines("Quiet Moons", 5)).toBeNull();
+    expect(farmCountingVictoryLines("Quiet Moons", 5)).toEqual([
+      "Hooray! That's right!",
+      "5!",
+      "Quiet Moons!",
+      "Glow!",
+    ]);
+    expect(farmCountingVictoryLines("Soft Socks", 10)).toEqual([
+      "Hooray! That's right!",
+      "10!",
+      "Soft Socks!",
+      "Flop!",
+    ]);
+    expect(farmCountingVictoryLines("Busy Bees", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Busy Bees!",
+      "Buzz!",
+    ]);
+    expect(farmCountingVictoryLines("Ladybugs", 7)).toEqual([
+      "Hooray! That's right!",
+      "7!",
+      "Ladybugs!",
+      "Crawl!",
+    ]);
+    expect(farmCountingVictoryLines("Garden Ants", 13)).toEqual([
+      "Hooray! That's right!",
+      "13!",
+      "Garden Ants!",
+      "Tiny steps!",
+    ]);
+    expect(farmCountingVictoryLines("Garden Snails", 4)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -354,6 +384,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("bedroom-lamp", "Night Lamps", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("owl-wood", "Sleepy Owls", 7)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("star-balcony", "Twinkle Stars", 5)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("porch-moths", "Quiet Moons", 5)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("flower-bed", "Busy Bees", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("pond-edge", "Ladybugs", 6)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("compost-heap", "Garden Ants", 8)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Trail Stones", 3)).toBe(false);
   });
 });

@@ -181,6 +181,16 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Night Lamps!")).toBe("/audio/voice/count-night-lamps-item.mp3");
     expect(clipSrc("Click!")).toBe("/audio/voice/count-night-lamps-click.mp3");
     expect(clipSrc("Quiet Moons!")).toBe("/audio/voice/count-quiet-moons-item.mp3");
+    expect(clipSrc("Glow!")).toBe("/audio/voice/count-quiet-moons-glow.mp3");
+    expect(clipSrc("Soft Socks!")).toBe("/audio/voice/count-soft-socks-item.mp3");
+    expect(clipSrc("Flop!")).toBe("/audio/voice/count-soft-socks-flop.mp3");
+    expect(clipSrc("Busy Bees!")).toBe("/audio/voice/count-busy-bees-item.mp3");
+    expect(clipSrc("Buzz!")).toBe("/audio/voice/count-busy-bees-buzz.mp3");
+    expect(clipSrc("Ladybugs!")).toBe("/audio/voice/count-ladybugs-item.mp3");
+    expect(clipSrc("Crawl!")).toBe("/audio/voice/count-ladybugs-crawl.mp3");
+    expect(clipSrc("Garden Ants!")).toBe("/audio/voice/count-garden-ants-item.mp3");
+    expect(clipSrc("Tiny steps!")).toBe("/audio/voice/count-garden-ants-steps.mp3");
+    expect(clipSrc("Garden Snails!")).toBe("/audio/voice/count-garden-snails-item.mp3");
   });
 
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {

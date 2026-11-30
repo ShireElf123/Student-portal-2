@@ -101,6 +101,11 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Twinkle Stars": "Twinkle!",
   "Sleepy Owls": "Hoot!",
   "Night Lamps": "Click!",
+  "Quiet Moons": "Glow!",
+  "Soft Socks": "Flop!",
+  "Busy Bees": "Buzz!",
+  "Ladybugs": "Crawl!",
+  "Garden Ants": "Tiny steps!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
@@ -128,6 +133,10 @@ const ANIMAL_WORLD_COUNT_AREAS = new Set([
   "owl-wood",
   "star-balcony",
   "porch-moths",
+  "flower-bed",
+  "pond-edge",
+  "night-jar",
+  "compost-heap",
 ]);
 
 export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {
