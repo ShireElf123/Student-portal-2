@@ -236,7 +236,7 @@ export function ToddlerCountingBoard({
                     soundEffects.playPop();
                   }}
                 >
-                  {Array.from({ length: n }, () => more.emoji).join("")}
+                  <span className="wonder-emoji">{Array.from({ length: n }, () => more.emoji).join("")}</span>
                   <p className="text-xl font-black mt-2 count-num">{n}</p>
                 </button>
               );

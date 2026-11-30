@@ -1738,3 +1738,8 @@
 .wonder-place[data-testid="wonder-destination-phonics"] { --place-rim: #fb7185; }
 .wonder-place[data-testid="wonder-destination-counting"] { --place-rim: #818cf8; }
 .wonder-place[data-testid="wonder-destination-avatar-studio"] { --place-rim: #f9a8d4; }
+
+.wonder-emoji { filter: url(#wonder-clay-emoji); }
+@media (prefers-reduced-motion: reduce) {
+  .wonder-emoji { filter: drop-shadow(0 4px 3px rgba(59, 42, 26, 0.28)); }
+}
