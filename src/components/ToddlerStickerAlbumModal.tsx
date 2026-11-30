@@ -27,7 +27,10 @@ export function ToddlerStickerAlbumModal({
       soundEffects.playStarSparkle();
       speakText(`${sticker.name}! ${sticker.description}`, { pitch: 1.15 });
     } else {
-      speakText(`Locked sticker: ${sticker.name}. Earn ${sticker.requiredStars} stars to unlock this sticker! You have ${starsCount} stars.`, { pitch: 1.1 });
+      speakText(
+        `Locked sticker: ${sticker.name}. Earn ${sticker.requiredStars} stars to unlock this sticker!`,
+        { pitch: 1.1 },
+      );
     }
   };
 
