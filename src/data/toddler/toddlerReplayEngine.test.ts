@@ -116,7 +116,37 @@ describe("counting growth bands", () => {
       "Trail Stones!",
       "Clack!",
     ]);
-    expect(farmCountingVictoryLines("Shiny Stars", 3)).toBeNull();
+    expect(farmCountingVictoryLines("Shiny Stars", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Shiny Stars!",
+      "Twinkle twinkle!",
+    ]);
+    expect(farmCountingVictoryLines("Sweet Apples", 7)).toEqual([
+      "Hooray! That's right!",
+      "7!",
+      "Sweet Apples!",
+      "Crisp and juicy!",
+    ]);
+    expect(farmCountingVictoryLines("Rainbow Balloons", 2)).toEqual([
+      "Hooray! That's right!",
+      "2!",
+      "Rainbow Balloons!",
+      "Pop float up!",
+    ]);
+    expect(farmCountingVictoryLines("Little Dots", 11)).toEqual([
+      "Hooray! That's right!",
+      "11!",
+      "Little Dots!",
+      "Tap tap!",
+    ]);
+    expect(farmCountingVictoryLines("Warm Hearts", 20)).toEqual([
+      "Hooray! That's right!",
+      "20!",
+      "Warm Hearts!",
+      "Beat beat!",
+    ]);
+    expect(farmCountingVictoryLines("Crunchy Carrots", 3)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);

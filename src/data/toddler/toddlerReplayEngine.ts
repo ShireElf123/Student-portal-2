@@ -65,6 +65,11 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Treasure Coins": "Clink!",
   "Trail Boots": "Thud!",
   "Cave Gems": "Sparkle!",
+  "Shiny Stars": "Twinkle twinkle!",
+  "Sweet Apples": "Crisp and juicy!",
+  "Rainbow Balloons": "Pop float up!",
+  "Little Dots": "Tap tap!",
+  "Warm Hearts": "Beat beat!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
