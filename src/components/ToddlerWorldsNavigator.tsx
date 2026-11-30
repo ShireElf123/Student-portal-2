@@ -44,7 +44,7 @@ import { SHARED_VOICE } from "../data/toddler/sharedVoiceLines";
 import {
   countingHintFromActivity,
   countingLevelForPlace,
-  farmChicksVictoryLines,
+  farmCountingVictoryLines,
   generateCountingScenario,
   generateSortingChallenge,
   shouldUseFarmChicksVictoryQueue,
@@ -821,12 +821,12 @@ export function ToddlerWorldsNavigator({
         soundEffects.playFanfare();
         triggerCelebrationConfetti();
       };
-      const farmChicksLines = farmChicksVictoryLines(chosenNumber);
+      const farmCountLines = farmCountingVictoryLines(dynamicCounting.itemName, chosenNumber);
       if (
-        farmChicksLines &&
+        farmCountLines &&
         shouldUseFarmChicksVictoryQueue(activeActivity.areaId, dynamicCounting.itemName, chosenNumber)
       ) {
-        speakQueuedThenRun(farmChicksLines, 600, celebrate);
+        speakQueuedThenRun(farmCountLines, 600, celebrate);
       } else {
         const victoryFeedback = `Hooray! That's right, ${chosenNumber} ${dynamicCounting.itemName}! ${dynamicCounting.soundEffect}`;
         speakThenRun(victoryFeedback, 600, celebrate);

@@ -86,6 +86,17 @@ describe("Farm Chicks victory clip resolution", () => {
     }
   });
 
+  it("registers Pond Ducks, Woolly Sheep, Muddy Pigs, and Barn Eggs victory beats", () => {
+    expect(clipSrc("Pond Ducks!")).toBe("/audio/voice/count-pond-ducks-item.mp3");
+    expect(clipSrc("Quack!")).toBe("/audio/voice/park-cue-quack.mp3");
+    expect(clipSrc("Woolly Sheep!")).toBe("/audio/voice/count-woolly-sheep-item.mp3");
+    expect(clipSrc("Baaa!")).toBe("/audio/voice/count-woolly-sheep-baaa.mp3");
+    expect(clipSrc("Muddy Pigs!")).toBe("/audio/voice/count-muddy-pigs-item.mp3");
+    expect(clipSrc("Oink!")).toBe("/audio/voice/count-muddy-pigs-oink.mp3");
+    expect(clipSrc("Barn Eggs!")).toBe("/audio/voice/count-barn-eggs-item.mp3");
+    expect(clipSrc("Cluck!")).toBe("/audio/voice/count-barn-eggs-cluck.mp3");
+  });
+
   it("does not change authored chick prompt lookup", () => {
     const prompt = "Look at the cozy hay! Count the fluffy yellow chicks: one, two, three!";
     expect(narrationClipForText(prompt)?.promptText).toBe(prompt);

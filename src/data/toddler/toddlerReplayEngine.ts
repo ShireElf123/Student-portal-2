@@ -53,10 +53,25 @@ const COUNTING_OBJECT_TEMPLATES = [
   { name: "Spotted Ladybugs", emoji: "🐞", sound: "Crawl on leaf!", bg: "from-red-900 to-slate-950", text: "text-red-300" },
 ];
 
-/** Farm Valley counting PoC: correct-answer beats for Farm Chicks, 1–5 only. */
-export function farmChicksVictoryLines(count: number): string[] | null {
+/** Farm Valley counting: item name → mouth sound. Counts 1–5 reuse tap clips. */
+const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
+  "Farm Chicks": "Cheep!",
+  "Pond Ducks": "Quack!",
+  "Woolly Sheep": "Baaa!",
+  "Muddy Pigs": "Oink!",
+  "Barn Eggs": "Cluck!",
+};
+
+export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {
+  const sound = FARM_VALLEY_COUNTING_SOUNDS[itemName];
+  if (!sound) return null;
   if (!Number.isInteger(count) || count < 1 || count > 5) return null;
-  return ["Hooray! That's right!", `${count}!`, "Farm Chicks!", "Cheep!"];
+  return ["Hooray! That's right!", `${count}!`, `${itemName}!`, sound];
+}
+
+/** @deprecated Prefer farmCountingVictoryLines — kept for Farm Chicks tests. */
+export function farmChicksVictoryLines(count: number): string[] | null {
+  return farmCountingVictoryLines("Farm Chicks", count);
 }
 
 export function shouldUseFarmChicksVictoryQueue(
@@ -64,7 +79,7 @@ export function shouldUseFarmChicksVictoryQueue(
   itemName: string | null | undefined,
   count: number,
 ): boolean {
-  return areaId === "farm-valley" && itemName === "Farm Chicks" && farmChicksVictoryLines(count) !== null;
+  return areaId === "farm-valley" && Boolean(itemName && farmCountingVictoryLines(itemName, count));
 }
 
 export function countingBand(level: number): { min: number; max: number; label: string } {

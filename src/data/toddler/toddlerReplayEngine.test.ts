@@ -4,6 +4,7 @@ import {
   countingHintFromActivity,
   countingLevelForPlace,
   farmChicksVictoryLines,
+  farmCountingVictoryLines,
   generateCountingScenario,
   pickCountingTemplate,
   shouldUseFarmChicksVictoryQueue,
@@ -72,19 +73,46 @@ describe("counting growth bands", () => {
     );
   });
 
-  it("builds Farm Valley Farm Chicks victory beats only for counts 1–5", () => {
+  it("builds Farm Valley counting victory beats for all five friends, counts 1–5", () => {
     expect(farmChicksVictoryLines(3)).toEqual([
       "Hooray! That's right!",
       "3!",
       "Farm Chicks!",
       "Cheep!",
     ]);
+    expect(farmCountingVictoryLines("Pond Ducks", 2)).toEqual([
+      "Hooray! That's right!",
+      "2!",
+      "Pond Ducks!",
+      "Quack!",
+    ]);
+    expect(farmCountingVictoryLines("Woolly Sheep", 4)).toEqual([
+      "Hooray! That's right!",
+      "4!",
+      "Woolly Sheep!",
+      "Baaa!",
+    ]);
+    expect(farmCountingVictoryLines("Muddy Pigs", 1)).toEqual([
+      "Hooray! That's right!",
+      "1!",
+      "Muddy Pigs!",
+      "Oink!",
+    ]);
+    expect(farmCountingVictoryLines("Barn Eggs", 5)).toEqual([
+      "Hooray! That's right!",
+      "5!",
+      "Barn Eggs!",
+      "Cluck!",
+    ]);
     expect(farmChicksVictoryLines(1)?.[1]).toBe("1!");
     expect(farmChicksVictoryLines(5)?.[1]).toBe("5!");
     expect(farmChicksVictoryLines(6)).toBeNull();
     expect(farmChicksVictoryLines(0)).toBeNull();
+    expect(farmCountingVictoryLines("Trail Stones", 3)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Barn Eggs", 5)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 3)).toBe(false);
-    expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(false);
+    expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Trail Stones", 3)).toBe(false);
   });
 });
