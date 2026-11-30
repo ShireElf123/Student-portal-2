@@ -73,7 +73,7 @@ describe("counting growth bands", () => {
     );
   });
 
-  it("builds Farm Valley counting victory beats for all five friends, counts 1–5", () => {
+  it("builds Animal World counting victory beats for all five friends, counts 1–20", () => {
     expect(farmChicksVictoryLines(3)).toEqual([
       "Hooray! That's right!",
       "3!",
@@ -86,9 +86,9 @@ describe("counting growth bands", () => {
       "Pond Ducks!",
       "Quack!",
     ]);
-    expect(farmCountingVictoryLines("Woolly Sheep", 4)).toEqual([
+    expect(farmCountingVictoryLines("Woolly Sheep", 8)).toEqual([
       "Hooray! That's right!",
-      "4!",
+      "8!",
       "Woolly Sheep!",
       "Baaa!",
     ]);
@@ -98,21 +98,25 @@ describe("counting growth bands", () => {
       "Muddy Pigs!",
       "Oink!",
     ]);
-    expect(farmCountingVictoryLines("Barn Eggs", 5)).toEqual([
+    expect(farmCountingVictoryLines("Barn Eggs", 14)).toEqual([
       "Hooray! That's right!",
-      "5!",
+      "14!",
       "Barn Eggs!",
       "Cluck!",
     ]);
     expect(farmChicksVictoryLines(1)?.[1]).toBe("1!");
     expect(farmChicksVictoryLines(5)?.[1]).toBe("5!");
-    expect(farmChicksVictoryLines(6)).toBeNull();
+    expect(farmChicksVictoryLines(6)?.[1]).toBe("6!");
+    expect(farmChicksVictoryLines(20)?.[1]).toBe("20!");
+    expect(farmChicksVictoryLines(21)).toBeNull();
     expect(farmChicksVictoryLines(0)).toBeNull();
     expect(farmCountingVictoryLines("Trail Stones", 3)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
-    expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Barn Eggs", 5)).toBe(true);
-    expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 3)).toBe(false);
+    expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("ocean-reef", "Pond Ducks", 14)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("dino-valley", "Barn Eggs", 20)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("forest-trail", "Farm Chicks", 3)).toBe(false);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Trail Stones", 3)).toBe(false);
   });
 });

@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { narrationClipForText } from "../data/toddler/audioRegistry";
-import { farmChicksVictoryLines } from "../data/toddler/toddlerReplayEngine";
+import { farmChicksVictoryLines, farmCountingVictoryLines } from "../data/toddler/toddlerReplayEngine";
 import { narrationClipLookups } from "./speechUtils";
 import { type AudioLike } from "./toddlerAudio";
 
@@ -95,6 +95,17 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Oink!")).toBe("/audio/voice/count-muddy-pigs-oink.mp3");
     expect(clipSrc("Barn Eggs!")).toBe("/audio/voice/count-barn-eggs-item.mp3");
     expect(clipSrc("Cluck!")).toBe("/audio/voice/count-barn-eggs-cluck.mp3");
+  });
+
+  it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {
+    expect(clipSrc("6!")).toBe("/audio/voice/count-cheer-6.mp3");
+    expect(clipSrc("10!")).toBe("/audio/voice/count-cheer-10.mp3");
+    expect(farmCountingVictoryLines("Pond Ducks", 8)).toEqual([
+      "Hooray! That's right!",
+      "8!",
+      "Pond Ducks!",
+      "Quack!",
+    ]);
   });
 
   it("does not change authored chick prompt lookup", () => {

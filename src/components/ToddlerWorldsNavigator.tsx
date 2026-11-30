@@ -291,7 +291,7 @@ export function ToddlerWorldsNavigator({
   };
 
   /**
-   * Farm Chicks PoC: four finished-thought clips, then the existing fanfare.
+   * Animal World counting: four finished-thought clips, then the existing fanfare.
    * Missing clips / parent lock do not start the chain or the fanfare.
    * A watchdog still releases celebration if clip onEnd is dropped.
    */

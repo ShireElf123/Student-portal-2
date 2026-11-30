@@ -53,7 +53,7 @@ const COUNTING_OBJECT_TEMPLATES = [
   { name: "Spotted Ladybugs", emoji: "🐞", sound: "Crawl on leaf!", bg: "from-red-900 to-slate-950", text: "text-red-300" },
 ];
 
-/** Farm Valley counting: item name → mouth sound. Counts 1–5 reuse tap clips. */
+/** Animal World counting: item name → mouth sound. Counts 1–20 reuse tap clips. */
 const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Farm Chicks": "Cheep!",
   "Pond Ducks": "Quack!",
@@ -62,10 +62,12 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Barn Eggs": "Cluck!",
 };
 
+const ANIMAL_WORLD_COUNT_AREAS = new Set(["farm-valley", "jungle-canopy", "ocean-reef", "dino-valley"]);
+
 export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {
   const sound = FARM_VALLEY_COUNTING_SOUNDS[itemName];
   if (!sound) return null;
-  if (!Number.isInteger(count) || count < 1 || count > 5) return null;
+  if (!Number.isInteger(count) || count < 1 || count > 20) return null;
   return ["Hooray! That's right!", `${count}!`, `${itemName}!`, sound];
 }
 
@@ -79,7 +81,7 @@ export function shouldUseFarmChicksVictoryQueue(
   itemName: string | null | undefined,
   count: number,
 ): boolean {
-  return areaId === "farm-valley" && Boolean(itemName && farmCountingVictoryLines(itemName, count));
+  return Boolean(areaId && ANIMAL_WORLD_COUNT_AREAS.has(areaId) && itemName && farmCountingVictoryLines(itemName, count));
 }
 
 export function countingBand(level: number): { min: number; max: number; label: string } {
