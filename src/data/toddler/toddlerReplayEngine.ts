@@ -96,6 +96,11 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Yellow Buses": "Beep beep!",
   "Little Cars": "Vroom!",
   "Toy Planes": "Whoosh!",
+  "Train Cars": "Choo choo!",
+  "Bike Bells": "Ring ring!",
+  "Twinkle Stars": "Twinkle!",
+  "Sleepy Owls": "Hoot!",
+  "Night Lamps": "Click!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
@@ -119,6 +124,10 @@ const ANIMAL_WORLD_COUNT_AREAS = new Set([
   "town-road",
   "airport-runway",
   "harbour-dock",
+  "bedroom-lamp",
+  "owl-wood",
+  "star-balcony",
+  "porch-moths",
 ]);
 
 export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {

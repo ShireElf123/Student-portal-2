@@ -302,7 +302,37 @@ describe("counting growth bands", () => {
       "Toy Planes!",
       "Whoosh!",
     ]);
-    expect(farmCountingVictoryLines("Train Cars", 4)).toBeNull();
+    expect(farmCountingVictoryLines("Train Cars", 4)).toEqual([
+      "Hooray! That's right!",
+      "4!",
+      "Train Cars!",
+      "Choo choo!",
+    ]);
+    expect(farmCountingVictoryLines("Bike Bells", 8)).toEqual([
+      "Hooray! That's right!",
+      "8!",
+      "Bike Bells!",
+      "Ring ring!",
+    ]);
+    expect(farmCountingVictoryLines("Twinkle Stars", 2)).toEqual([
+      "Hooray! That's right!",
+      "2!",
+      "Twinkle Stars!",
+      "Twinkle!",
+    ]);
+    expect(farmCountingVictoryLines("Sleepy Owls", 14)).toEqual([
+      "Hooray! That's right!",
+      "14!",
+      "Sleepy Owls!",
+      "Hoot!",
+    ]);
+    expect(farmCountingVictoryLines("Night Lamps", 19)).toEqual([
+      "Hooray! That's right!",
+      "19!",
+      "Night Lamps!",
+      "Click!",
+    ]);
+    expect(farmCountingVictoryLines("Quiet Moons", 5)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -320,6 +350,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("garage-bay", "Little Cars", 4)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("town-road", "Yellow Buses", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("airport-runway", "Toy Planes", 8)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("harbour-dock", "Train Cars", 4)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("bedroom-lamp", "Night Lamps", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("owl-wood", "Sleepy Owls", 7)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("star-balcony", "Twinkle Stars", 5)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Trail Stones", 3)).toBe(false);
   });
 });
