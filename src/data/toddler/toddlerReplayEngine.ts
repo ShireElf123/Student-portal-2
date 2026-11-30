@@ -60,9 +60,23 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Woolly Sheep": "Baaa!",
   "Muddy Pigs": "Oink!",
   "Barn Eggs": "Cluck!",
+  "Trail Stones": "Clack!",
+  "Forest Leaves": "Rustle!",
+  "Treasure Coins": "Clink!",
+  "Trail Boots": "Thud!",
+  "Cave Gems": "Sparkle!",
 };
 
-const ANIMAL_WORLD_COUNT_AREAS = new Set(["farm-valley", "jungle-canopy", "ocean-reef", "dino-valley"]);
+const ANIMAL_WORLD_COUNT_AREAS = new Set([
+  "farm-valley",
+  "jungle-canopy",
+  "ocean-reef",
+  "dino-valley",
+  "forest-trail",
+  "weather-adventure",
+  "space-blastoff",
+  "treasure-quest",
+]);
 
 export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {
   const sound = FARM_VALLEY_COUNTING_SOUNDS[itemName];

@@ -97,6 +97,20 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Cluck!")).toBe("/audio/voice/count-barn-eggs-cluck.mp3");
   });
 
+  it("registers Forest Trail counting victory beats", () => {
+    expect(clipSrc("Trail Stones!")).toBe("/audio/voice/count-trail-stones-item.mp3");
+    expect(clipSrc("Clack!")).toBe("/audio/voice/count-trail-stones-clack.mp3");
+    expect(clipSrc("Forest Leaves!")).toBe("/audio/voice/count-forest-leaves-item.mp3");
+    expect(clipSrc("Rustle!")).toBe("/audio/voice/count-forest-leaves-rustle.mp3");
+    expect(clipSrc("Treasure Coins!")).toBe("/audio/voice/count-treasure-coins-item.mp3");
+    expect(clipSrc("Clink!")).toBe("/audio/voice/count-treasure-coins-clink.mp3");
+    expect(clipSrc("Trail Boots!")).toBe("/audio/voice/count-trail-boots-item.mp3");
+    expect(clipSrc("Thud!")).toBe("/audio/voice/count-trail-boots-thud.mp3");
+    expect(clipSrc("Cave Gems!")).toBe("/audio/voice/count-cave-gems-item.mp3");
+    expect(clipSrc("Sparkle!")).toBe("/audio/voice/games-bubble-sparkle.mp3");
+    expect(clipSrc("Shiny Stars!")).toBe("/audio/voice/count-shiny-stars-item.mp3");
+  });
+
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {
     expect(clipSrc("6!")).toBe("/audio/voice/count-cheer-6.mp3");
     expect(clipSrc("10!")).toBe("/audio/voice/count-cheer-10.mp3");

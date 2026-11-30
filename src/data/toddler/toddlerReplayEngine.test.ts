@@ -110,13 +110,22 @@ describe("counting growth bands", () => {
     expect(farmChicksVictoryLines(20)?.[1]).toBe("20!");
     expect(farmChicksVictoryLines(21)).toBeNull();
     expect(farmChicksVictoryLines(0)).toBeNull();
-    expect(farmCountingVictoryLines("Trail Stones", 3)).toBeNull();
+    expect(farmCountingVictoryLines("Trail Stones", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Trail Stones!",
+      "Clack!",
+    ]);
+    expect(farmCountingVictoryLines("Shiny Stars", 3)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("ocean-reef", "Pond Ducks", 14)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("dino-valley", "Barn Eggs", 20)).toBe(true);
-    expect(shouldUseFarmChicksVictoryQueue("forest-trail", "Farm Chicks", 3)).toBe(false);
-    expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Trail Stones", 3)).toBe(false);
+    expect(shouldUseFarmChicksVictoryQueue("forest-trail", "Trail Stones", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("forest-trail", "Cave Gems", 5)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("treasure-quest", "Treasure Coins", 14)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("forest-trail", "Farm Chicks", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("fruit-stall", "Trail Stones", 3)).toBe(false);
   });
 });
