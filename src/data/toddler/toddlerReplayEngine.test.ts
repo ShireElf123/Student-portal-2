@@ -362,7 +362,43 @@ describe("counting growth bands", () => {
       "Garden Ants!",
       "Tiny steps!",
     ]);
-    expect(farmCountingVictoryLines("Garden Snails", 4)).toBeNull();
+    expect(farmCountingVictoryLines("Garden Snails", 4)).toEqual([
+      "Hooray! That's right!",
+      "4!",
+      "Garden Snails!",
+      "Slide!",
+    ]);
+    expect(farmCountingVictoryLines("Dew Drops", 8)).toEqual([
+      "Hooray! That's right!",
+      "8!",
+      "Dew Drops!",
+      "Drip!",
+    ]);
+    expect(farmCountingVictoryLines("Park Trees", 2)).toEqual([
+      "Hooray! That's right!",
+      "2!",
+      "Park Trees!",
+      "Rustle!",
+    ]);
+    expect(farmCountingVictoryLines("Market Bags", 11)).toEqual([
+      "Hooray! That's right!",
+      "11!",
+      "Market Bags!",
+      "Rustle rustle!",
+    ]);
+    expect(farmCountingVictoryLines("Town Bells", 15)).toEqual([
+      "Hooray! That's right!",
+      "15!",
+      "Town Bells!",
+      "Ding!",
+    ]);
+    expect(farmCountingVictoryLines("Park Benches", 6)).toEqual([
+      "Hooray! That's right!",
+      "6!",
+      "Park Benches!",
+      "Sit!",
+    ]);
+    expect(farmCountingVictoryLines("Market Coins", 3)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -388,6 +424,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("flower-bed", "Busy Bees", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("pond-edge", "Ladybugs", 6)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("compost-heap", "Garden Ants", 8)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("pond-edge", "Garden Snails", 4)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("park-green", "Park Trees", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("market-street", "Town Bells", 5)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("library-nook", "Park Benches", 2)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Trail Stones", 3)).toBe(false);
   });
 });
