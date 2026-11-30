@@ -226,6 +226,19 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Click!")).toBe("/audio/voice/count-night-lamps-click.mp3");
     expect(clipSrc("Story Books!")).toBe("/audio/voice/count-story-books-item.mp3");
     expect(clipSrc("Once upon!")).toBe("/audio/voice/count-story-books-once.mp3");
+    expect(clipSrc("Tale Stars!")).toBe("/audio/voice/count-tale-stars-item.mp3");
+    expect(clipSrc("Sparkle!")).toBe("/audio/voice/games-bubble-sparkle.mp3");
+    expect(clipSrc("Tale Crowns!")).toBe("/audio/voice/count-tale-crowns-item.mp3");
+    expect(clipSrc("Shine!")).toBe("/audio/voice/count-tale-crowns-shine.mp3");
+    expect(clipSrc("Story Boats!")).toBe("/audio/voice/count-story-boats-item.mp3");
+    expect(clipSrc("Sail!")).toBe("/audio/voice/count-story-boats-sail.mp3");
+    expect(clipSrc("Family Cups!")).toBe("/audio/voice/count-family-cups-item.mp3");
+    expect(clipSrc("Sip sip!")).toBe("/audio/voice/count-milk-cups-sip.mp3");
+    expect(clipSrc("Home Hearts!")).toBe("/audio/voice/count-home-hearts-item.mp3");
+    expect(clipSrc("Love you!")).toBe("/audio/voice/count-home-hearts-love.mp3");
+    expect(clipSrc("Toothbrushes!")).toBe("/audio/voice/count-toothbrushes-item.mp3");
+    expect(clipSrc("Brush brush!")).toBe("/audio/voice/habits-cue-brush.mp3");
+    expect(clipSrc("Soap Bars!")).toBe("/audio/voice/count-soap-bars-item.mp3");
   });
 
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {

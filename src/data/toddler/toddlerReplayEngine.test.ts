@@ -470,7 +470,43 @@ describe("counting growth bands", () => {
       "Story Books!",
       "Once upon!",
     ]);
-    expect(farmCountingVictoryLines("Tale Stars", 5)).toBeNull();
+    expect(farmCountingVictoryLines("Tale Stars", 5)).toEqual([
+      "Hooray! That's right!",
+      "5!",
+      "Tale Stars!",
+      "Sparkle!",
+    ]);
+    expect(farmCountingVictoryLines("Tale Crowns", 9)).toEqual([
+      "Hooray! That's right!",
+      "9!",
+      "Tale Crowns!",
+      "Shine!",
+    ]);
+    expect(farmCountingVictoryLines("Story Boats", 14)).toEqual([
+      "Hooray! That's right!",
+      "14!",
+      "Story Boats!",
+      "Sail!",
+    ]);
+    expect(farmCountingVictoryLines("Family Cups", 2)).toEqual([
+      "Hooray! That's right!",
+      "2!",
+      "Family Cups!",
+      "Sip sip!",
+    ]);
+    expect(farmCountingVictoryLines("Home Hearts", 6)).toEqual([
+      "Hooray! That's right!",
+      "6!",
+      "Home Hearts!",
+      "Love you!",
+    ]);
+    expect(farmCountingVictoryLines("Toothbrushes", 8)).toEqual([
+      "Hooray! That's right!",
+      "8!",
+      "Toothbrushes!",
+      "Brush brush!",
+    ]);
+    expect(farmCountingVictoryLines("Soap Bars", 3)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -508,6 +544,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("sticker-atelier", "Stickers", 5)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("music-garden", "Studio Drums", 8)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Story Books", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("space-tales", "Tale Stars", 5)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("deep-sea-tales", "Story Boats", 4)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("family-home", "Home Hearts", 6)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("healthy-habits", "Toothbrushes", 8)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("no-such-area", "Trail Stones", 3)).toBe(false);
   });
 });
