@@ -1408,6 +1408,8 @@ export function ToddlerWorldView({
                         <img
                           src={activePage.illustrationImage}
                           alt=""
+                          width={1024}
+                          height={572}
                           decoding="async"
                           fetchPriority="high"
                           className="absolute inset-0 h-full w-full object-cover"

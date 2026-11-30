@@ -71,6 +71,7 @@ export function ToddlerSpaceNav({
                   width={128}
                   height={128}
                   decoding="async"
+                  fetchPriority="high"
                   className="wonder-launch-icon wonder-launch-icon--hero"
                 />
               ) : (

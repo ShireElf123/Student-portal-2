@@ -1188,7 +1188,7 @@ export function ToddlerQuizzesAndGames({
       {showArcade ? (
         <div data-testid="wonder-arcade-board" className="max-w-6xl mx-auto space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-            {TODDLER_ARCADE_GAMES.map((game) => (
+            {TODDLER_ARCADE_GAMES.map((game, index) => (
               <button
                 key={game.id}
                 type="button"
@@ -1196,7 +1196,16 @@ export function ToddlerQuizzesAndGames({
                 onClick={() => openArcadeGame(game.id)}
                 className={`wonder-arcade-card ${game.rim}`}
               >
-                <img src={game.art} alt="" width={640} height={480} loading="lazy" decoding="async" />
+                <img
+                  src={game.art}
+                  alt=""
+                  width={480}
+                  height={480}
+                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 18vw"
+                  loading={index < 5 ? "eager" : "lazy"}
+                  fetchPriority={index < 5 ? "high" : "low"}
+                  decoding="async"
+                />
                 <span className={`block px-2.5 py-2 bg-gradient-to-r ${game.accent} text-white font-black text-sm sm:text-base leading-tight`}>
                   {game.title}
                 </span>
@@ -1220,9 +1229,11 @@ export function ToddlerQuizzesAndGames({
                   <img
                     src={K1_STUDIO_ART[studioGame.id]}
                     alt=""
-                    width={640}
+                    width={480}
                     height={480}
+                    sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw"
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                   />
                   <span className={`block px-2.5 py-2 bg-gradient-to-r ${studioAccent(studioGame.id)} text-white font-black text-sm sm:text-base leading-tight`}>

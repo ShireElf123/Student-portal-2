@@ -121,9 +121,11 @@ export function ToddlerPlayhouse({
                 <img
                   src={coverFor(item)}
                   alt=""
-                  width={800}
-                  height={800}
+                  width={512}
+                  height={512}
+                  sizes="(max-width: 1024px) 46vw, 22vw"
                   loading="lazy"
+                  fetchPriority="low"
                   decoding="async"
                 />
               </span>

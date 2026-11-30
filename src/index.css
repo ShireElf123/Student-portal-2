@@ -1385,6 +1385,8 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 9.5rem;
   min-height: 9.5rem;
   border-radius: 1.6rem;
   border: 4px solid #fff;
