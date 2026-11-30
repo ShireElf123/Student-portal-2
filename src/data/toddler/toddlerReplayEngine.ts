@@ -75,6 +75,11 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Fluttering Butterflies": "Flap flap flutter!",
   "Rubber Duckies": "Quack quack splash!",
   "Toy Rockets": "Whoosh zoom!",
+  "Playful Puppies": "Woof woof wag!",
+  "Fluffy Kittens": "Purr meow cuddle!",
+  "Golden Honeybees": "Buzz buzz buzz!",
+  "Swimming Goldfish": "Bubble bubble swish!",
+  "Little Acorns": "Tap tap drop!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([

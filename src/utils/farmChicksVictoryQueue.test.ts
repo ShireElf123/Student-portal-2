@@ -129,6 +129,16 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Toy Rockets!")).toBe("/audio/voice/count-toy-rockets-item.mp3");
     expect(clipSrc("Whoosh zoom!")).toBe("/audio/voice/count-toy-rockets-whoosh.mp3");
     expect(clipSrc("Playful Puppies!")).toBe("/audio/voice/count-playful-puppies-item.mp3");
+    expect(clipSrc("Woof woof wag!")).toBe("/audio/voice/count-playful-puppies-woof.mp3");
+    expect(clipSrc("Fluffy Kittens!")).toBe("/audio/voice/count-fluffy-kittens-item.mp3");
+    expect(clipSrc("Purr meow cuddle!")).toBe("/audio/voice/count-fluffy-kittens-purr.mp3");
+    expect(clipSrc("Golden Honeybees!")).toBe("/audio/voice/count-golden-honeybees-item.mp3");
+    expect(clipSrc("Buzz buzz buzz!")).toBe("/audio/voice/count-golden-honeybees-buzz.mp3");
+    expect(clipSrc("Swimming Goldfish!")).toBe("/audio/voice/count-swimming-goldfish-item.mp3");
+    expect(clipSrc("Bubble bubble swish!")).toBe("/audio/voice/count-swimming-goldfish-swish.mp3");
+    expect(clipSrc("Little Acorns!")).toBe("/audio/voice/count-little-acorns-item.mp3");
+    expect(clipSrc("Tap tap drop!")).toBe("/audio/voice/count-little-acorns-drop.mp3");
+    expect(clipSrc("Red Tulips!")).toBe("/audio/voice/count-red-tulips-item.mp3");
   });
 
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {
