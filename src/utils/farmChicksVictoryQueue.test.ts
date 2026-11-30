@@ -239,6 +239,9 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Toothbrushes!")).toBe("/audio/voice/count-toothbrushes-item.mp3");
     expect(clipSrc("Brush brush!")).toBe("/audio/voice/habits-cue-brush.mp3");
     expect(clipSrc("Soap Bars!")).toBe("/audio/voice/count-soap-bars-item.mp3");
+    expect(clipSrc("Scrub!")).toBe("/audio/voice/count-soap-bars-scrub.mp3");
+    expect(clipSrc("Soft Pillows!")).toBe("/audio/voice/count-soft-pillows-item.mp3");
+    expect(clipSrc("Yawn!")).toBe("/audio/voice/count-soft-pillows-yawn.mp3");
   });
 
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {

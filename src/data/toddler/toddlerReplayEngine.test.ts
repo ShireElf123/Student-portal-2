@@ -506,7 +506,18 @@ describe("counting growth bands", () => {
       "Toothbrushes!",
       "Brush brush!",
     ]);
-    expect(farmCountingVictoryLines("Soap Bars", 3)).toBeNull();
+    expect(farmCountingVictoryLines("Soap Bars", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Soap Bars!",
+      "Scrub!",
+    ]);
+    expect(farmCountingVictoryLines("Soft Pillows", 12)).toEqual([
+      "Hooray! That's right!",
+      "12!",
+      "Soft Pillows!",
+      "Yawn!",
+    ]);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -548,6 +559,8 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("deep-sea-tales", "Story Boats", 4)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("family-home", "Home Hearts", 6)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("healthy-habits", "Toothbrushes", 8)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("healthy-habits", "Soap Bars", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("family-home", "Soft Pillows", 12)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("no-such-area", "Trail Stones", 3)).toBe(false);
   });
 });

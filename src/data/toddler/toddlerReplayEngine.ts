@@ -130,6 +130,8 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Family Cups": "Sip sip!",
   "Home Hearts": "Love you!",
   "Toothbrushes": "Brush brush!",
+  "Soap Bars": "Scrub!",
+  "Soft Pillows": "Yawn!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
