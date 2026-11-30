@@ -118,6 +118,12 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Little Books": "Flip!",
   "Pencils": "Scribble!",
   "Ten-Frames": "Ten!",
+  "Paint Drops": "Splash colour!",
+  "Stickers": "Stick!",
+  "Crayons": "Scribble!",
+  "Studio Drums": "Boom tap!",
+  "Colour Beads": "Click!",
+  "Story Books": "Once upon!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
@@ -156,6 +162,13 @@ const ANIMAL_WORLD_COUNT_AREAS = new Set([
   "phonics-meadow",
   "counting-grove",
   "shapes-patterns",
+  "color-studio",
+  "music-garden",
+  "pattern-workshop",
+  "sticker-atelier",
+  "barnyard-tales",
+  "space-tales",
+  "deep-sea-tales",
 ]);
 
 export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {

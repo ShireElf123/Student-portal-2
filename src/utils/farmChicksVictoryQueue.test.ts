@@ -214,6 +214,18 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Scribble!")).toBe("/audio/voice/count-pencils-scribble.mp3");
     expect(clipSrc("Ten-Frames!")).toBe("/audio/voice/count-ten-frames-item.mp3");
     expect(clipSrc("Ten!")).toBe("/audio/voice/count-ten-frames-ten.mp3");
+    expect(clipSrc("Paint Drops!")).toBe("/audio/voice/count-paint-drops-item.mp3");
+    expect(clipSrc("Splash colour!")).toBe("/audio/voice/count-paint-drops-splash.mp3");
+    expect(clipSrc("Stickers!")).toBe("/audio/voice/count-stickers-item.mp3");
+    expect(clipSrc("Stick!")).toBe("/audio/voice/count-stickers-stick.mp3");
+    expect(clipSrc("Crayons!")).toBe("/audio/voice/count-crayons-item.mp3");
+    expect(clipSrc("Scribble!")).toBe("/audio/voice/count-pencils-scribble.mp3");
+    expect(clipSrc("Studio Drums!")).toBe("/audio/voice/count-studio-drums-item.mp3");
+    expect(clipSrc("Boom tap!")).toBe("/audio/voice/count-studio-drums-boom.mp3");
+    expect(clipSrc("Colour Beads!")).toBe("/audio/voice/count-colour-beads-item.mp3");
+    expect(clipSrc("Click!")).toBe("/audio/voice/count-night-lamps-click.mp3");
+    expect(clipSrc("Story Books!")).toBe("/audio/voice/count-story-books-item.mp3");
+    expect(clipSrc("Once upon!")).toBe("/audio/voice/count-story-books-once.mp3");
   });
 
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {

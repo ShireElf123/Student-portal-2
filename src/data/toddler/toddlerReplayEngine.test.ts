@@ -434,7 +434,43 @@ describe("counting growth bands", () => {
       "Ten-Frames!",
       "Ten!",
     ]);
-    expect(farmCountingVictoryLines("Paint Drops", 2)).toBeNull();
+    expect(farmCountingVictoryLines("Paint Drops", 2)).toEqual([
+      "Hooray! That's right!",
+      "2!",
+      "Paint Drops!",
+      "Splash colour!",
+    ]);
+    expect(farmCountingVictoryLines("Stickers", 8)).toEqual([
+      "Hooray! That's right!",
+      "8!",
+      "Stickers!",
+      "Stick!",
+    ]);
+    expect(farmCountingVictoryLines("Crayons", 4)).toEqual([
+      "Hooray! That's right!",
+      "4!",
+      "Crayons!",
+      "Scribble!",
+    ]);
+    expect(farmCountingVictoryLines("Studio Drums", 11)).toEqual([
+      "Hooray! That's right!",
+      "11!",
+      "Studio Drums!",
+      "Boom tap!",
+    ]);
+    expect(farmCountingVictoryLines("Colour Beads", 7)).toEqual([
+      "Hooray! That's right!",
+      "7!",
+      "Colour Beads!",
+      "Click!",
+    ]);
+    expect(farmCountingVictoryLines("Story Books", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Story Books!",
+      "Once upon!",
+    ]);
+    expect(farmCountingVictoryLines("Tale Stars", 5)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -468,6 +504,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("phonics-meadow", "Letter Cards", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("counting-grove", "Ten-Frames", 10)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("shapes-patterns", "Pencils", 6)).toBe(true);
-    expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Trail Stones", 3)).toBe(false);
+    expect(shouldUseFarmChicksVictoryQueue("color-studio", "Paint Drops", 2)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("sticker-atelier", "Stickers", 5)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("music-garden", "Studio Drums", 8)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Story Books", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("no-such-area", "Trail Stones", 3)).toBe(false);
   });
 });
