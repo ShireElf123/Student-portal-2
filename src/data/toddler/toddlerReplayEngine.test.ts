@@ -272,7 +272,37 @@ describe("counting growth bands", () => {
       "Ice Cubes!",
       "Clink!",
     ]);
-    expect(farmCountingVictoryLines("Seal Pups", 2)).toBeNull();
+    expect(farmCountingVictoryLines("Seal Pups", 2)).toEqual([
+      "Hooray! That's right!",
+      "2!",
+      "Seal Pups!",
+      "Arf arf!",
+    ]);
+    expect(farmCountingVictoryLines("Fox Tracks", 6)).toEqual([
+      "Hooray! That's right!",
+      "6!",
+      "Fox Tracks!",
+      "Yip yip!",
+    ]);
+    expect(farmCountingVictoryLines("Yellow Buses", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Yellow Buses!",
+      "Beep beep!",
+    ]);
+    expect(farmCountingVictoryLines("Little Cars", 11)).toEqual([
+      "Hooray! That's right!",
+      "11!",
+      "Little Cars!",
+      "Vroom!",
+    ]);
+    expect(farmCountingVictoryLines("Toy Planes", 16)).toEqual([
+      "Hooray! That's right!",
+      "16!",
+      "Toy Planes!",
+      "Whoosh!",
+    ]);
+    expect(farmCountingVictoryLines("Train Cars", 4)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -286,6 +316,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("soup-pot", "Soup Spoons", 5)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("ice-floe", "Snowflakes", 4)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("seal-shore", "Penguins", 8)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("seal-shore", "Seal Pups", 2)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("garage-bay", "Little Cars", 4)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("town-road", "Yellow Buses", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("airport-runway", "Toy Planes", 8)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Trail Stones", 3)).toBe(false);
   });
 });
