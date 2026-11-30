@@ -70,6 +70,11 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Rainbow Balloons": "Pop float up!",
   "Little Dots": "Tap tap!",
   "Warm Hearts": "Beat beat!",
+  "Crunchy Carrots": "Crunch crunch!",
+  "Sweet Strawberries": "Yummy berry!",
+  "Fluttering Butterflies": "Flap flap flutter!",
+  "Rubber Duckies": "Quack quack splash!",
+  "Toy Rockets": "Whoosh zoom!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([

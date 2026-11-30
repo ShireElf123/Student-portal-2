@@ -146,7 +146,37 @@ describe("counting growth bands", () => {
       "Warm Hearts!",
       "Beat beat!",
     ]);
-    expect(farmCountingVictoryLines("Crunchy Carrots", 3)).toBeNull();
+    expect(farmCountingVictoryLines("Crunchy Carrots", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Crunchy Carrots!",
+      "Crunch crunch!",
+    ]);
+    expect(farmCountingVictoryLines("Sweet Strawberries", 4)).toEqual([
+      "Hooray! That's right!",
+      "4!",
+      "Sweet Strawberries!",
+      "Yummy berry!",
+    ]);
+    expect(farmCountingVictoryLines("Fluttering Butterflies", 9)).toEqual([
+      "Hooray! That's right!",
+      "9!",
+      "Fluttering Butterflies!",
+      "Flap flap flutter!",
+    ]);
+    expect(farmCountingVictoryLines("Rubber Duckies", 12)).toEqual([
+      "Hooray! That's right!",
+      "12!",
+      "Rubber Duckies!",
+      "Quack quack splash!",
+    ]);
+    expect(farmCountingVictoryLines("Toy Rockets", 16)).toEqual([
+      "Hooray! That's right!",
+      "16!",
+      "Toy Rockets!",
+      "Whoosh zoom!",
+    ]);
+    expect(farmCountingVictoryLines("Playful Puppies", 3)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
