@@ -112,6 +112,12 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Market Bags": "Rustle rustle!",
   "Town Bells": "Ding!",
   "Park Benches": "Sit!",
+  "Market Coins": "Clink!",
+  "Letter Cards": "A says /æ/!",
+  "Counting Dots": "Tap tap!",
+  "Little Books": "Flip!",
+  "Pencils": "Scribble!",
+  "Ten-Frames": "Ten!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
@@ -147,6 +153,9 @@ const ANIMAL_WORLD_COUNT_AREAS = new Set([
   "park-green",
   "library-nook",
   "market-street",
+  "phonics-meadow",
+  "counting-grove",
+  "shapes-patterns",
 ]);
 
 export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {

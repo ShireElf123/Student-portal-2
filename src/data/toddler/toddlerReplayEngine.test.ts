@@ -398,7 +398,43 @@ describe("counting growth bands", () => {
       "Park Benches!",
       "Sit!",
     ]);
-    expect(farmCountingVictoryLines("Market Coins", 3)).toBeNull();
+    expect(farmCountingVictoryLines("Market Coins", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Market Coins!",
+      "Clink!",
+    ]);
+    expect(farmCountingVictoryLines("Letter Cards", 1)).toEqual([
+      "Hooray! That's right!",
+      "1!",
+      "Letter Cards!",
+      "A says /æ/!",
+    ]);
+    expect(farmCountingVictoryLines("Counting Dots", 9)).toEqual([
+      "Hooray! That's right!",
+      "9!",
+      "Counting Dots!",
+      "Tap tap!",
+    ]);
+    expect(farmCountingVictoryLines("Little Books", 12)).toEqual([
+      "Hooray! That's right!",
+      "12!",
+      "Little Books!",
+      "Flip!",
+    ]);
+    expect(farmCountingVictoryLines("Pencils", 5)).toEqual([
+      "Hooray! That's right!",
+      "5!",
+      "Pencils!",
+      "Scribble!",
+    ]);
+    expect(farmCountingVictoryLines("Ten-Frames", 10)).toEqual([
+      "Hooray! That's right!",
+      "10!",
+      "Ten-Frames!",
+      "Ten!",
+    ]);
+    expect(farmCountingVictoryLines("Paint Drops", 2)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -428,6 +464,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("park-green", "Park Trees", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("market-street", "Town Bells", 5)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("library-nook", "Park Benches", 2)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("market-street", "Market Coins", 4)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("phonics-meadow", "Letter Cards", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("counting-grove", "Ten-Frames", 10)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("shapes-patterns", "Pencils", 6)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Trail Stones", 3)).toBe(false);
   });
 });

@@ -202,6 +202,18 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Ding!")).toBe("/audio/voice/count-town-bells-ding.mp3");
     expect(clipSrc("Park Benches!")).toBe("/audio/voice/count-park-benches-item.mp3");
     expect(clipSrc("Sit!")).toBe("/audio/voice/count-park-benches-sit.mp3");
+    expect(clipSrc("Market Coins!")).toBe("/audio/voice/count-market-coins-item.mp3");
+    expect(clipSrc("Clink!")).toBe("/audio/voice/count-treasure-coins-clink.mp3");
+    expect(clipSrc("Letter Cards!")).toBe("/audio/voice/count-letter-cards-item.mp3");
+    expect(clipSrc("A says /æ/!")).toBe("/audio/voice/count-letter-cards-a.mp3");
+    expect(clipSrc("Counting Dots!")).toBe("/audio/voice/count-counting-dots-item.mp3");
+    expect(clipSrc("Tap tap!")).toBe("/audio/voice/count-little-dots-tap.mp3");
+    expect(clipSrc("Little Books!")).toBe("/audio/voice/count-little-books-item.mp3");
+    expect(clipSrc("Flip!")).toBe("/audio/voice/count-little-books-flip.mp3");
+    expect(clipSrc("Pencils!")).toBe("/audio/voice/count-pencils-item.mp3");
+    expect(clipSrc("Scribble!")).toBe("/audio/voice/count-pencils-scribble.mp3");
+    expect(clipSrc("Ten-Frames!")).toBe("/audio/voice/count-ten-frames-item.mp3");
+    expect(clipSrc("Ten!")).toBe("/audio/voice/count-ten-frames-ten.mp3");
   });
 
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {
