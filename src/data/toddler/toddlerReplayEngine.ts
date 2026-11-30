@@ -80,6 +80,11 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Golden Honeybees": "Buzz buzz buzz!",
   "Swimming Goldfish": "Bubble bubble swish!",
   "Little Acorns": "Tap tap drop!",
+  "Red Tulips": "Bloom in sun!",
+  "Sea Shells": "Ocean whisper!",
+  "Spotted Ladybugs": "Crawl on leaf!",
+  "Red Apples": "Crunch!",
+  "Warm Buns": "Mmm bread!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
