@@ -119,9 +119,9 @@ export function BuddyAvatarStudio({ onDone, onBack }: BuddyAvatarStudioProps) {
   const handleHearVoice = () => {
     soundEffects.playPop();
     const greetings = [
-      `Hi. I'm ${buddy.name}. The porch knows us.`,
-      `I am ready. Waiting is a kind of hug.`,
-      `Let's walk. Not run. Doors have opinions about running.`,
+      "Hi. The porch knows us.",
+      "I am ready. Waiting is a kind of hug.",
+      "Let's walk. Not run. Doors have opinions about running.",
     ];
     const phrase = greetings[Math.floor(Math.random() * greetings.length)];
     setSpeechBubble(phrase);
@@ -140,7 +140,7 @@ export function BuddyAvatarStudio({ onDone, onBack }: BuddyAvatarStudioProps) {
     setIsSavedRecently(true);
     soundEffects.playFanfare();
     triggerCelebrationConfetti();
-    speakText(`${buddy.name} is your buddy now. The house keeps us.`, {
+    speakText("Your buddy is ready. The house keeps us.", {
       pitch: 1.3,
       rate: 0.95,
     });

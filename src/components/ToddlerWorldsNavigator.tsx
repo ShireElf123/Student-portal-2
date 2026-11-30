@@ -546,7 +546,7 @@ export function ToddlerWorldsNavigator({
       onWorldNav?.({ worldId: area.worldId, areaId: area.id, activityId: null }, "push");
     }
 
-    speakText(`${area.title}! ${area.tagline}. Look around, then pick a stop.`, {
+    speakText(`${area.title}! ${area.tagline}. Let's explore together!`, {
       pitch: 1.15,
       closedKit: isClosedVoiceIsland(area.id),
     });
@@ -833,7 +833,7 @@ export function ToddlerWorldsNavigator({
       }
     } else {
       soundEffects.playGentleBoing();
-      speakText(`${SHARED_VOICE.lookAgain} ${SHARED_VOICE.countAgain}`, { pitch: 1.15 });
+      speakQueuedNarration([SHARED_VOICE.lookAgain, SHARED_VOICE.countAgain], { pitch: 1.15 });
     }
   };
 
