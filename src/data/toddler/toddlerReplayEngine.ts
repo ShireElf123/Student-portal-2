@@ -85,6 +85,12 @@ const FARM_VALLEY_COUNTING_SOUNDS: Record<string, string> = {
   "Spotted Ladybugs": "Crawl on leaf!",
   "Red Apples": "Crunch!",
   "Warm Buns": "Mmm bread!",
+  "Soup Spoons": "Stir stir!",
+  "Milk Cups": "Sip sip!",
+  "Berry Jars": "Pop the lid!",
+  "Snowflakes": "Soft snow!",
+  "Penguins": "Honk honk!",
+  "Ice Cubes": "Clink!",
 };
 
 const ANIMAL_WORLD_COUNT_AREAS = new Set([
@@ -96,6 +102,14 @@ const ANIMAL_WORLD_COUNT_AREAS = new Set([
   "weather-adventure",
   "space-blastoff",
   "treasure-quest",
+  "fruit-stall",
+  "bakery-shelf",
+  "soup-pot",
+  "picnic-basket",
+  "ice-floe",
+  "polar-den",
+  "northern-lights",
+  "seal-shore",
 ]);
 
 export function farmCountingVictoryLines(itemName: string, count: number): string[] | null {

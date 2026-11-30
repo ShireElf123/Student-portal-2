@@ -236,7 +236,43 @@ describe("counting growth bands", () => {
       "Warm Buns!",
       "Mmm bread!",
     ]);
-    expect(farmCountingVictoryLines("Soup Spoons", 3)).toBeNull();
+    expect(farmCountingVictoryLines("Soup Spoons", 3)).toEqual([
+      "Hooray! That's right!",
+      "3!",
+      "Soup Spoons!",
+      "Stir stir!",
+    ]);
+    expect(farmCountingVictoryLines("Milk Cups", 4)).toEqual([
+      "Hooray! That's right!",
+      "4!",
+      "Milk Cups!",
+      "Sip sip!",
+    ]);
+    expect(farmCountingVictoryLines("Berry Jars", 7)).toEqual([
+      "Hooray! That's right!",
+      "7!",
+      "Berry Jars!",
+      "Pop the lid!",
+    ]);
+    expect(farmCountingVictoryLines("Snowflakes", 1)).toEqual([
+      "Hooray! That's right!",
+      "1!",
+      "Snowflakes!",
+      "Soft snow!",
+    ]);
+    expect(farmCountingVictoryLines("Penguins", 9)).toEqual([
+      "Hooray! That's right!",
+      "9!",
+      "Penguins!",
+      "Honk honk!",
+    ]);
+    expect(farmCountingVictoryLines("Ice Cubes", 12)).toEqual([
+      "Hooray! That's right!",
+      "12!",
+      "Ice Cubes!",
+      "Clink!",
+    ]);
+    expect(farmCountingVictoryLines("Seal Pups", 2)).toBeNull();
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Farm Chicks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("farm-valley", "Pond Ducks", 3)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("jungle-canopy", "Farm Chicks", 8)).toBe(true);
@@ -246,6 +282,10 @@ describe("counting growth bands", () => {
     expect(shouldUseFarmChicksVictoryQueue("forest-trail", "Cave Gems", 5)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("treasure-quest", "Treasure Coins", 14)).toBe(true);
     expect(shouldUseFarmChicksVictoryQueue("forest-trail", "Farm Chicks", 3)).toBe(true);
-    expect(shouldUseFarmChicksVictoryQueue("fruit-stall", "Trail Stones", 3)).toBe(false);
+    expect(shouldUseFarmChicksVictoryQueue("fruit-stall", "Red Apples", 3)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("soup-pot", "Soup Spoons", 5)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("ice-floe", "Snowflakes", 4)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("seal-shore", "Penguins", 8)).toBe(true);
+    expect(shouldUseFarmChicksVictoryQueue("barnyard-tales", "Trail Stones", 3)).toBe(false);
   });
 });

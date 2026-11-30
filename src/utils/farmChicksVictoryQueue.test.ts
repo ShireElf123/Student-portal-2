@@ -149,6 +149,17 @@ describe("Farm Chicks victory clip resolution", () => {
     expect(clipSrc("Warm Buns!")).toBe("/audio/voice/count-warm-buns-item.mp3");
     expect(clipSrc("Mmm bread!")).toBe("/audio/voice/count-warm-buns-mmm.mp3");
     expect(clipSrc("Soup Spoons!")).toBe("/audio/voice/count-soup-spoons-item.mp3");
+    expect(clipSrc("Stir stir!")).toBe("/audio/voice/count-soup-spoons-stir.mp3");
+    expect(clipSrc("Milk Cups!")).toBe("/audio/voice/count-milk-cups-item.mp3");
+    expect(clipSrc("Sip sip!")).toBe("/audio/voice/count-milk-cups-sip.mp3");
+    expect(clipSrc("Berry Jars!")).toBe("/audio/voice/count-berry-jars-item.mp3");
+    expect(clipSrc("Pop the lid!")).toBe("/audio/voice/count-berry-jars-pop.mp3");
+    expect(clipSrc("Snowflakes!")).toBe("/audio/voice/count-snowflakes-item.mp3");
+    expect(clipSrc("Soft snow!")).toBe("/audio/voice/count-snowflakes-snow.mp3");
+    expect(clipSrc("Penguins!")).toBe("/audio/voice/count-penguins-item.mp3");
+    expect(clipSrc("Honk honk!")).toBe("/audio/voice/count-penguins-honk.mp3");
+    expect(clipSrc("Ice Cubes!")).toBe("/audio/voice/count-ice-cubes-item.mp3");
+    expect(clipSrc("Clink!")).toBe("/audio/voice/count-treasure-coins-clink.mp3");
   });
 
   it("queues Jungle 6–10 with the same friends and louder 6! clip", () => {
