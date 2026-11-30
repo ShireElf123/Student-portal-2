@@ -46,6 +46,7 @@ import { ToddlerWorldsNavigator } from "./ToddlerWorldsNavigator";
 import { ToddlerSpaceNav } from "./ToddlerSpaceNav";
 import { ToddlerDestinationShell } from "./ToddlerDestinationShell";
 import {
+  DEST_OPEN_LINES,
   readWonderlandDestination,
   WONDERLAND_HISTORY_KEY,
   type ToddlerSpaceTabId,
@@ -301,6 +302,19 @@ export function ToddlerWorldView({
     writePlace({ tab }, alreadyOpen ? "replace" : "push");
     if (!alreadyOpen) scheduleWonderlandScrollReset();
   };
+
+  useEffect(() => {
+    if (!destination) return;
+    if (destination === "games" && (innerGame || initialGameTarget)) return;
+    if (destination === "playhouse" && playhouseShowId) return;
+    if (destination === "worlds" && (worldsRoute || initialWorldTarget)) return;
+    const line = DEST_OPEN_LINES[destination];
+    if (!line) return;
+    const timer = window.setTimeout(() => {
+      speakText(line, { pitch: 1.14, rate: 0.92 });
+    }, 280);
+    return () => window.clearTimeout(timer);
+  }, [destination]);
 
   const goHome = () => {
     stopSpeaking();

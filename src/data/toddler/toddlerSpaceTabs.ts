@@ -62,3 +62,15 @@ export const TODDLER_DESTINATION_SHELL: Record<
   counting: { kicker: "Numbers", barClass: "from-indigo-300 via-sky-200 to-blue-200", placeClass: "wonder-place-counting" },
   "avatar-studio": { kicker: "Character studio", barClass: "from-pink-300 via-purple-200 to-violet-300", placeClass: "wonder-place-avatar-studio" },
 };
+
+/** Spoken when a destination opens. Tells the child what to tap. */
+export const DEST_OPEN_LINES: Record<ToddlerSpaceTabId, string> = {
+  worlds: "Adventure atlas. Tap a place. Let's go exploring.",
+  books: "Story library. Tap a book. We can read together.",
+  games: "Play now. Tap a game. Let's play.",
+  focus: "Calm body. Tap a card. We can slow down.",
+  playhouse: "The stage. Tap a show. Watch the play.",
+  phonics: "Letters and sounds. Tap a letter. Listen.",
+  counting: "Numbers. Tap a number. Count with me.",
+  "avatar-studio": "Character studio. Tap to dress your buddy.",
+};
