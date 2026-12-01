@@ -56,7 +56,7 @@ function TenFrames({
                 onClick={() => {
                   if (next) onTapNext();
                 }}
-                className={`min-h-14 min-w-14 rounded-2xl border-4 text-xl font-black ${
+                className={`min-h-12 min-w-0 w-full aspect-square rounded-2xl border-4 text-lg sm:text-xl font-black flex items-center justify-center overflow-visible px-0.5 ${
                   on
                     ? "bg-amber-300 border-amber-700 text-amber-950"
                     : n > target
@@ -79,11 +79,9 @@ function TenFrames({
 export function ToddlerCountingBoard({
   isMeadow,
   onAddStar,
-  onStartAssessment,
 }: {
   isMeadow: boolean;
   onAddStar?: () => void;
-  onStartAssessment?: (assessmentId: string) => void;
 }) {
   const [mode, setMode] = useState<Mode>("frames");
   const [card, setCard] = useState<CountingCard | null>(null);
@@ -428,25 +426,7 @@ export function ToddlerCountingBoard({
         </div>
       )}
 
-      {onStartAssessment && (
-        <div
-          className={`mt-8 p-6 rounded-[2.25rem] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl ${
-            isMeadow ? "bg-white/95 border-4 border-emerald-300 text-slate-800" : "bg-emerald-950/40 border border-emerald-500/30 text-white"
-          }`}
-        >
-          <div>
-            <h4 className="text-base font-black mb-1">5-minute math check</h4>
-            <p className="text-xs font-semibold opacity-80">Count three things, name a circle, say which pile has more.</p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onStartAssessment("toddler-counting-shapes")}
-            className="px-5 py-3 rounded-2xl bg-emerald-600 text-white font-black text-sm border-b-4 border-emerald-800"
-          >
-            Start math check →
-          </button>
-        </div>
-      )}
+
     </div>
   );
 }

@@ -21,6 +21,15 @@ vi.mock("../utils/speechUtils", () => ({
     if (speech.reportEnd.value && options?.onEnd) setTimeout(() => options.onEnd?.(), 0);
     return true;
   },
+  speakAndThen: (text: string, then: () => void, options?: { onEnd?: () => void }) => {
+    speech.spoken.push(text);
+    const finish = () => {
+      options?.onEnd?.();
+      then();
+    };
+    if (speech.reportEnd.value) setTimeout(finish, 0);
+    return () => {};
+  },
   stopSpeaking: () => {},
   isVoiceMuted: () => false,
   setVoiceMuted: () => {},

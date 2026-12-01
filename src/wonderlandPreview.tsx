@@ -8,7 +8,6 @@ function Preview() {
   return (
     <ToddlerWorldView
       initialLaunchNonce={nonce}
-      onStartAssessment={() => undefined}
       onRequestExit={() => undefined}
     />
   );

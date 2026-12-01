@@ -914,6 +914,43 @@ export function speakText(text: string, options?: SpeakOptions): boolean {
   return speechCoordinator.speak(text, options);
 }
 
+/**
+ * Speak a line, then run `then` once the clip/utterance ends.
+ * A safety timer covers muted voice, missing onEnd, or stalled playback.
+ * Cancel the returned function if the child leaves before the line finishes.
+ */
+export function speakAndThen(
+  text: string,
+  then: () => void,
+  options?: SpeakOptions,
+  maxWaitMs = 14000,
+): () => void {
+  let settled = false;
+  let safety = 0;
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    if (safety) window.clearTimeout(safety);
+    then();
+  };
+  safety = window.setTimeout(finish, Math.max(1200, maxWaitMs));
+  speakText(text, {
+    ...options,
+    onEnd: () => {
+      try {
+        options?.onEnd?.();
+      } catch {
+        // ignore
+      }
+      finish();
+    },
+  });
+  return () => {
+    settled = true;
+    if (safety) window.clearTimeout(safety);
+  };
+}
+
 export function speakQueuedNarration(lines: string[], options?: QueuedNarrationOptions): boolean {
   return speechCoordinator.speakQueued(lines, options);
 }

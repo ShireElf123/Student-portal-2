@@ -7,6 +7,10 @@ import { K1_STUDIO_ART, TODDLER_ARCADE_GAMES } from "../data/toddler/toddlerArca
 
 vi.mock("../utils/speechUtils", () => ({
   speakText: () => true,
+  speakAndThen: (_text: string, then: () => void) => {
+    then();
+    return () => {};
+  },
   stopSpeaking: () => {},
   isVoiceMuted: () => false,
   setVoiceMuted: () => {},
@@ -37,6 +41,15 @@ describe("Games arcade selection", () => {
     expect(queryByTestId("arcade-more-games")).toBeNull();
     expect(queryByText("Song Progress")).toBeNull();
     expect(queryByText("Tap to Feed a Carrot")).toBeNull();
+  });
+
+  it("opens Feed Bunny on the first five-carrot round", () => {
+    const { getByTestId, getByText } = render(
+      <ToddlerQuizzesAndGames starsCount={0} onAddStar={() => undefined} isMeadow hideChrome />,
+    );
+    fireEvent.click(getByTestId("arcade-game-feed-animal"));
+    expect(getByText(/Tap to Feed a Carrot/)).toBeTruthy();
+    expect(getByTestId("play-board-bunny").textContent).toMatch(/0\s*of\s*5\s*Carrots/);
   });
 
   it("opens a selected game and returns to the arcade", () => {

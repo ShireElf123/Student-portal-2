@@ -16,11 +16,13 @@ import {
 } from "lucide-react";
 import {
   speakText,
+  speakAndThen,
   stopSpeaking,
   isVoiceMuted,
   setVoiceMuted,
   speechCoordinator,
 } from "../utils/speechUtils";
+import { completionBonusStars } from "../utils/toddlerPlayRewards";
 import { soundEffects } from "../utils/soundEffects";
 import { recordLearningEvent, getActiveLearnerId } from "../utils/learnerBrain";
 import { payDailyMissionIfMatches } from "../data/toddler/toddlerDailyAdventure";
@@ -692,6 +694,7 @@ export function ToddlerQuizzesAndGames({
   const bubbleRefillRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bubbleIdRef = useRef(0);
   const bunnyAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const chainCancelRef = useRef<(() => void) | null>(null);
 
   const currentQuiz = questionDeck[questionIndex];
   const currentShape = SHAPE_QUESTIONS[shapeIndex];
@@ -718,6 +721,8 @@ export function ToddlerQuizzesAndGames({
   // Clean up timers and audio on activity change or unmount
   useEffect(() => {
     stopSpeaking();
+    chainCancelRef.current?.();
+    chainCancelRef.current = null;
     if (advanceTimerRef.current) {
       clearTimeout(advanceTimerRef.current);
       advanceTimerRef.current = null;
@@ -848,7 +853,6 @@ export function ToddlerQuizzesAndGames({
     if (isCorrect) {
       // Correct!
       setIsQuestionAnswered(true);
-      soundEffects.playSuccessChime();
       soundEffects.playStarSparkle();
       onAddStar(1);
       setQuizScore((prev) => prev + 1);
@@ -867,22 +871,24 @@ export function ToddlerQuizzesAndGames({
           advanceTimerRef.current = null;
         }
 
-        // Cleanly stop any lingering audio before transitioning state
-        stopSpeaking();
-
         if (!isLast) {
+          stopSpeaking();
           setQuestionIndex((prev) => prev + 1);
           setSelectedOptionId(null);
           setIsQuestionAnswered(false);
         } else {
           setIsQuizCompleted(true);
           soundEffects.playFanfare();
-          onAddStar(3);
-          setTimeout(() => {
-            speakText("Hooray! You finished the Little Explorer Quiz! You are an amazing animal champion!", {
-              pitch: 1.2,
-            });
-          }, 350);
+          onAddStar(completionBonusStars("animal-quiz", 3));
+          chainCancelRef.current?.();
+          chainCancelRef.current = speakAndThen(
+            "Hooray! You finished the Little Explorer Quiz! You are an amazing animal champion!",
+            () => {
+              setCurrentActivity("shape-match");
+              handleRestartShapes();
+            },
+            { pitch: 1.2 },
+          );
         }
       };
 
@@ -976,7 +982,6 @@ export function ToddlerQuizzesAndGames({
 
     if (isCorrect) {
       setIsShapeAnswered(true);
-      soundEffects.playSuccessChime();
       soundEffects.playStarSparkle();
       onAddStar(1);
 
@@ -993,27 +998,28 @@ export function ToddlerQuizzesAndGames({
           advanceTimerRef.current = null;
         }
 
-        // Cleanly stop any lingering audio before transitioning state
-        stopSpeaking();
-
         if (!isLast) {
+          stopSpeaking();
           setShapeIndex((prev) => prev + 1);
           setSelectedShapeId(null);
           setIsShapeAnswered(false);
         } else {
           setIsShapeCompleted(true);
           soundEffects.playFanfare();
-          onAddStar(3);
+          onAddStar(completionBonusStars("shape-match", 3));
           try {
             payDailyMissionIfMatches("games", "shape-match");
           } catch {
             // ignore
           }
-          setTimeout(() => {
-            speakText("Hooray! You found all the beautiful shapes and colors! You are so smart!", {
-              pitch: 1.25,
-            });
-          }, 350);
+          chainCancelRef.current?.();
+          chainCancelRef.current = speakAndThen(
+            "Hooray! You found all the beautiful shapes and colors! You are so smart!",
+            () => {
+              setCurrentActivity("bubble-pop");
+            },
+            { pitch: 1.25 },
+          );
         }
       };
 
@@ -1137,20 +1143,22 @@ export function ToddlerQuizzesAndGames({
       speakText(`${nextCount}! Munch munch munch! Yummy!`, { pitch: 1.3, rate: 0.95 });
     } else {
       soundEffects.playFanfare();
-      onAddStar(3);
+      onAddStar(completionBonusStars("feed-animal", 3));
       try {
         payDailyMissionIfMatches("games", "feed-animal");
       } catch {
         // ignore
       }
-      speakText("Thank you so much! Benny Bunny is so full and happy! You earned three golden stars!", {
-        pitch: 1.25,
-      });
       if (bunnyAdvanceRef.current) clearTimeout(bunnyAdvanceRef.current);
-      bunnyAdvanceRef.current = setTimeout(() => {
-        bunnyAdvanceRef.current = null;
-        handleResetBunny();
-      }, 1800);
+      chainCancelRef.current?.();
+      chainCancelRef.current = speakAndThen(
+        "Thank you so much! Benny Bunny is so full and happy! You earned three golden stars!",
+        () => {
+          bunnyAdvanceRef.current = null;
+          handleResetBunny();
+        },
+        { pitch: 1.25 },
+      );
 
       try {
         recordLearningEvent({
@@ -1192,30 +1200,20 @@ export function ToddlerQuizzesAndGames({
     );
   };
 
-  // Finite hub quizzes: celebrate, then roll to the next game. Buttons stay as a skip.
-  useEffect(() => {
-    if (currentActivity !== "animal-quiz" || !isQuizCompleted) return;
-    const id = window.setTimeout(() => {
-      setCurrentActivity("shape-match");
-      handleRestartShapes();
-    }, 3800);
-    return () => window.clearTimeout(id);
-  }, [currentActivity, isQuizCompleted]);
-
-  useEffect(() => {
-    if (currentActivity !== "shape-match" || !isShapeCompleted) return;
-    const id = window.setTimeout(() => {
-      setCurrentActivity("bubble-pop");
-    }, 3800);
-    return () => window.clearTimeout(id);
-  }, [currentActivity, isShapeCompleted]);
-
   const openArcadeGame = (id: ToddlerActivity) => {
+    chainCancelRef.current?.();
+    chainCancelRef.current = null;
     if (id === "animal-quiz") handleRestartQuiz();
     else if (id === "shape-match") handleRestartShapes();
     else if (id === "bubble-pop") spawnBubbles();
-    else if (id === "feed-animal") handleResetBunny();
-    else soundEffects.playPop();
+    else if (id === "feed-animal") {
+      if (bunnyAdvanceRef.current) {
+        clearTimeout(bunnyAdvanceRef.current);
+        bunnyAdvanceRef.current = null;
+      }
+      setBunnyGoalIndex(0);
+      setCarrotsFed(0);
+    } else soundEffects.playPop();
     setCurrentActivity(id);
     onActivityChange?.(id);
   };

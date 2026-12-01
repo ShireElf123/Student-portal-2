@@ -12,7 +12,6 @@ import {
   Music,
   CheckCircle2,
   Smile,
-  GraduationCap,
   Play,
   Award,
   Trophy,
@@ -90,9 +89,6 @@ interface ToddlerWorldViewProps {
   initialSkillId?: string;
   initialBlueprint?: GameBlueprint;
   initialBlueprintLearnerId?: string;
-  onStartAssessment?: (assessmentId: string) => void;
-  onSwitchToPrimary?: () => void;
-  onSwitchToEducator?: () => void;
   onRequestExit?: () => void;
 }
 
@@ -237,9 +233,6 @@ export function ToddlerWorldView({
   initialSkillId,
   initialBlueprint,
   initialBlueprintLearnerId,
-  onStartAssessment,
-  onSwitchToPrimary,
-  onSwitchToEducator,
   onRequestExit,
 }: ToddlerWorldViewProps) {
   const [destination, setDestination] = useState<ToddlerSpaceTabId | null>(null);
@@ -939,17 +932,7 @@ export function ToddlerWorldView({
                 {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
                 <span className="hidden sm:inline">{isMuted ? "Muted" : "Voice On"}</span>
               </button>
-              {onStartAssessment && (
-                <button
-                  type="button"
-                  onClick={() => onStartAssessment("toddler-phonics-basics")}
-                  className="wonder-clay wonder-parent-chip border-b-4 bg-white text-emerald-800 border-emerald-400 hover:bg-emerald-50"
-                >
-                  <GraduationCap size={16} />
-                  <span className="hidden sm:inline">Milestone Check</span>
-                  <span className="sm:hidden">Check</span>
-                </button>
-              )}
+
               {onRequestExit && (
                 <button
                   type="button"
@@ -1187,14 +1170,7 @@ export function ToddlerWorldView({
                 </div>
               </div>
 
-              {onStartAssessment && (
-                <button
-                  onClick={() => onStartAssessment("toddler-phonics-basics")}
-                  className="px-4 py-2.5 bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white font-black text-xs sm:text-sm rounded-2xl border-b-4 border-indigo-800 shadow-md transition-all active:translate-y-1 whitespace-nowrap cursor-pointer"
-                >
-                  Run 3-Min Assessment →
-                </button>
-              )}
+
             </div>
           </div>
         )}
@@ -1217,7 +1193,7 @@ export function ToddlerWorldView({
         )}
 
         {destination === "counting" && (
-          <ToddlerCountingBoard isMeadow={isMeadow} onAddStar={addStar} onStartAssessment={onStartAssessment} />
+          <ToddlerCountingBoard isMeadow={isMeadow} onAddStar={addStar} />
         )}
 
         {destination === "focus" && (

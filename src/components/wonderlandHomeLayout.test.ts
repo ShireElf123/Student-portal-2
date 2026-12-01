@@ -52,9 +52,11 @@ describe("Toddler Wonderland home composition", () => {
     expect(css).toContain("/art/places/playhouse.jpg");
     expect(nav).not.toMatch(/games-dock|Games dock|worlds tabs/i);
     const app = fs.readFileSync(path.join(root, "src/App.tsx"), "utf8");
-    expect(app).toContain("wonderland_boot_v1");
+    const guard = fs.readFileSync(path.join(root, "src/utils/toddlerExperienceGuard.ts"), "utf8");
+    expect(guard).toContain("wonderland_boot_v1");
+    expect(app).toContain("readBootLearningStage");
     expect(app).toContain("h-dvh");
-    expect(app).toContain('return "toddler"');
+    expect(app).toContain("coerceNavigationTab");
   });
 
   it("groups rewards in a treasure tray and utilities in a dedicated rail", () => {

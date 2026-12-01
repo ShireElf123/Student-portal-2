@@ -98,7 +98,6 @@ export function ToddlerK1Studio({ gameId, onAddStar, onComplete, closedKit = fal
     }
 
     setLocked(true);
-    soundEffects.playSuccessChime();
     const nextCorrect = correctCount + 1;
     setCorrectCount(nextCorrect);
     speakText(SHARED_VOICE.yes, { pitch: 1.28, closedKit });

@@ -42,6 +42,20 @@ vi.mock("../utils/speechUtils", () => ({
     }
     return true;
   },
+  speakAndThen: (text: string, then: () => void, options?: { onEnd?: () => void }) => {
+    speech.spoken.push(text);
+    const finish = () => {
+      options?.onEnd?.();
+      then();
+    };
+    if (!speech.reportEnd.value) return () => {};
+    if (speech.autoEnd.value) {
+      setTimeout(finish, 0);
+    } else {
+      speech.pendingEnds.push(finish);
+    }
+    return () => {};
+  },
   stopSpeaking: () => {
     speech.pendingEnds.length = 0;
   },

@@ -53,7 +53,7 @@ import {
   DynamicSortingChallenge,
 } from "../data/toddler/toddlerReplayEngine";
 import { soundEffects } from "../utils/soundEffects";
-import { speakText as speakDevice, speakQueuedNarration, stopSpeaking, type SpeakOptions } from "../utils/speechUtils";
+import { speakText as speakDevice, speakAndThen, speakQueuedNarration, stopSpeaking, type SpeakOptions } from "../utils/speechUtils";
 import { awardXP, triggerCelebrationConfetti } from "../utils/gamification";
 import { recordLearningEvent, getActiveLearnerId } from "../utils/learnerBrain";
 import { resolveSkillForActivity } from "../data/activitySkillRegistry";
@@ -994,6 +994,11 @@ export function ToddlerWorldsNavigator({
     if (activeMission) return;
     if (!AUTO_TRAIL_TYPES.has(activeActivity.type)) return;
     if (!nextTrailActivity()) return;
+    const replay = (progress.completedActivities[activeActivity.id]?.playCount ?? 0) > 1;
+    if (replay) {
+      const cancel = speakAndThen(SHARED_VOICE.practicedAgain, () => continueAfterRef.current(), { pitch: 1.15 });
+      return () => cancel();
+    }
     const timer = window.setTimeout(() => continueAfterRef.current(), 3800);
     return () => window.clearTimeout(timer);
   }, [showCelebration, activeActivity?.id, activeMission, selectedArea, selectedWorld, progress]);

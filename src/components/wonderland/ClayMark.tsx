@@ -222,9 +222,17 @@ const EMOJI_TOKEN: Record<string, ClayToken> = {
   "🥜": "cookie",
 };
 
+function stripEmojiTone(value: string): string {
+  return value.replace(/\uFE0F/g, "");
+}
+
 function tokenOf(emoji?: string, token?: string): ClayToken | "ear" | string {
   if (token) return token;
-  if (emoji && EMOJI_TOKEN[emoji]) return EMOJI_TOKEN[emoji];
+  if (!emoji) return "pebble";
+  if (EMOJI_TOKEN[emoji]) return EMOJI_TOKEN[emoji];
+  const stripped = stripEmojiTone(emoji);
+  const mapped = EMOJI_TOKEN[stripped] || EMOJI_TOKEN[`${stripped}\uFE0F`];
+  if (mapped) return mapped;
   return "pebble";
 }
 
@@ -280,6 +288,17 @@ export function ClayMark({
   fill?: string;
 }) {
   const kind = letter ? "letter" : tokenOf(emoji, token);
+  const mappedEmoji = Boolean(
+    emoji && (EMOJI_TOKEN[emoji] || EMOJI_TOKEN[stripEmojiTone(emoji)] || EMOJI_TOKEN[`${stripEmojiTone(emoji)}\uFE0F`]),
+  );
+
+  if (!letter && !token && emoji && !mappedEmoji) {
+    return (
+      <span className={className} style={{ fontSize: size, lineHeight: 1 }} aria-hidden>
+        {emoji}
+      </span>
+    );
+  }
 
   if (kind === "letter" && letter) {
     return (

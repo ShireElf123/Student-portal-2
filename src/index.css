@@ -688,6 +688,19 @@
   align-items: stretch;
   gap: 0.55rem;
 }
+@media (max-width: 430px) {
+  .wonder-treasure-tray {
+    gap: 0.35rem;
+  }
+  .wonder-treasure-tray .count-num {
+    letter-spacing: -0.08em;
+  }
+  .dest-counting-panel .count-num,
+  .wonder-clay-tile .count-num {
+    line-height: 1;
+    overflow: visible;
+  }
+}
 
 .wonder-home-playroom {
   position: relative;

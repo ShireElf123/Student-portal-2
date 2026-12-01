@@ -14,7 +14,7 @@ async function openToy(getByTestId: (id: string) => HTMLElement, id: string) {
 describe("ToddlerWorldView home gateway", () => {
   it("renders grouped rewards, utilities, buddy stage, and eight destinations", () => {
     const { getByTestId, getByText, queryByText } = render(
-      <ToddlerWorldView onStartAssessment={() => undefined} onRequestExit={() => undefined} />,
+      <ToddlerWorldView onRequestExit={() => undefined} />,
     );
     expect(getByTestId("wonder-home-header")).toBeTruthy();
     expect(getByTestId("wonder-utility-rail")).toBeTruthy();
@@ -30,11 +30,13 @@ describe("ToddlerWorldView home gateway", () => {
     expect(getByTestId("toddler-space-nav").querySelectorAll('[role="tab"]')).toHaveLength(8);
     expect(queryByText("Pick a land")).toBeNull();
     expect(queryByText("Xylophone")).toBeNull();
+    expect(queryByText("Milestone Check")).toBeNull();
+    expect(queryByText("Check")).toBeNull();
   });
 
   it("opens Games as a dedicated destination without the home launcher", async () => {
     const { getByTestId, getByText, queryByTestId, queryByText } = render(
-      <ToddlerWorldView onStartAssessment={() => undefined} onRequestExit={() => undefined} />,
+      <ToddlerWorldView onRequestExit={() => undefined} />,
     );
     await openToy(getByTestId, "games");
     expect(queryByTestId("toddler-space-nav")).toBeNull();
@@ -51,7 +53,7 @@ describe("ToddlerWorldView home gateway", () => {
 
   it("opens Worlds atlas inside the destination shell", async () => {
     const { getByTestId, getByText, queryByTestId } = render(
-      <ToddlerWorldView onStartAssessment={() => undefined} onRequestExit={() => undefined} />,
+      <ToddlerWorldView onRequestExit={() => undefined} />,
     );
     await openToy(getByTestId, "worlds");
     expect(queryByTestId("toddler-space-nav")).toBeNull();
@@ -61,7 +63,7 @@ describe("ToddlerWorldView home gateway", () => {
 
   it("returns to the home gateway on browser back", async () => {
     const { getByTestId, queryByTestId } = render(
-      <ToddlerWorldView onStartAssessment={() => undefined} onRequestExit={() => undefined} />,
+      <ToddlerWorldView onRequestExit={() => undefined} />,
     );
     await openToy(getByTestId, "phonics");
     expect(getByTestId("wonder-destination-phonics")).toBeTruthy();
@@ -73,7 +75,7 @@ describe("ToddlerWorldView home gateway", () => {
 
   it("returns from an opened game to the Games arcade on browser back", async () => {
     const { getByTestId, queryByTestId } = render(
-      <ToddlerWorldView onStartAssessment={() => undefined} onRequestExit={() => undefined} />,
+      <ToddlerWorldView onRequestExit={() => undefined} />,
     );
     await openToy(getByTestId, "games");
     fireEvent.click(getByTestId("arcade-game-rainbow-piano"));
@@ -90,7 +92,7 @@ describe("ToddlerWorldView home gateway", () => {
 
   it("returns from a Playhouse show to the Playhouse posters on browser back", async () => {
     const { getByTestId, getByText, queryByText } = render(
-      <ToddlerWorldView onStartAssessment={() => undefined} onRequestExit={() => undefined} />,
+      <ToddlerWorldView onRequestExit={() => undefined} />,
     );
     await openToy(getByTestId, "playhouse");
     fireEvent.click(getByTestId("playhouse-show-teddy-loose-button"));
@@ -106,7 +108,7 @@ describe("ToddlerWorldView home gateway", () => {
 
   it("centres destination play inside a max-width shell", async () => {
     const { getByTestId } = render(
-      <ToddlerWorldView onStartAssessment={() => undefined} onRequestExit={() => undefined} />,
+      <ToddlerWorldView onRequestExit={() => undefined} />,
     );
     await openToy(getByTestId, "games");
     const shell = getByTestId("wonder-destination-games");

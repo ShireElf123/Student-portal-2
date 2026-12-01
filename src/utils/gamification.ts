@@ -157,13 +157,15 @@ export function awardXP(amount: number, reason?: string): { leveledUp: boolean; 
   return { leveledUp, newLevel: newLevelInfo.level };
 }
 
-export function awardStars(amount = 1) {
+export function awardStars(amount = 1, options?: { silent?: boolean }) {
   const nextState: GamificationState = {
     ...currentState,
     starsCount: currentState.starsCount + amount,
   };
   saveState(nextState);
-  soundEffects.playSuccessChime();
+  if (!options?.silent) {
+    soundEffects.playSuccessChime();
+  }
 }
 
 export function awardGems(amount = 5) {
