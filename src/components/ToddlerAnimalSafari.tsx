@@ -146,7 +146,6 @@ export function ToddlerAnimalSafari({
 
     if (activeMode === "explore") {
       setSelectedAnimal(animal);
-      soundEffects.playSuccessChime();
       const bio = safariFriendBioText(animal);
       if (!playSafariVoiceLine(bio)) playSafariAnimalSfx(animal.id);
       // Discovery stars: the first tap on each animal each day earns a star;

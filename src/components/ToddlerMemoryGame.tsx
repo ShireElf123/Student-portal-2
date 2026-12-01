@@ -140,8 +140,7 @@ export function ToddlerMemoryGame({
       const secondCard = card;
 
       if (firstCard.pairId === secondCard.pairId) {
-        // MATCH!
-        soundEffects.playSuccessChime();
+        // MATCH! Stars play the success chime once via awardStars / onAddStar.
         speakText(SHARED_VOICE.matchFriend, { pitch: 1.3, closedKit });
         awardXP(20);
         payStars(1);

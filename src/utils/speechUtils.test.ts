@@ -993,3 +993,37 @@ describe("mission wrap clip and TTS completion callbacks", () => {
   });
 });
 
+describe("speakAndThen", () => {
+  it("runs then() once when the utterance ends, not twice", async () => {
+    installFakeSpeechEngine({ endAfterMs: 30, cancelErrorDelayMs: 0 });
+    const { speakAndThen } = await loadCoordinator();
+    const then = vi.fn();
+    speakAndThen("Yes! That is the duck! Super star!", then, { skipClip: true }, 8000);
+    await wait(20);
+    expect(then).not.toHaveBeenCalled();
+    await wait(200);
+    expect(then).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not run then() after cancel, even if speech later ends", async () => {
+    installFakeSpeechEngine({ endAfterMs: 80, cancelErrorDelayMs: 0 });
+    const { speakAndThen } = await loadCoordinator();
+    const then = vi.fn();
+    const cancel = speakAndThen("Wonderful! That is the circle! You found it!", then, { skipClip: true }, 8000);
+    cancel();
+    await wait(150);
+    expect(then).not.toHaveBeenCalled();
+  });
+
+  it("runs then() if speech never reports the end", async () => {
+    installFakeSpeechEngine({ endAfterMs: null, cancelErrorDelayMs: 0 });
+    const { speakAndThen } = await loadCoordinator();
+    const then = vi.fn();
+    speakAndThen("Hooray! You finished the Little Explorer Quiz!", then, { skipClip: true }, 1500);
+    await wait(800);
+    expect(then).not.toHaveBeenCalled();
+    await wait(1000);
+    expect(then).toHaveBeenCalledTimes(1);
+  });
+});
+

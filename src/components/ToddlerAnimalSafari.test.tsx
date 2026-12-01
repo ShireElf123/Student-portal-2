@@ -33,6 +33,8 @@ vi.mock("../utils/speechUtils", () => ({
   speechCoordinator: { subscribe: () => () => {} },
 }));
 
+const sfx = vi.hoisted(() => ({ chimes: 0 }));
+
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 vi.mock("../utils/learnerBrain", () => ({
   getActiveLearnerId: () => "test-learner",
@@ -41,6 +43,7 @@ vi.mock("../utils/learnerBrain", () => ({
 
 import { ToddlerAnimalSafari } from "./ToddlerAnimalSafari";
 import { ToddlerQuizzesAndGames } from "./ToddlerQuizzesAndGames";
+import { soundEffects } from "../utils/soundEffects";
 
 const EMOJI_FOR_SOUND: Record<string, string> = {
   "ROAAAR!": "🦁",
@@ -97,6 +100,10 @@ beforeEach(() => {
   vi.useFakeTimers();
   speech.spoken.length = 0;
   speech.reportEnd.value = true;
+  sfx.chimes = 0;
+  vi.spyOn(soundEffects, "playSuccessChime").mockImplementation(() => {
+    sfx.chimes += 1;
+  });
   localStorage.clear();
   // Deterministic "next mystery": always takes the first other animal, so the
   // round order is lion → elephant → lion → …
@@ -278,6 +285,7 @@ describe("Animal Safari detective loop", () => {
     await flush();
     expect(container.textContent).toContain("Frogs can breathe through their skin");
     expect(stars).toEqual([1]);
+    expect(sfx.chimes).toBe(0);
 
     fireEvent.click(card(container, "🐸"));
     await flush();

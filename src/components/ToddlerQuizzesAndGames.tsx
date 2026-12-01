@@ -695,6 +695,37 @@ export function ToddlerQuizzesAndGames({
   const bubbleIdRef = useRef(0);
   const bunnyAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const chainCancelRef = useRef<(() => void) | null>(null);
+  const advanceGenRef = useRef(0);
+
+  const cancelSpeechChain = () => {
+    chainCancelRef.current?.();
+    chainCancelRef.current = null;
+    advanceGenRef.current += 1;
+    if (advanceTimerRef.current) {
+      clearTimeout(advanceTimerRef.current);
+      advanceTimerRef.current = null;
+    }
+  };
+
+  const afterSpeechThenAdvance = (
+    phrase: string,
+    options: { pitch?: number; rate?: number },
+    triggerAdvance: () => void,
+  ) => {
+    cancelSpeechChain();
+    const generation = advanceGenRef.current;
+    chainCancelRef.current = speakAndThen(
+      phrase,
+      () => {
+        advanceTimerRef.current = setTimeout(() => {
+          advanceTimerRef.current = null;
+          if (generation !== advanceGenRef.current) return;
+          triggerAdvance();
+        }, 650);
+      },
+      options,
+    );
+  };
 
   const currentQuiz = questionDeck[questionIndex];
   const currentShape = SHAPE_QUESTIONS[shapeIndex];
@@ -721,8 +752,7 @@ export function ToddlerQuizzesAndGames({
   // Clean up timers and audio on activity change or unmount
   useEffect(() => {
     stopSpeaking();
-    chainCancelRef.current?.();
-    chainCancelRef.current = null;
+    cancelSpeechChain();
     if (advanceTimerRef.current) {
       clearTimeout(advanceTimerRef.current);
       advanceTimerRef.current = null;
@@ -893,24 +923,7 @@ export function ToddlerQuizzesAndGames({
       };
 
       const feedbackPhrase = `Yes! That is the ${chosen?.label}! ${chosen?.soundText || ""} Super star!`;
-      const fallbackMs = Math.max(7500, Math.ceil((feedbackPhrase.length / 8) * 1000) + 2000);
-
-      // Speak warm feedback text
-      speakText(feedbackPhrase, {
-        pitch: 1.24,
-        rate: 0.9,
-        onEnd: () => {
-          // After speech cleanly concludes, give a gentle 650ms visual celebration pause before transitioning
-          advanceTimerRef.current = setTimeout(() => {
-            triggerAdvance();
-          }, 650);
-        },
-      });
-
-      // Safety fallback timer: fires only if browser speech engine is muted or stalls
-      advanceTimerRef.current = setTimeout(() => {
-        triggerAdvance();
-      }, fallbackMs);
+      afterSpeechThenAdvance(feedbackPhrase, { pitch: 1.24, rate: 0.9 }, triggerAdvance);
     } else {
       // Wrong option: warm, non-punitive gentle bounce
       soundEffects.playGentleBoing();
@@ -929,10 +942,7 @@ export function ToddlerQuizzesAndGames({
 
   const handleRestartQuiz = () => {
     stopSpeaking();
-    if (advanceTimerRef.current) {
-      clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
+    cancelSpeechChain();
     setQuestionDeck((previous) => {
       const next = shuffleChoices(ANIMAL_QUIZ_QUESTIONS);
       // Avoid starting two consecutive rounds with the same first question.
@@ -1024,21 +1034,7 @@ export function ToddlerQuizzesAndGames({
       };
 
       const feedbackPhrase = `Wonderful! That is the ${chosen?.label}! You found it!`;
-      const fallbackMs = Math.max(7000, Math.ceil((feedbackPhrase.length / 8) * 1000) + 2000);
-
-      speakText(feedbackPhrase, {
-        pitch: 1.25,
-        rate: 0.9,
-        onEnd: () => {
-          advanceTimerRef.current = setTimeout(() => {
-            triggerAdvance();
-          }, 650);
-        },
-      });
-
-      advanceTimerRef.current = setTimeout(() => {
-        triggerAdvance();
-      }, fallbackMs);
+      afterSpeechThenAdvance(feedbackPhrase, { pitch: 1.25, rate: 0.9 }, triggerAdvance);
     } else {
       soundEffects.playGentleBoing();
       setWrongShapeShakeId(optionId);
@@ -1056,10 +1052,7 @@ export function ToddlerQuizzesAndGames({
 
   const handleRestartShapes = () => {
     stopSpeaking();
-    if (advanceTimerRef.current) {
-      clearTimeout(advanceTimerRef.current);
-      advanceTimerRef.current = null;
-    }
+    cancelSpeechChain();
     setShapeIndex(0);
     setSelectedShapeId(null);
     setIsShapeAnswered(false);
@@ -1203,8 +1196,7 @@ export function ToddlerQuizzesAndGames({
   };
 
   const openArcadeGame = (id: ToddlerActivity) => {
-    chainCancelRef.current?.();
-    chainCancelRef.current = null;
+    cancelSpeechChain();
     if (id === "animal-quiz") handleRestartQuiz();
     else if (id === "shape-match") handleRestartShapes();
     else if (id === "bubble-pop") spawnBubbles();

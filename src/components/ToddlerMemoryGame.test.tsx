@@ -12,16 +12,22 @@ vi.mock("../utils/learnerBrain", () => ({
   getActiveLearnerId: () => "test-learner",
   recordLearningEvent: () => {},
 }));
+const sfx = vi.hoisted(() => ({ chimes: 0, stars: 0 }));
+
 vi.mock("../utils/gamification", () => ({
   awardXP: () => ({ leveledUp: false, newLevel: 1 }),
-  awardStars: () => {},
+  awardStars: (amount = 1) => {
+    sfx.stars += amount;
+  },
   triggerCelebrationConfetti: () => {},
 }));
 vi.mock("../utils/soundEffects", () => ({
   soundEffects: {
     playPop: () => {},
     playFanfare: () => {},
-    playSuccessChime: () => {},
+    playSuccessChime: () => {
+      sfx.chimes += 1;
+    },
     playGentleBoing: () => {},
   },
 }));
@@ -59,6 +65,8 @@ async function clearCozyBoard(container: HTMLElement) {
 beforeEach(() => {
   cleanup();
   vi.useFakeTimers();
+  sfx.chimes = 0;
+  sfx.stars = 0;
 });
 
 afterEach(() => {
@@ -89,5 +97,18 @@ describe("memory rewards", () => {
     await clearCozyBoard(container);
     expect(stars).toEqual([1, 1, 1, 1, 3]);
     expect(completes).toEqual([1]);
+  });
+
+  it("does not play a second success chime on top of the star award", async () => {
+    const { container } = render(<ToddlerMemoryGame pairs={pairs} />);
+    const cozy = Array.from(container.querySelectorAll("button")).find((button) => button.textContent?.includes("Cozy"));
+    fireEvent.click(cozy as HTMLButtonElement);
+    await flush();
+    const buttons = Array.from(container.querySelectorAll('[data-testid^="memory-card-cat-"]'));
+    fireEvent.click(buttons[0]);
+    fireEvent.click(buttons[1]);
+    await flush(200);
+    expect(sfx.stars).toBe(1);
+    expect(sfx.chimes).toBe(0);
   });
 });
