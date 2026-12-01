@@ -18,6 +18,18 @@ describe("Phase 2 destination polish", () => {
     expect(games).toContain("shape-glyph-");
     expect(games).toContain("text-6xl sm:text-7xl mb-2 filter drop-shadow-md");
     expect(games).toContain("clipPath");
+    expect(games).not.toContain("<ClayMark");
+  });
+
+  it("keeps dest-board play tokens as illustrated emoji, not ClayMark glyphs", () => {
+    const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
+    const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
+    const chips = fs.readFileSync(path.join(root, "src/components/wonderland/ClayMark.tsx"), "utf8");
+    expect(phonics).not.toContain("<ClayMark");
+    expect(counting).not.toContain("<ClayMark");
+    expect(counting).not.toContain("<ClayMarks");
+    expect(chips).toContain("{emoji}");
+    expect(chips).toMatch(/dest-mode[\s\S]*\{emoji \?/);
   });
 
   it("keeps My Buddy as a paper studio, not a dark generator", () => {
