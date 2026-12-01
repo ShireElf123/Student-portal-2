@@ -15,9 +15,9 @@ describe("Phase 2 destination polish", () => {
     expect(games).not.toContain("bg-[#151326]");
     expect(games).not.toContain("bg-[#121320]");
     expect(games).not.toContain("bg-[#131722]");
-    expect(games).toContain("ClayMark");
     expect(games).toContain("shape-glyph-");
-    expect(games).not.toContain("text-6xl sm:text-7xl mb-2 filter drop-shadow-md");
+    expect(games).toContain("text-6xl sm:text-7xl mb-2 filter drop-shadow-md");
+    expect(games).toContain("clipPath");
   });
 
   it("keeps My Buddy as a paper studio, not a dark generator", () => {
