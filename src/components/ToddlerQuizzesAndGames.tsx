@@ -1185,6 +1185,8 @@ export function ToddlerQuizzesAndGames({
   };
 
   const handleResetBunny = () => {
+    chainCancelRef.current?.();
+    chainCancelRef.current = null;
     if (bunnyAdvanceRef.current) {
       clearTimeout(bunnyAdvanceRef.current);
       bunnyAdvanceRef.current = null;

@@ -23,12 +23,16 @@ vi.mock("../utils/speechUtils", () => ({
   },
   speakAndThen: (text: string, then: () => void, options?: { onEnd?: () => void }) => {
     speech.spoken.push(text);
+    let cancelled = false;
     const finish = () => {
+      if (cancelled) return;
       options?.onEnd?.();
       then();
     };
-    if (speech.reportEnd.value) setTimeout(finish, 0);
-    return () => {};
+    if (speech.reportEnd.value) setTimeout(finish, 80);
+    return () => {
+      cancelled = true;
+    };
   },
   stopSpeaking: () => {},
   isVoiceMuted: () => false,
@@ -274,6 +278,27 @@ describe("Feed Benny Bunny", () => {
     await flush(300);
     expect(container.textContent).toContain("0 of 8 Carrots");
     expect(carrotButton()).toBeTruthy();
+  });
+
+  it("does not skip the eight-carrot round if Feed Again is tapped while thank-you speech is still ending", async () => {
+    speech.reportEnd.value = true;
+    const { container } = render(
+      <ToddlerQuizzesAndGames starsCount={0} onAddStar={() => undefined} targetActivity="feed-animal" />,
+    );
+    await flush(400);
+
+    const carrotButton = () => buttonsWith(container, "Tap to Feed a Carrot")[0];
+    for (let carrot = 0; carrot < 5; carrot++) {
+      fireEvent.click(carrotButton());
+      await flush(20);
+    }
+
+    expect(container.textContent).toContain("5 of 5 Carrots");
+    expect(container.textContent).toContain("Feed Bunny Again");
+    fireEvent.click(buttonsWith(container, "Feed Bunny Again")[0]);
+    await flush(120);
+    expect(container.textContent).toContain("0 of 8 Carrots");
+    expect(container.textContent).not.toContain("0 of 10 Carrots");
   });
 
   it("hub Bubble Pop refills the sky without a More Bubbles tap", async () => {
