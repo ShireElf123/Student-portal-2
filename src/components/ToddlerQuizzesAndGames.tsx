@@ -39,6 +39,7 @@ import {
   studioAccent,
 } from "../data/toddler/toddlerArcadeCatalog";
 import type { BubblePopBlueprint } from "../contentEngine/types";
+import { ClayMark, type ClayToken } from "./wonderland/ClayMark";
 
 
 interface ToddlerQuizzesAndGamesProps {
@@ -313,26 +314,94 @@ interface ShapeQuestion {
   }[];
 }
 
+const SHAPE_TOKEN: Record<string, ClayToken> = {
+  circle: "circle",
+  square: "square",
+  triangle: "triangle",
+  star: "star",
+  heart: "heart",
+  sun: "sun",
+  moon: "moon",
+  cloud: "cloud",
+  rainbow: "rainbow",
+  diamond: "diamond",
+  ball: "ball",
+  book: "book",
+  plate: "circle",
+  clock: "circle",
+  window: "square",
+  door: "square",
+  pizza: "triangle",
+  slice: "triangle",
+  berry: "apple",
+  bell: "hat",
+};
+
+const TAILWIND_HEX: Record<string, string> = {
+  "blue-500": "#3b82f6",
+  "blue-300": "#93c5fd",
+  "blue-600": "#2563eb",
+  "cyan-400": "#22d3ee",
+  "cyan-200": "#a5f3fc",
+  "cyan-500": "#06b6d4",
+  "emerald-500": "#10b981",
+  "teal-400": "#2dd4bf",
+  "amber-400": "#fbbf24",
+  "amber-300": "#fcd34d",
+  "amber-700": "#b45309",
+  "yellow-300": "#fde047",
+  "pink-500": "#ec4899",
+  "pink-400": "#f472b6",
+  "rose-400": "#fb7185",
+  "rose-500": "#f43f5e",
+  "red-400": "#f87171",
+  "orange-400": "#fb923c",
+  "orange-500": "#f97316",
+  "purple-500": "#a855f7",
+  "indigo-400": "#818cf8",
+  "slate-400": "#94a3b8",
+  "slate-300": "#cbd5e1",
+  "slate-200": "#e2e8f0",
+  "slate-600": "#475569",
+  "stone-400": "#a8a29e",
+  "stone-600": "#57534e",
+};
+
+function shapeFill(color: string): string | undefined {
+  const from = color.match(/from-([a-z]+-\d+)/)?.[1];
+  return from ? TAILWIND_HEX[from] : undefined;
+}
+
 function ShapeGlyph({ option }: { option: ShapeQuestion["options"][number] }) {
-  if (option.id === "square" || option.id === "circle" || option.id === "triangle") {
-    const clip =
-      option.id === "circle"
-        ? "circle(50% at 50% 50%)"
-        : option.id === "triangle"
-        ? "polygon(50% 8%, 4% 92%, 96% 92%)"
-        : undefined;
-    return (
-      <span
-        aria-hidden
-        data-testid={`shape-glyph-${option.id}`}
-        className={`inline-block h-14 w-14 sm:h-16 sm:w-16 mb-2 bg-gradient-to-br ${option.color} ${
-          option.id === "square" ? "rounded-sm border-2 border-white/80" : ""
-        }`}
-        style={clip ? { clipPath: clip } : undefined}
-      />
-    );
+  const token = SHAPE_TOKEN[option.id] ?? "pebble";
+  return (
+    <span aria-hidden data-testid={`shape-glyph-${option.id}`} className="mb-2 inline-flex">
+      <ClayMark token={token} fill={shapeFill(option.color)} size={72} />
+    </span>
+  );
+}
+
+const QUIZ_DIGIT: Record<string, string> = {
+  one: "1",
+  two: "2",
+  three: "3",
+  four: "4",
+  five: "5",
+  six: "6",
+  seven: "7",
+  eight: "8",
+  nine: "9",
+  ten: "10",
+};
+
+function QuizGlyph({ option }: { option: QuizQuestion["options"][number] }) {
+  if (QUIZ_DIGIT[option.id]) {
+    return <span className="mb-2 text-5xl sm:text-7xl font-black count-num">{QUIZ_DIGIT[option.id]}</span>;
   }
-  return <span className="text-6xl sm:text-7xl mb-2 filter drop-shadow-md">{option.emoji}</span>;
+  if (/^[a-z]$/.test(option.id)) {
+    return <span className="mb-2 text-5xl sm:text-7xl font-black">{option.id.toUpperCase()}</span>;
+  }
+  return <ClayMark emoji={option.emoji} size={80} className="mb-2" />;
 }
 
 const SHAPE_QUESTIONS: ShapeQuestion[] = [
@@ -1354,9 +1423,7 @@ export function ToddlerQuizzesAndGames({
                           : "play-card hover:border-amber-300 text-slate-900"
                       }`}
                     >
-                      <span className="text-5xl sm:text-7xl mb-2 filter drop-shadow-md">
-                        {option.emoji}
-                      </span>
+                      <QuizGlyph option={option} />
                       <span className="text-lg sm:text-xl font-black text-slate-900">
                         {option.label}
                       </span>

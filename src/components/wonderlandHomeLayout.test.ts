@@ -88,6 +88,11 @@ describe("Toddler Wonderland home composition", () => {
     expect(view).toContain("wonder-home-root");
   });
 
+  it("grows Home tiles on tall desktop landscape so the meadow is not empty", () => {
+    expect(css).toContain("min-height: 700px");
+    expect(css).toContain("--wonder-tile: clamp(11rem");
+  });
+
   it("uses a 4-by-2 home launcher on landscape and desktop, not eight tiny tiles", () => {
     expect(css).not.toMatch(/flex-basis:\s*11(\.5|\.8)?%/);
     expect(css).toContain("flex: 0 0 calc(25% - 1.05rem)");

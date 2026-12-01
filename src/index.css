@@ -1024,6 +1024,17 @@
     height: calc(var(--wonder-tile) * 0.72);
   }
 }
+/* Phone-landscape cap (~8.75rem) leaves a hollow meadow on a PC monitor. */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 700px) {
+  .wonder-launcher-wrap {
+    --wonder-tile: clamp(11rem, min(20vw, calc((100dvh - 220px) / 2 - 20px)), 19rem);
+  }
+  .wonder-launcher.wonder-launcher--playroom {
+    gap: 1.15rem 1.4rem;
+    max-width: calc(var(--wonder-tile) * 4 + 1.4rem * 3 + 20px);
+    padding: 0.35rem 0 0.6rem;
+  }
+}
 @media (max-width: 639px) and (orientation: portrait) {
   .wonder-launcher-wrap {
     --wonder-tile: clamp(76px, calc((100dvh - 430px) / 3 - 10px), 104px);

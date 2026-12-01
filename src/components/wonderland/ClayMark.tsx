@@ -144,6 +144,82 @@ const EMOJI_TOKEN: Record<string, ClayToken> = {
   "🦜": "bird",
   "🐴": "dog",
   "🐑": "bunny",
+  "🐧": "bird",
+  "🦉": "bird",
+  "🦇": "bird",
+  "🐫": "cow",
+  "🦓": "dog",
+  "🦛": "cow",
+  "🦏": "elephant",
+  "🐐": "cow",
+  "🦌": "fox",
+  "🐬": "fish",
+  "🐳": "fish",
+  "🐋": "fish",
+  "🐭": "bunny",
+  "🐹": "bunny",
+  "🐿️": "bunny",
+  "🐕": "dog",
+  "🎒": "block",
+  "🐜": "snail",
+  "🥯": "cookie",
+  "🔔": "hat",
+  "🛥️": "car",
+  "⛴️": "car",
+  "🚪": "square",
+  "🚶": "pebble",
+  "🌫️": "cloud",
+  "🍬": "cookie",
+  "🏡": "square",
+  "🏠": "square",
+  "✒️": "pebble",
+  "📥": "square",
+  "🍯": "cookie",
+  "🎈": "ball",
+  "👑": "star",
+  "💡": "sun",
+  "🎀": "flower",
+  "🥛": "circle",
+  "🍊": "apple",
+  "🍇": "apple",
+  "🍓": "apple",
+  "🍉": "apple",
+  "🥕": "leaf",
+  "🍅": "apple",
+  "🌱": "leaf",
+  "🍳": "circle",
+  "🤫": "moon",
+  "➰": "leaf",
+  "⬆️": "pebble",
+  "🚐": "bus",
+  "👷": "hat",
+  "👕": "block",
+  "🛒": "bus",
+  "🛑": "square",
+  "🍽️": "circle",
+  "⛵": "triangle",
+  "💧": "rain",
+  "⭕": "circle",
+  "🥤": "circle",
+  "🍞": "cookie",
+  "🖍️": "pebble",
+  "🔢": "pebble",
+  "📘": "book",
+  "🔶": "diamond",
+  "💜": "heart",
+  "💛": "heart",
+  "💚": "heart",
+  "🕐": "circle",
+  "🍕": "triangle",
+  "🌳": "leaf",
+  "🍲": "circle",
+  "🧸": "bear",
+  "🥣": "circle",
+  "🏆": "star",
+  "🔥": "sun",
+  "🐞": "bee",
+  "☕": "cookie",
+  "🥜": "cookie",
 };
 
 function tokenOf(emoji?: string, token?: string): ClayToken | "ear" | string {
@@ -194,12 +270,14 @@ export function ClayMark({
   letter,
   className,
   size = 40,
+  fill,
 }: {
   emoji?: string;
   token?: string;
   letter?: string;
   className?: string;
   size?: number;
+  fill?: string;
 }) {
   const kind = letter ? "letter" : tokenOf(emoji, token);
 
@@ -225,8 +303,28 @@ export function ClayMark({
 
   return (
     <ClaySvg size={size} className={className}>
-      {glyph(kind)}
+      {glyph(kind, fill)}
     </ClaySvg>
+  );
+}
+
+export function ClayMarks({
+  emoji,
+  count,
+  size = 28,
+  className,
+}: {
+  emoji: string;
+  count: number;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <span className={`inline-flex flex-wrap items-center justify-center gap-0.5 ${className ?? ""}`}>
+      {Array.from({ length: count }, (_, index) => (
+        <ClayMark key={index} emoji={emoji} size={size} />
+      ))}
+    </span>
   );
 }
 
@@ -247,7 +345,8 @@ function eyes(x1: number, y1: number, x2?: number, y2?: number, r = 3.4) {
   );
 }
 
-function glyph(kind: string): React.ReactNode {
+function glyph(kind: string, fill?: string): React.ReactNode {
+  const paint = (fallback: string) => fill || fallback;
   switch (kind) {
     case "apple":
       return (
@@ -270,7 +369,7 @@ function glyph(kind: string): React.ReactNode {
     case "moon":
       return body("M40 12c-14 2-24 16-22 30 2 12 14 20 26 18-10 4-24-2-28-16C12 26 24 12 40 12z", "#fde68a");
     case "star":
-      return body("M32 8l6 14 16 2-12 10 4 16-14-8-14 8 4-16-12-10 16-2z", "#fbbf24");
+      return body("M32 8l6 14 16 2-12 10 4 16-14-8-14 8 4-16-12-10 16-2z", paint("#fbbf24"));
     case "cat":
       return (
         <>
@@ -414,7 +513,7 @@ function glyph(kind: string): React.ReactNode {
         </>
       );
     case "heart":
-      return body("M32 54C12 40 8 24 20 16c6-4 12-2 12 4 0-6 6-8 12-4 12 8 8 24-12 38z", "#fb7185");
+      return body("M32 54C12 40 8 24 20 16c6-4 12-2 12 4 0-6 6-8 12-4 12 8 8 24-12 38z", paint("#fb7185"));
     case "flower":
       return (
         <>
@@ -426,15 +525,15 @@ function glyph(kind: string): React.ReactNode {
         </>
       );
     case "circle":
-      return <circle cx="32" cy="32" r="18" fill="#38bdf8" />;
+      return <circle cx="32" cy="32" r="18" fill={paint("#38bdf8")} />;
     case "square":
-      return <rect x="14" y="14" width="36" height="36" rx="6" fill="#34d399" />;
+      return <rect x="14" y="14" width="36" height="36" rx="6" fill={paint("#34d399")} />;
     case "triangle":
-      return body("M32 12l22 40H10z", "#a78bfa");
+      return body("M32 12l22 40H10z", paint("#a78bfa"));
     case "diamond":
-      return body("M32 8l20 24-20 24L12 32z", "#c084fc");
+      return body("M32 8l20 24-20 24L12 32z", paint("#c084fc"));
     case "ball":
-      return <circle cx="32" cy="32" r="18" fill="#fb7185" />;
+      return <circle cx="32" cy="32" r="18" fill={paint("#fb7185")} />;
     case "pebble":
       return <ellipse cx="32" cy="36" rx="16" ry="12" fill="#818cf8" />;
     case "block":
@@ -631,9 +730,7 @@ export function DestModeChip({
 }) {
   return (
     <button type="button" onClick={onClick} className={`dest-mode ${active ? "is-on" : "is-idle"} is-${tone}`}>
-      <span className="text-xl leading-none" aria-hidden>
-        {emoji}
-      </span>
+      <ClayMark emoji={emoji} token={token} size={22} />
       <span>{label}</span>
     </button>
   );
