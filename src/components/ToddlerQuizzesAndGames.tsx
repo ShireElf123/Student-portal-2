@@ -23,6 +23,8 @@ import {
   speechCoordinator,
 } from "../utils/speechUtils";
 import { completionBonusStars } from "../utils/toddlerPlayRewards";
+import { tokenArtFor } from "../data/toddler/tokenArt";
+import { IllustratedToken } from "./wonderland/IllustratedToken";
 import { soundEffects } from "../utils/soundEffects";
 import { recordLearningEvent, getActiveLearnerId } from "../utils/learnerBrain";
 import { payDailyMissionIfMatches } from "../data/toddler/toddlerDailyAdventure";
@@ -357,6 +359,9 @@ function QuizGlyph({ option }: { option: QuizQuestion["options"][number] }) {
   }
   if (/^[a-z]$/.test(option.id)) {
     return <span className="mb-2 text-5xl sm:text-7xl font-black">{option.id.toUpperCase()}</span>;
+  }
+  if (tokenArtFor(option.id)) {
+    return <IllustratedToken id={option.id} alt={option.label} size={88} className="mb-2 drop-shadow-md" />;
   }
   return <span className="text-6xl sm:text-7xl mb-2 filter drop-shadow-md">{option.emoji}</span>;
 }

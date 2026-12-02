@@ -16,6 +16,8 @@ import {
   recordDailySetMember,
 } from "../data/toddler/toddlerDailyAdventure";
 import { DEFAULT_SAFARI_FRIENDS, type SafariFriend } from "../data/toddler/toddlerWorldPlayThemes";
+import { tokenArtFor } from "../data/toddler/tokenArt";
+import { IllustratedToken } from "./wonderland/IllustratedToken";
 
 type Animal = SafariFriend;
 
@@ -323,6 +325,7 @@ export function ToddlerAnimalSafari({
           return (
             <motion.button
               key={animal.id}
+              data-testid={`safari-friend-${animal.id}`}
               whileHover={{ scale: 1.04, y: -4 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => handleAnimalClick(animal)}
@@ -341,6 +344,8 @@ export function ToddlerAnimalSafari({
                     alt={animal.name}
                     className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-2xl mx-auto border-2 border-amber-200"
                   />
+                ) : tokenArtFor(animal.id) ? (
+                  <IllustratedToken id={animal.id} alt={animal.name} size={96} className="mx-auto" />
                 ) : (
                   <div className="text-5xl sm:text-6xl">{animal.emoji}</div>
                 )}
@@ -373,6 +378,8 @@ export function ToddlerAnimalSafari({
               alt={selectedAnimal.name}
               className="w-16 h-16 object-cover rounded-2xl border-2 border-emerald-200"
             />
+          ) : tokenArtFor(selectedAnimal.id) ? (
+            <IllustratedToken id={selectedAnimal.id} alt={selectedAnimal.name} size={64} />
           ) : (
             <div className="text-5xl">{selectedAnimal.emoji}</div>
           )}

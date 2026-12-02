@@ -37,22 +37,20 @@ vi.mock("../data/toddler/toddlerDailyAdventure", async () => {
 
 import { ToddlerAnimalSafari } from "./ToddlerAnimalSafari";
 
-const EMOJI_FOR_SOUND: Record<string, string> = {
-  "ROAAAR!": "🦁",
-  "PAWOOO!": "🐘",
-  "OOH-OOH AAH-AAH!": "🐵",
-  "QUACK QUACK!": "🦆",
-  "RIBBIT RIBBIT!": "🐸",
-  "MOOO MOOO!": "🐄",
+const FRIEND_FOR_SOUND: Record<string, string> = {
+  "ROAAAR!": "lion",
+  "PAWOOO!": "elephant",
+  "OOH-OOH AAH-AAH!": "monkey",
+  "QUACK QUACK!": "duck",
+  "RIBBIT RIBBIT!": "frog",
+  "MOOO MOOO!": "cow",
 };
 
 const mystery = (container: HTMLElement) =>
   (container.querySelector(".tracking-wide")?.textContent ?? "").replace(/[“”"]/g, "").trim();
 
-const card = (container: HTMLElement, emoji: string) =>
-  Array.from(container.querySelectorAll("button")).find(
-    (button) => button.querySelector('div[class*="text-6xl"]') !== null && button.textContent?.includes(emoji),
-  ) as HTMLButtonElement;
+const card = (container: HTMLElement, friendId: string) =>
+  container.querySelector(`[data-testid="safari-friend-${friendId}"]`) as HTMLButtonElement;
 
 const flush = async () => {
   await act(async () => {
@@ -68,9 +66,9 @@ const settle = async (ms: number) => {
 };
 
 const solveCurrentMystery = async (container: HTMLElement) => {
-  const emoji = EMOJI_FOR_SOUND[mystery(container)];
-  if (!emoji) throw new Error(`unknown mystery sound: ${mystery(container)}`);
-  fireEvent.click(card(container, emoji));
+  const friendId = FRIEND_FOR_SOUND[mystery(container)];
+  if (!friendId) throw new Error(`unknown mystery sound: ${mystery(container)}`);
+  fireEvent.click(card(container, friendId));
   await flush();
 };
 
