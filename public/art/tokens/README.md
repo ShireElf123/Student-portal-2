@@ -78,6 +78,8 @@ Batch 34 snack, clothes, and play toys: `cherries`, `pineapple`, `taco`, `burger
 
 Batch 35 snack, veggie, and play toys: `avocado`, `broccoli`, `mango`, `coconut`, `hotdog`, `fries`, `kite`, `yoyo`, `basket`, `lettuce`.
 
+Batch 36 snack, camp, and play toys: `tent`, `salad`, `burrito`, `phone`, `coaster`, `stew`, `candle`, `ruler`, `baseball`, `party`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
