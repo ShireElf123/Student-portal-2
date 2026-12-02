@@ -1,0 +1,26 @@
+# Toddler Wonderland token art
+
+These four files are the **approved visual reference**. Do not replace them.
+Inspect them before generating any new illustration.
+
+- `lion.webp`
+- `elephant.webp`
+- `monkey.webp`
+- `duck.webp`
+
+## Look
+
+Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
+bright balanced colour. Same commercial children's-learning-game identity.
+
+Not realistic wildlife, painted storybook, flat vector, emoji, or clip art.
+
+## Finish
+
+Genuine transparent cutouts (alpha pixels, not merely sRGBA). No baked
+checkerboard, no white/grey/coloured plates. Soft contact shadow only if it
+is not an opaque patch. Verify on white and cream. If transparency is dirty,
+do not ship the asset.
+
+Register new tokens in `src/data/toddler/tokenArt.ts` and render with
+`IllustratedToken`.

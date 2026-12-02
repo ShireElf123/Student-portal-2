@@ -1,4 +1,10 @@
-/** Illustrated play tokens. Missing ids fall back to emoji in IllustratedToken. */
+/**
+ * Illustrated play tokens. Missing ids fall back to emoji in IllustratedToken.
+ *
+ * Art lock: public/art/tokens/{lion,elephant,monkey,duck}.webp are the approved
+ * 3D preschool-toy reference. Do not redesign them. New tokens must match that
+ * look and be genuine transparent cutouts (see public/art/tokens/README.md).
+ */
 
 export type TokenArtEntry = {
   src: string;
