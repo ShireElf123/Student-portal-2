@@ -56,6 +56,8 @@ Batch 23 letter and snack toys: `r`, `u`, `v`, `w`, `x`, `y`, `cream`, `pear`, `
 
 Batch 24 snack, vehicle, and friend toys: `peach`, `pretzel`, `kiwi`, `sandwich`, `truck`, `tractor`, `shell`, `crab`, `kangaroo`, `tulip`.
 
+Batch 25 snack, sea, and ride toys: `baguette`, `cracker`, `donut`, `cheese`, `octopus`, `shark`, `turkey`, `dino`, `scooter`, `cactus`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
