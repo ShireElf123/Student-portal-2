@@ -42,6 +42,8 @@ Batch 16 letter, number, park, and cave toys: `ay`, `bee-letter`, `ten`, `dot`, 
 
 Batch 17 king, safari, and snack toys: `king`, `camel`, `hippo`, `dolphin`, `rhino`, `deer`, `rooster`, `banana`, `carrot`, `rainbow`.
 
+Batch 18 snack, sky, and shape toys: `grapes`, `grape`, `cloud`, `berry`, `pizza`, `clock`, `window`, `triangle`, `circle`, `square`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
