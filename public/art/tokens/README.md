@@ -20,6 +20,8 @@ Batch 5 objects: `key`, `orange`, `umbrella`, `van`, `milk`, `bell`, `lamp`, `ba
 
 Batch 6 objects: `boat`, `ink`, `seed`, `drop`, `tomato`, `can`, `map`, `pen`, `bed`, `crown`.
 
+Batch 7 objects: `stop`, `watermelon`, `nut`, `net`, `mop`, `ribbon`, `gum`, `balloon`, `wagon`, `mug`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

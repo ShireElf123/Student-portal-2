@@ -66,6 +66,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   pen: { src: "/art/tokens/pen.webp", alt: "Pen" },
   bed: { src: "/art/tokens/bed.webp", alt: "Bed" },
   crown: { src: "/art/tokens/crown.webp", alt: "Crown" },
+  stop: { src: "/art/tokens/stop.webp", alt: "Stop" },
+  watermelon: { src: "/art/tokens/watermelon.webp", alt: "Watermelon" },
+  nut: { src: "/art/tokens/nut.webp", alt: "Nut" },
+  net: { src: "/art/tokens/net.webp", alt: "Net" },
+  mop: { src: "/art/tokens/mop.webp", alt: "Mop" },
+  ribbon: { src: "/art/tokens/ribbon.webp", alt: "Ribbon" },
+  gum: { src: "/art/tokens/gum.webp", alt: "Gum" },
+  balloon: { src: "/art/tokens/balloon.webp", alt: "Balloon" },
+  wagon: { src: "/art/tokens/wagon.webp", alt: "Wagon" },
+  mug: { src: "/art/tokens/mug.webp", alt: "Mug" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -120,6 +130,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🖊️": "pen",
   "🛏️": "bed",
   "👑": "crown",
+  "🛑": "stop",
+  "🍉": "watermelon",
+  "🥜": "nut",
+  "🥅": "net",
+  "🗑️": "mop",
+  "🎀": "ribbon",
+  "🍬": "gum",
+  "🎈": "balloon",
+  "🛒": "wagon",
+  "☕": "mug",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
