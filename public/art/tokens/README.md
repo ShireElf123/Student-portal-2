@@ -74,6 +74,8 @@ Batch 32 bath, snack, and play toys: `shower`, `melon`, `noodles`, `cap`, `carou
 
 Batch 33 snack, music, and play toys: `pancake`, `piano`, `sailboat`, `telescope`, `radio`, `gift`, `cupcake`, `popcorn`, `puzzle`, `bucket`.
 
+Batch 34 snack, clothes, and play toys: `cherries`, `pineapple`, `taco`, `burger`, `waffle`, `dress`, `bottle`, `sled`, `broom`, `magnet`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
