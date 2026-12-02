@@ -126,6 +126,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   bat: { src: "/art/tokens/bat.webp", alt: "Bat" },
   moth: { src: "/art/tokens/moth.webp", alt: "Moth" },
   squirrel: { src: "/art/tokens/squirrel.webp", alt: "Squirrel" },
+  bird: { src: "/art/tokens/bird.webp", alt: "Bird" },
+  spider: { src: "/art/tokens/spider.webp", alt: "Spider" },
+  slug: { src: "/art/tokens/slug.webp", alt: "Slug" },
+  sowbug: { src: "/art/tokens/sowbug.webp", alt: "Woodlouse" },
+  dragon: { src: "/art/tokens/dragon.webp", alt: "Dragon" },
+  mushroom: { src: "/art/tokens/mushroom.webp", alt: "Mushroom" },
+  lily: { src: "/art/tokens/lily.webp", alt: "Lily pad" },
+  reed: { src: "/art/tokens/reed.webp", alt: "Reed" },
+  pine: { src: "/art/tokens/pine.webp", alt: "Pine" },
+  leaf: { src: "/art/tokens/leaf.webp", alt: "Leaf" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -218,6 +228,13 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🦗": "cricket",
   "🐌": "snail",
   "🦇": "bat",
+  "🕷️": "spider",
+  "🐉": "dragon",
+  "🍄": "mushroom",
+  "🌸": "lily",
+  "🌾": "reed",
+  "🌲": "pine",
+  "🍂": "leaf",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

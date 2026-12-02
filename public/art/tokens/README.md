@@ -32,6 +32,8 @@ Batch 11 ice, bug, and pond animals: `seal`, `bear`, `whale`, `owl`, `bee`, `lad
 
 Batch 12 jungle, bug, night, and park animals: `sloth`, `leopard`, `beetle`, `cricket`, `snail`, `worm`, `dragonfly`, `bat`, `moth`, `squirrel`.
 
+Batch 13 park, compost, pond, trail, and tale friends: `bird`, `spider`, `slug`, `sowbug`, `dragon`, `mushroom`, `lily`, `reed`, `pine`, `leaf`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

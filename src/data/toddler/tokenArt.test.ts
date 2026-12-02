@@ -33,6 +33,7 @@ describe("illustrated token art", () => {
       "bee",
       "beetle",
       "bell",
+      "bird",
       "boat",
       "book",
       "boot",
@@ -55,6 +56,7 @@ describe("illustrated token art", () => {
       "cup",
       "dog",
       "door",
+      "dragon",
       "dragonfly",
       "drop",
       "duck",
@@ -77,9 +79,11 @@ describe("illustrated token art", () => {
       "key",
       "ladybug",
       "lamp",
+      "leaf",
       "lemon",
       "leopard",
       "letter",
+      "lily",
       "lion",
       "loaf",
       "log",
@@ -91,6 +95,7 @@ describe("illustrated token art", () => {
       "moth",
       "mouse",
       "mug",
+      "mushroom",
       "net",
       "nut",
       "orange",
@@ -101,9 +106,11 @@ describe("illustrated token art", () => {
       "pen",
       "penguin",
       "pig",
+      "pine",
       "plate",
       "pot",
       "rain",
+      "reed",
       "ribbon",
       "rope",
       "scissors",
@@ -112,9 +119,12 @@ describe("illustrated token art", () => {
       "sheep",
       "shirt",
       "sloth",
+      "slug",
       "snail",
       "snake",
       "sock",
+      "sowbug",
+      "spider",
       "spoon",
       "squirrel",
       "star",
@@ -148,7 +158,7 @@ describe("illustrated token art", () => {
 
   it("does not invent art for unregistered ids", () => {
     expect(tokenArtFor("otter")).toBeUndefined();
-    expect(tokenArtFor("spider")).toBeUndefined();
+    expect(tokenArtFor("castle")).toBeUndefined();
   });
 
   it("wires the pilot through QuizGlyph and Safari without replacing Tale photos", () => {
@@ -252,7 +262,14 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🦗")).toBe("cricket");
     expect(tokenIdForEmoji("🐌")).toBe("snail");
     expect(tokenIdForEmoji("🦇")).toBe("bat");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(88);
+    expect(tokenIdForEmoji("🕷️")).toBe("spider");
+    expect(tokenIdForEmoji("🐉")).toBe("dragon");
+    expect(tokenIdForEmoji("🍄")).toBe("mushroom");
+    expect(tokenIdForEmoji("🌸")).toBe("lily");
+    expect(tokenIdForEmoji("🌾")).toBe("reed");
+    expect(tokenIdForEmoji("🌲")).toBe("pine");
+    expect(tokenIdForEmoji("🍂")).toBe("leaf");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(95);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
