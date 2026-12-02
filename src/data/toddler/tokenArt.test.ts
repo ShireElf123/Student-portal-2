@@ -21,6 +21,7 @@ function webpHasAlpha(buf: Buffer): boolean {
 describe("illustrated token art", () => {
   it("registers approved animals and object tokens with files on disk", () => {
     expect(Object.keys(TOKEN_ART).sort()).toEqual([
+      "a",
       "ant",
       "apple",
       "ay",
@@ -90,6 +91,7 @@ describe("illustrated token art", () => {
       "fish",
       "five",
       "flake",
+      "flower",
       "fountain",
       "four",
       "fox",
@@ -113,6 +115,7 @@ describe("illustrated token art", () => {
       "igloo",
       "ink",
       "jam",
+      "k",
       "key",
       "king",
       "ladybug",
@@ -140,6 +143,7 @@ describe("illustrated token art", () => {
       "nine",
       "note",
       "nut",
+      "o",
       "one",
       "orange",
       "oven",
@@ -152,6 +156,7 @@ describe("illustrated token art", () => {
       "penguin",
       "pig",
       "pine",
+      "pink",
       "pizza",
       "plane",
       "plate",
@@ -163,6 +168,7 @@ describe("illustrated token art", () => {
       "reed",
       "rhino",
       "ribbon",
+      "rocket",
       "rooster",
       "rope",
       "run",
@@ -191,6 +197,7 @@ describe("illustrated token art", () => {
       "sticker",
       "stop",
       "sun",
+      "t",
       "tag",
       "tap",
       "taxi",
@@ -210,11 +217,14 @@ describe("illustrated token art", () => {
       "wagon",
       "watermelon",
       "whale",
+      "white",
       "wind",
       "window",
       "worm",
       "yellow",
+      "z",
       "zebra",
+      "zero",
     ]);
     for (const [id, entry] of Object.entries(TOKEN_ART)) {
       expect(tokenArtFor(id)).toEqual(entry);
@@ -397,7 +407,16 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🇩")).toBe("d");
     expect(tokenIdForEmoji("🇲")).toBe("m");
     expect(tokenIdForEmoji("🇸")).toBe("s");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(153);
+    expect(tokenIdForEmoji("🇿")).toBe("z");
+    expect(tokenIdForEmoji("🇴")).toBe("o");
+    expect(tokenIdForEmoji("🇦")).toBe("a");
+    expect(tokenIdForEmoji("🇹")).toBe("t");
+    expect(tokenIdForEmoji("🇰")).toBe("k");
+    expect(tokenIdForEmoji("🚀")).toBe("rocket");
+    expect(tokenIdForEmoji("🌼")).toBe("flower");
+    expect(tokenIdForEmoji("⚪")).toBe("white");
+    expect(tokenIdForEmoji("0️⃣")).toBe("zero");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(162);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

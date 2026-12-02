@@ -48,6 +48,8 @@ Batch 19 number and ball toys: `one`, `two`, `three`, `four`, `five`, `six`, `se
 
 Batch 20 weather, action, color, and letter toys: `snow`, `run`, `hide`, `wind`, `red`, `green`, `yellow`, `d`, `m`, `s`.
 
+Batch 21 letter, memory, and color toys: `z`, `o`, `a`, `t`, `k`, `rocket`, `flower`, `white`, `pink`, `zero`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
