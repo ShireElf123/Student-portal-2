@@ -25,7 +25,9 @@ describe("illustrated token art", () => {
       "backpack",
       "bag",
       "ball",
+      "bed",
       "bell",
+      "boat",
       "book",
       "boot",
       "bowl",
@@ -33,16 +35,20 @@ describe("illustrated token art", () => {
       "bun",
       "bus",
       "button",
+      "can",
       "coin",
       "cookie",
       "crayon",
+      "crown",
       "cup",
       "door",
+      "drop",
       "duck",
       "egg",
       "elephant",
       "ferry",
       "hat",
+      "ink",
       "jam",
       "key",
       "lamp",
@@ -50,19 +56,23 @@ describe("illustrated token art", () => {
       "letter",
       "lion",
       "loaf",
+      "map",
       "milk",
       "monkey",
       "moon",
       "orange",
       "pan",
       "peg",
+      "pen",
       "plate",
       "pot",
+      "seed",
       "shirt",
       "sock",
       "star",
       "sun",
       "taxi",
+      "tomato",
       "umbrella",
       "van",
     ]);
@@ -134,7 +144,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("👜")).toBe("bag");
     expect(tokenIdForEmoji("✉️")).toBe("letter");
     expect(tokenIdForEmoji("🏀")).toBe("ball");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(40);
+    expect(tokenIdForEmoji("🛥️")).toBe("boat");
+    expect(tokenIdForEmoji("✒️")).toBe("ink");
+    expect(tokenIdForEmoji("🌱")).toBe("seed");
+    expect(tokenIdForEmoji("💧")).toBe("drop");
+    expect(tokenIdForEmoji("🍅")).toBe("tomato");
+    expect(tokenIdForEmoji("🥫")).toBe("can");
+    expect(tokenIdForEmoji("🗺️")).toBe("map");
+    expect(tokenIdForEmoji("🖊️")).toBe("pen");
+    expect(tokenIdForEmoji("🛏️")).toBe("bed");
+    expect(tokenIdForEmoji("👑")).toBe("crown");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(50);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

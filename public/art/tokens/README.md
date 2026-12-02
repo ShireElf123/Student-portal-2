@@ -18,6 +18,8 @@ Batch 4 neighborhood objects: `box`, `shirt`, `door`, `jam`, `sock`, `pan`, `tax
 
 Batch 5 objects: `key`, `orange`, `umbrella`, `van`, `milk`, `bell`, `lamp`, `bag`, `letter`, `ball`.
 
+Batch 6 objects: `boat`, `ink`, `seed`, `drop`, `tomato`, `can`, `map`, `pen`, `bed`, `crown`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
