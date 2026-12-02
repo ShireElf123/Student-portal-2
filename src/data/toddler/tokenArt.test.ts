@@ -23,6 +23,7 @@ describe("illustrated token art", () => {
     expect(Object.keys(TOKEN_ART).sort()).toEqual([
       "ant",
       "apple",
+      "ay",
       "backpack",
       "bag",
       "ball",
@@ -32,8 +33,10 @@ describe("illustrated token art", () => {
       "bear",
       "bed",
       "bee",
+      "bee-letter",
       "beetle",
       "bell",
+      "bench",
       "bike",
       "bird",
       "boat",
@@ -52,6 +55,7 @@ describe("illustrated token art", () => {
       "car",
       "castle",
       "cat",
+      "cave",
       "chick",
       "coin",
       "cookie",
@@ -62,6 +66,7 @@ describe("illustrated token art", () => {
       "cup",
       "dog",
       "door",
+      "dot",
       "dragon",
       "dragonfly",
       "drop",
@@ -69,12 +74,14 @@ describe("illustrated token art", () => {
       "duck",
       "egg",
       "elephant",
+      "ess",
       "ferry",
       "fish",
       "flake",
       "fountain",
       "fox",
       "frog",
+      "gem",
       "giraffe",
       "goat",
       "gorilla",
@@ -137,6 +144,7 @@ describe("illustrated token art", () => {
       "shirt",
       "sloth",
       "slug",
+      "smile",
       "snail",
       "snake",
       "soap",
@@ -153,8 +161,10 @@ describe("illustrated token art", () => {
       "tap",
       "taxi",
       "teddy",
+      "ten",
       "tiger",
       "tomato",
+      "towel",
       "train",
       "trophy",
       "turtle",
@@ -178,7 +188,7 @@ describe("illustrated token art", () => {
 
   it("does not invent art for unregistered ids", () => {
     expect(tokenArtFor("otter")).toBeUndefined();
-    expect(tokenArtFor("smile")).toBeUndefined();
+    expect(tokenArtFor("king")).toBeUndefined();
   });
 
   it("wires the pilot through QuizGlyph and Safari without replacing Tale photos", () => {
@@ -305,7 +315,14 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🌟")).toBe("sticker");
     expect(tokenIdForEmoji("🛁")).toBe("soap");
     expect(tokenIdForEmoji("❤️")).toBe("heart");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(111);
+    expect(tokenIdForEmoji("🅰️")).toBe("ay");
+    expect(tokenIdForEmoji("🅱️")).toBe("bee-letter");
+    expect(tokenIdForEmoji("🔟")).toBe("ten");
+    expect(tokenIdForEmoji("🔵")).toBe("dot");
+    expect(tokenIdForEmoji("😊")).toBe("smile");
+    expect(tokenIdForEmoji("💎")).toBe("gem");
+    expect(tokenIdForEmoji("🕳️")).toBe("cave");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(118);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

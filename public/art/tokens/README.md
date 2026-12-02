@@ -38,6 +38,8 @@ Batch 14 street, ice, park, and tale toys: `car`, `plane`, `train`, `bike`, `hel
 
 Batch 15 kitchen, studio, and home toys: `bread`, `oven`, `paint`, `drum`, `bead`, `brush`, `note`, `sticker`, `soap`, `heart`.
 
+Batch 16 letter, number, park, and cave toys: `ay`, `bee-letter`, `ten`, `dot`, `ess`, `smile`, `towel`, `bench`, `gem`, `cave`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
