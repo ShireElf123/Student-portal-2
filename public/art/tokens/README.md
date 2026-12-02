@@ -72,6 +72,8 @@ Batch 31 party, snack, and music toys: `birthday`, `wave`, `potato`, `pumpkin`, 
 
 Batch 32 bath, snack, and play toys: `shower`, `melon`, `noodles`, `cap`, `carousel`, `palm`, `flashlight`, `hammer`, `camera`, `tennis`.
 
+Batch 33 snack, music, and play toys: `pancake`, `piano`, `sailboat`, `telescope`, `radio`, `gift`, `cupcake`, `popcorn`, `puzzle`, `bucket`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
