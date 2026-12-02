@@ -24,6 +24,8 @@ Batch 7 objects: `stop`, `watermelon`, `nut`, `net`, `mop`, `ribbon`, `gum`, `ba
 
 Batch 8 objects: `house`, `rain`, `rope`, `tag`, `spoon`, `tap`, `scissors`, `trophy`, `teddy`, `log`.
 
+Batch 9 safari and farm animals: `cow`, `frog`, `giraffe`, `zebra`, `pig`, `horse`, `hen`, `sheep`, `goat`, `chick`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

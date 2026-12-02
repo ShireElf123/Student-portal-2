@@ -37,8 +37,10 @@ describe("illustrated token art", () => {
       "bus",
       "button",
       "can",
+      "chick",
       "coin",
       "cookie",
+      "cow",
       "crayon",
       "crown",
       "cup",
@@ -48,8 +50,13 @@ describe("illustrated token art", () => {
       "egg",
       "elephant",
       "ferry",
+      "frog",
+      "giraffe",
+      "goat",
       "gum",
       "hat",
+      "hen",
+      "horse",
       "house",
       "ink",
       "jam",
@@ -72,6 +79,7 @@ describe("illustrated token art", () => {
       "pan",
       "peg",
       "pen",
+      "pig",
       "plate",
       "pot",
       "rain",
@@ -79,6 +87,7 @@ describe("illustrated token art", () => {
       "rope",
       "scissors",
       "seed",
+      "sheep",
       "shirt",
       "sock",
       "spoon",
@@ -95,6 +104,7 @@ describe("illustrated token art", () => {
       "van",
       "wagon",
       "watermelon",
+      "zebra",
     ]);
     for (const [id, entry] of Object.entries(TOKEN_ART)) {
       expect(tokenArtFor(id)).toEqual(entry);
@@ -107,8 +117,8 @@ describe("illustrated token art", () => {
   });
 
   it("does not invent art for unregistered ids", () => {
-    expect(tokenArtFor("cow")).toBeUndefined();
-    expect(tokenArtFor("giraffe")).toBeUndefined();
+    expect(tokenArtFor("otter")).toBeUndefined();
+    expect(tokenArtFor("parrot")).toBeUndefined();
   });
 
   it("wires the pilot through QuizGlyph and Safari without replacing Tale photos", () => {
@@ -194,7 +204,9 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🏆")).toBe("trophy");
     expect(tokenIdForEmoji("🧸")).toBe("teddy");
     expect(tokenIdForEmoji("🌳")).toBe("log");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(70);
+    expect(tokenIdForEmoji("🐷")).toBe("pig");
+    expect(tokenIdForEmoji("🐔")).toBe("hen");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(72);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
