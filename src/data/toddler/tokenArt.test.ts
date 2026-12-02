@@ -19,22 +19,32 @@ function webpHasAlpha(buf: Buffer): boolean {
 }
 
 describe("illustrated token art", () => {
-  it("registers approved animals and batch-2 objects with files on disk", () => {
+  it("registers approved animals and object tokens with files on disk", () => {
     expect(Object.keys(TOKEN_ART).sort()).toEqual([
       "apple",
       "backpack",
+      "book",
+      "boot",
       "bowl",
       "bun",
       "bus",
+      "button",
+      "coin",
       "cookie",
+      "crayon",
       "cup",
       "duck",
       "egg",
       "elephant",
       "hat",
+      "lemon",
       "lion",
       "loaf",
       "monkey",
+      "moon",
+      "peg",
+      "star",
+      "sun",
     ]);
     for (const [id, entry] of Object.entries(TOKEN_ART)) {
       expect(tokenArtFor(id)).toEqual(entry);
@@ -63,7 +73,7 @@ describe("illustrated token art", () => {
     expect(themes).toContain('artSrc: "/safari/king.jpg"');
   });
 
-  it("maps Phonics and Counting object emoji to batch-2 tokens", () => {
+  it("maps Phonics and Counting object emoji to illustrated tokens", () => {
     expect(tokenIdForEmoji("🚌")).toBe("bus");
     expect(tokenIdForEmoji("🎩")).toBe("hat");
     expect(tokenIdForEmoji("🍞")).toBe("loaf");
@@ -74,7 +84,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🥤")).toBe("cup");
     expect(tokenIdForEmoji("🥚")).toBe("egg");
     expect(tokenIdForEmoji("🍎")).toBe("apple");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(10);
+    expect(tokenIdForEmoji("🍋")).toBe("lemon");
+    expect(tokenIdForEmoji("💰")).toBe("coin");
+    expect(tokenIdForEmoji("👢")).toBe("boot");
+    expect(tokenIdForEmoji("📌")).toBe("peg");
+    expect(tokenIdForEmoji("📗")).toBe("book");
+    expect(tokenIdForEmoji("⭐")).toBe("star");
+    expect(tokenIdForEmoji("🔘")).toBe("button");
+    expect(tokenIdForEmoji("☀️")).toBe("sun");
+    expect(tokenIdForEmoji("🌙")).toBe("moon");
+    expect(tokenIdForEmoji("🖍️")).toBe("crayon");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(20);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

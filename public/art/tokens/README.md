@@ -12,6 +12,8 @@ Approved animals (do not replace):
 
 Batch 2 learning objects: `bus`, `hat`, `loaf`, `cookie`, `bowl`, `backpack`, `bun`, `cup`, `egg`, `apple`.
 
+Batch 3 counting objects: `lemon`, `coin`, `boot`, `peg`, `book`, `star`, `button`, `sun`, `moon`, `crayon`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
