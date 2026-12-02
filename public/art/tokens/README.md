@@ -58,6 +58,8 @@ Batch 24 snack, vehicle, and friend toys: `peach`, `pretzel`, `kiwi`, `sandwich`
 
 Batch 25 snack, sea, and ride toys: `baguette`, `cracker`, `donut`, `cheese`, `octopus`, `shark`, `turkey`, `dino`, `scooter`, `cactus`.
 
+Batch 26 quiz leftovers (ids only; do not steal 🐰🐔🔵🦊🚌💎🍕): `b`, `f`, `rabbit`, `chicken`, `blue`, `diamond`, `slice`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

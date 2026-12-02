@@ -255,6 +255,13 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   dino: { src: "/art/tokens/dino.webp", alt: "Dinosaur" },
   scooter: { src: "/art/tokens/scooter.webp", alt: "Scooter" },
   cactus: { src: "/art/tokens/cactus.webp", alt: "Cactus" },
+  b: { src: "/art/tokens/b.webp", alt: "B" },
+  f: { src: "/art/tokens/f.webp", alt: "F" },
+  rabbit: { src: "/art/tokens/rabbit.webp", alt: "Rabbit" },
+  chicken: { src: "/art/tokens/chicken.webp", alt: "Chicken" },
+  blue: { src: "/art/tokens/blue.webp", alt: "Blue" },
+  diamond: { src: "/art/tokens/diamond.webp", alt: "Diamond" },
+  slice: { src: "/art/tokens/slice.webp", alt: "Pizza" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -460,6 +467,8 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🦕": "dino",
   "🛴": "scooter",
   "🌵": "cactus",
+  "🇧": "b",
+  "🇫": "f",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
