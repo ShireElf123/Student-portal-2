@@ -44,6 +44,8 @@ Batch 17 king, safari, and snack toys: `king`, `camel`, `hippo`, `dolphin`, `rhi
 
 Batch 18 snack, sky, and shape toys: `grapes`, `grape`, `cloud`, `berry`, `pizza`, `clock`, `window`, `triangle`, `circle`, `square`.
 
+Batch 19 number and ball toys: `one`, `two`, `three`, `four`, `five`, `six`, `seven`, `eight`, `nine`, `play`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

@@ -186,6 +186,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   triangle: { src: "/art/tokens/triangle.webp", alt: "Triangle" },
   circle: { src: "/art/tokens/circle.webp", alt: "Circle" },
   square: { src: "/art/tokens/square.webp", alt: "Square" },
+  one: { src: "/art/tokens/one.webp", alt: "One" },
+  two: { src: "/art/tokens/two.webp", alt: "Two" },
+  three: { src: "/art/tokens/three.webp", alt: "Three" },
+  four: { src: "/art/tokens/four.webp", alt: "Four" },
+  five: { src: "/art/tokens/five.webp", alt: "Five" },
+  six: { src: "/art/tokens/six.webp", alt: "Six" },
+  seven: { src: "/art/tokens/seven.webp", alt: "Seven" },
+  eight: { src: "/art/tokens/eight.webp", alt: "Eight" },
+  nine: { src: "/art/tokens/nine.webp", alt: "Nine" },
+  play: { src: "/art/tokens/play.webp", alt: "Ball" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -323,6 +333,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🍕": "pizza",
   "🕐": "clock",
   "🔺": "triangle",
+  "1️⃣": "one",
+  "2️⃣": "two",
+  "3️⃣": "three",
+  "4️⃣": "four",
+  "5️⃣": "five",
+  "6️⃣": "six",
+  "7️⃣": "seven",
+  "8️⃣": "eight",
+  "9️⃣": "nine",
+  "⚽": "play",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
