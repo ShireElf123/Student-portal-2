@@ -46,6 +46,8 @@ Batch 18 snack, sky, and shape toys: `grapes`, `grape`, `cloud`, `berry`, `pizza
 
 Batch 19 number and ball toys: `one`, `two`, `three`, `four`, `five`, `six`, `seven`, `eight`, `nine`, `play`.
 
+Batch 20 weather, action, color, and letter toys: `snow`, `run`, `hide`, `wind`, `red`, `green`, `yellow`, `d`, `m`, `s`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
