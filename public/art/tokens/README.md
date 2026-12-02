@@ -36,6 +36,8 @@ Batch 13 park, compost, pond, trail, and tale friends: `bird`, `spider`, `slug`,
 
 Batch 14 street, ice, park, and tale toys: `car`, `plane`, `train`, `bike`, `heli`, `lights`, `igloo`, `flake`, `castle`, `fountain`.
 
+Batch 15 kitchen, studio, and home toys: `bread`, `oven`, `paint`, `drum`, `bead`, `brush`, `note`, `sticker`, `soap`, `heart`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

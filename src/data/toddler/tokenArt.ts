@@ -146,6 +146,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   flake: { src: "/art/tokens/flake.webp", alt: "Snowflake" },
   castle: { src: "/art/tokens/castle.webp", alt: "Castle" },
   fountain: { src: "/art/tokens/fountain.webp", alt: "Fountain" },
+  bread: { src: "/art/tokens/bread.webp", alt: "Bread" },
+  oven: { src: "/art/tokens/oven.webp", alt: "Oven" },
+  paint: { src: "/art/tokens/paint.webp", alt: "Paint" },
+  drum: { src: "/art/tokens/drum.webp", alt: "Drum" },
+  bead: { src: "/art/tokens/bead.webp", alt: "Bead" },
+  brush: { src: "/art/tokens/brush.webp", alt: "Brush" },
+  note: { src: "/art/tokens/note.webp", alt: "Note" },
+  sticker: { src: "/art/tokens/sticker.webp", alt: "Sticker" },
+  soap: { src: "/art/tokens/soap.webp", alt: "Soap" },
+  heart: { src: "/art/tokens/heart.webp", alt: "Heart" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -253,6 +263,14 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🚦": "lights",
   "🏰": "castle",
   "⛲": "fountain",
+  "🔥": "oven",
+  "🎨": "paint",
+  "🥁": "drum",
+  "🖌️": "brush",
+  "🎵": "note",
+  "🌟": "sticker",
+  "🛁": "soap",
+  "❤️": "heart",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
