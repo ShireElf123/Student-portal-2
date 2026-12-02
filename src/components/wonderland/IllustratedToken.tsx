@@ -59,6 +59,29 @@ export function TokenGlyph({
   );
 }
 
+/** Prefer a registered token id (circle/square/triangle) over the emoji glyph. */
+export function PlayToken({
+  id,
+  emoji,
+  alt,
+  size = 40,
+  className = "",
+}: {
+  id?: string;
+  emoji?: string;
+  alt?: string;
+  size?: number;
+  className?: string;
+}) {
+  if (id && tokenArtFor(id)) {
+    return <IllustratedToken id={id} alt={alt} size={size} className={className} />;
+  }
+  if (emoji) {
+    return <TokenGlyph emoji={emoji} size={size} className={className} />;
+  }
+  return null;
+}
+
 export function TokenGlyphRow({
   emoji,
   count,

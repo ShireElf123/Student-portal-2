@@ -684,6 +684,9 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "📰": "newspaper",
   "🎡": "ferris",
   "🤿": "snorkel",
+  "⬜": "square",
+  "⭕": "circle",
+  "🏠": "house",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

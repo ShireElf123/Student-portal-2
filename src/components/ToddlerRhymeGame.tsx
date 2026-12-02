@@ -7,6 +7,7 @@ import { awardXP, awardStars, triggerCelebrationConfetti } from "../utils/gamifi
 import { recordLearningEvent, getActiveLearnerId } from "../utils/learnerBrain";
 import { payDailyMissionIfMatches } from "../data/toddler/toddlerDailyAdventure";
 import { SHARED_VOICE } from "../data/toddler/sharedVoiceLines";
+import { PlayToken, TokenGlyph } from "./wonderland/IllustratedToken";
 
 
 interface RhymeQuestion {
@@ -373,7 +374,9 @@ export function ToddlerRhymeGame({
         <div className="space-y-6">
           {/* Target Word Hero Display */}
           <div className="p-6 rounded-3xl play-panel bg-white flex flex-col items-center justify-center text-center relative">
-            <span className="text-6xl mb-2 filter drop-shadow-md animate-bounce">{current.targetEmoji}</span>
+            <span className="mb-2 filter drop-shadow-md animate-bounce inline-flex justify-center">
+              <TokenGlyph emoji={current.targetEmoji} size={72} />
+            </span>
             <h4 className="text-2xl font-black text-rose-800 tracking-wide">
               {current.targetWord}
             </h4>
@@ -402,7 +405,7 @@ export function ToddlerRhymeGame({
                       : "bg-white hover:bg-rose-50 border-rose-200 border-b-rose-300 text-slate-900"
                   }`}
                 >
-                  <span className="text-4xl sm:text-5xl filter drop-shadow">{opt.emoji}</span>
+                  <PlayToken emoji={opt.emoji} alt={opt.word} size={56} className="drop-shadow" />
                   <span className={`text-sm sm:text-base font-black ${isSelected && opt.isCorrect ? "text-white" : "text-slate-900"}`}>{opt.word}</span>
                 </motion.button>
               );

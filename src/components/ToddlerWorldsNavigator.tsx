@@ -76,6 +76,7 @@ import { ATLAS_CONTINENTS, TOY_ACTIVITY_TYPES } from "../data/toddler/toddlerWor
 import { getWorldPlayTheme } from "../data/toddler/toddlerWorldPlayThemes";
 import { quizTapHint } from "../data/toddler/activityQuality";
 import { SECRET_COVER, WORLD_COVER } from "../data/toddler/toddlerWorldArt";
+import { PlayToken } from "./wonderland/IllustratedToken";
 
 function isClosedVoiceIsland(areaId?: string | null) {
   return (
@@ -1298,7 +1299,7 @@ export function ToddlerWorldsNavigator({
                             : "bg-white/90 hover:bg-white text-slate-800 border-white/60 hover:border-amber-400"
                         }`}
                       >
-                        <span className="text-2xl">{opt.emoji}</span>
+                        <PlayToken id={opt.id} emoji={opt.emoji} alt={opt.label} size={28} />
                         <span>{opt.label}</span>
                       </button>
                     ))}
@@ -1652,7 +1653,7 @@ export function ToddlerWorldsNavigator({
                           : "bg-white/90 border-white text-slate-900 hover:bg-white"
                       }`}
                     >
-                      <span className="text-5xl filter drop-shadow">{opt.emoji}</span>
+                      <PlayToken id={opt.id} emoji={opt.emoji} alt={opt.label} size={56} className="drop-shadow" />
                       <span className="font-black text-sm text-center leading-tight">
                         {opt.label}
                       </span>

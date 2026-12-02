@@ -725,7 +725,10 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("📰")).toBe("newspaper");
     expect(tokenIdForEmoji("🎡")).toBe("ferris");
     expect(tokenIdForEmoji("🤿")).toBe("snorkel");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(311);
+    expect(tokenIdForEmoji("⬜")).toBe("square");
+    expect(tokenIdForEmoji("⭕")).toBe("circle");
+    expect(tokenIdForEmoji("🏠")).toBe("house");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(314);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

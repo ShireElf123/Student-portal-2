@@ -17,7 +17,13 @@ import { recordCountingCardTapped } from "../data/toddler/toddlerDailyAdventure"
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
 import { CHARACTER_ART } from "../data/toddler/toddlerArt";
 import { DestModeChip } from "./wonderland/ClayMark";
-import { TokenGlyph, TokenGlyphRow } from "./wonderland/IllustratedToken";
+import { IllustratedToken, TokenGlyph, TokenGlyphRow } from "./wonderland/IllustratedToken";
+
+const SHAPE_ANSWER_TOKEN: Record<string, string> = {
+  Circle: "circle",
+  Square: "square",
+  Triangle: "triangle",
+};
 
 type Mode = "frames" | "more" | "ten" | "peek" | "shapes" | "pattern" | "after";
 
@@ -340,7 +346,7 @@ export function ToddlerCountingBoard({
               <button
                 key={option}
                 type="button"
-                className="min-h-16 rounded-full bg-indigo-100 px-6 py-3 text-xl font-black text-indigo-950 border-b-4 border-indigo-500"
+                className="min-h-16 rounded-full bg-indigo-100 px-6 py-3 text-xl font-black text-indigo-950 border-b-4 border-indigo-500 inline-flex items-center gap-2"
                 onClick={() => {
                   if (option !== shape.name) {
                     speakText(SHARED_VOICE.tryAnother, { pitch: 1.1 });
@@ -353,7 +359,10 @@ export function ToddlerCountingBoard({
                   speakText(`${option}. ${SHAPE_ROUNDS[next].spoken}`, { pitch: 1.16, rate: 0.9 });
                 }}
               >
-              {option}
+                {SHAPE_ANSWER_TOKEN[option] ? (
+                  <IllustratedToken id={SHAPE_ANSWER_TOKEN[option]} alt={option} size={36} />
+                ) : null}
+                {option}
                 </button>
               ))}
           </div>

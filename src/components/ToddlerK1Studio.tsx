@@ -7,6 +7,7 @@ import { getK1StudioGame, type K1StudioGameId, type K1StudioChoice } from "../da
 import { SHARED_VOICE } from "../data/toddler/sharedVoiceLines";
 
 import { K1_STUDIO_ART } from "../data/toddler/toddlerArcadeCatalog";
+import { PlayToken } from "./wonderland/IllustratedToken";
 
 interface ToddlerK1StudioProps {
   gameId: K1StudioGameId;
@@ -177,7 +178,9 @@ export function ToddlerK1Studio({ gameId, onAddStar, onComplete, closedKit = fal
                   shakeId === choice.id ? "animate-pulse border-rose-600" : "border-slate-300 hover:border-slate-500"
                 }`}
               >
-                <span className="block text-4xl sm:text-5xl">{choice.emoji}</span>
+                <span className="block flex justify-center">
+                  <PlayToken id={choice.id} emoji={choice.emoji} alt={choice.label} size={56} />
+                </span>
                 <span className="mt-2 block text-base sm:text-lg">{choice.label}</span>
               </button>
             ))}

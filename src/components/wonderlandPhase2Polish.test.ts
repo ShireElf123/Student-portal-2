@@ -17,7 +17,8 @@ describe("Phase 2 destination polish", () => {
     expect(games).not.toContain("bg-[#131722]");
     expect(games).toContain("shape-glyph-");
     expect(games).toContain("text-6xl sm:text-7xl mb-2 filter drop-shadow-md");
-    expect(games).toContain("clipPath");
+    expect(games).toContain("IllustratedToken");
+    expect(games).not.toContain("clipPath");
     expect(games).not.toContain("<ClayMark");
   });
 

@@ -319,22 +319,11 @@ interface ShapeQuestion {
 }
 
 function ShapeGlyph({ option }: { option: ShapeQuestion["options"][number] }) {
-  if (option.id === "square" || option.id === "circle" || option.id === "triangle") {
-    const clip =
-      option.id === "circle"
-        ? "circle(50% at 50% 50%)"
-        : option.id === "triangle"
-        ? "polygon(50% 8%, 4% 92%, 96% 92%)"
-        : undefined;
+  if (tokenArtFor(option.id)) {
     return (
-      <span
-        aria-hidden
-        data-testid={`shape-glyph-${option.id}`}
-        className={`inline-block h-14 w-14 sm:h-16 sm:w-16 mb-2 bg-gradient-to-br ${option.color} ${
-          option.id === "square" ? "rounded-sm border-2 border-white/80" : ""
-        }`}
-        style={clip ? { clipPath: clip } : undefined}
-      />
+      <span data-testid={`shape-glyph-${option.id}`}>
+        <IllustratedToken id={option.id} alt={option.label} size={64} className="mb-2 drop-shadow-md" />
+      </span>
     );
   }
   return <span className="text-6xl sm:text-7xl mb-2 filter drop-shadow-md">{option.emoji}</span>;
