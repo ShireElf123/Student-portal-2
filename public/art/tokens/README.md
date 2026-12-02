@@ -22,6 +22,8 @@ Batch 6 objects: `boat`, `ink`, `seed`, `drop`, `tomato`, `can`, `map`, `pen`, `
 
 Batch 7 objects: `stop`, `watermelon`, `nut`, `net`, `mop`, `ribbon`, `gum`, `balloon`, `wagon`, `mug`.
 
+Batch 8 objects: `house`, `rain`, `rope`, `tag`, `spoon`, `tap`, `scissors`, `trophy`, `teddy`, `log`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

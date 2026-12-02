@@ -50,6 +50,7 @@ describe("illustrated token art", () => {
       "ferry",
       "gum",
       "hat",
+      "house",
       "ink",
       "jam",
       "key",
@@ -58,6 +59,7 @@ describe("illustrated token art", () => {
       "letter",
       "lion",
       "loaf",
+      "log",
       "map",
       "milk",
       "monkey",
@@ -72,15 +74,23 @@ describe("illustrated token art", () => {
       "pen",
       "plate",
       "pot",
+      "rain",
       "ribbon",
+      "rope",
+      "scissors",
       "seed",
       "shirt",
       "sock",
+      "spoon",
       "star",
       "stop",
       "sun",
+      "tag",
+      "tap",
       "taxi",
+      "teddy",
       "tomato",
+      "trophy",
       "umbrella",
       "van",
       "wagon",
@@ -174,7 +184,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🎈")).toBe("balloon");
     expect(tokenIdForEmoji("🛒")).toBe("wagon");
     expect(tokenIdForEmoji("☕")).toBe("mug");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(60);
+    expect(tokenIdForEmoji("🏡")).toBe("house");
+    expect(tokenIdForEmoji("🌧️")).toBe("rain");
+    expect(tokenIdForEmoji("➰")).toBe("rope");
+    expect(tokenIdForEmoji("🏷️")).toBe("tag");
+    expect(tokenIdForEmoji("🥄")).toBe("spoon");
+    expect(tokenIdForEmoji("🚰")).toBe("tap");
+    expect(tokenIdForEmoji("✂️")).toBe("scissors");
+    expect(tokenIdForEmoji("🏆")).toBe("trophy");
+    expect(tokenIdForEmoji("🧸")).toBe("teddy");
+    expect(tokenIdForEmoji("🌳")).toBe("log");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(70);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
@@ -182,3 +202,4 @@ describe("illustrated token art", () => {
     expect(counting).toContain("TokenGlyphRow");
   });
 });
+;
