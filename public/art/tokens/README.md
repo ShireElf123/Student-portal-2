@@ -52,6 +52,8 @@ Batch 21 letter, memory, and color toys: `z`, `o`, `a`, `t`, `k`, `rocket`, `flo
 
 Batch 22 letter toys: `c`, `e`, `g`, `h`, `i`, `j`, `l`, `n`, `p`, `q`.
 
+Batch 23 letter and snack toys: `r`, `u`, `v`, `w`, `x`, `y`, `cream`, `pear`, `cube`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
