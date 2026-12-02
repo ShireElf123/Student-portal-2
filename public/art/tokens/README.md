@@ -82,6 +82,8 @@ Batch 36 snack, camp, and play toys: `tent`, `salad`, `burrito`, `phone`, `coast
 
 Batch 37 tool, mail, and play toys: `anchor`, `mailbox`, `pencil`, `shield`, `scale`, `helmet`, `flag`, `newspaper`, `ferris`, `snorkel`.
 
+Batch 38 play, shop, and tool toys: `target`, `ticket`, `tower`, `frame`, `circus`, `gamepad`, `satellite`, `web`, `bags`, `magnifier`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
