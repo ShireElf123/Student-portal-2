@@ -136,6 +136,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   reed: { src: "/art/tokens/reed.webp", alt: "Reed" },
   pine: { src: "/art/tokens/pine.webp", alt: "Pine" },
   leaf: { src: "/art/tokens/leaf.webp", alt: "Leaf" },
+  car: { src: "/art/tokens/car.webp", alt: "Car" },
+  plane: { src: "/art/tokens/plane.webp", alt: "Plane" },
+  train: { src: "/art/tokens/train.webp", alt: "Train" },
+  bike: { src: "/art/tokens/bike.webp", alt: "Bike" },
+  heli: { src: "/art/tokens/heli.webp", alt: "Helicopter" },
+  lights: { src: "/art/tokens/lights.webp", alt: "Traffic light" },
+  igloo: { src: "/art/tokens/igloo.webp", alt: "Igloo" },
+  flake: { src: "/art/tokens/flake.webp", alt: "Snowflake" },
+  castle: { src: "/art/tokens/castle.webp", alt: "Castle" },
+  fountain: { src: "/art/tokens/fountain.webp", alt: "Fountain" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -235,6 +245,14 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🌾": "reed",
   "🌲": "pine",
   "🍂": "leaf",
+  "🚗": "car",
+  "✈️": "plane",
+  "🚂": "train",
+  "🚲": "bike",
+  "🚁": "heli",
+  "🚦": "lights",
+  "🏰": "castle",
+  "⛲": "fountain",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

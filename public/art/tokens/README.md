@@ -34,6 +34,8 @@ Batch 12 jungle, bug, night, and park animals: `sloth`, `leopard`, `beetle`, `cr
 
 Batch 13 park, compost, pond, trail, and tale friends: `bird`, `spider`, `slug`, `sowbug`, `dragon`, `mushroom`, `lily`, `reed`, `pine`, `leaf`.
 
+Batch 14 street, ice, park, and tale toys: `car`, `plane`, `train`, `bike`, `heli`, `lights`, `igloo`, `flake`, `castle`, `fountain`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
