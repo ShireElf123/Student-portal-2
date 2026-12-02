@@ -379,6 +379,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   web: { src: "/art/tokens/web.webp", alt: "Web" },
   bags: { src: "/art/tokens/bags.webp", alt: "Shopping bags" },
   magnifier: { src: "/art/tokens/magnifier.webp", alt: "Magnifier" },
+  hourglass: { src: "/art/tokens/hourglass.webp", alt: "Hourglass" },
+  ufo: { src: "/art/tokens/ufo.webp", alt: "UFO" },
+  microscope: { src: "/art/tokens/microscope.webp", alt: "Microscope" },
+  lock: { src: "/art/tokens/lock.webp", alt: "Lock" },
+  paperclip: { src: "/art/tokens/paperclip.webp", alt: "Paperclip" },
+  couch: { src: "/art/tokens/couch.webp", alt: "Couch" },
+  medal: { src: "/art/tokens/medal.webp", alt: "Medal" },
+  battery: { src: "/art/tokens/battery.webp", alt: "Battery" },
+  scroll: { src: "/art/tokens/scroll.webp", alt: "Scroll" },
+  thermometer: { src: "/art/tokens/thermometer.webp", alt: "Thermometer" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -707,6 +717,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🕸️": "web",
   "🛍️": "bags",
   "🔍": "magnifier",
+  "⏳": "hourglass",
+  "🛸": "ufo",
+  "🔬": "microscope",
+  "🔒": "lock",
+  "📎": "paperclip",
+  "🛋️": "couch",
+  "🏅": "medal",
+  "🔋": "battery",
+  "📜": "scroll",
+  "🌡️": "thermometer",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

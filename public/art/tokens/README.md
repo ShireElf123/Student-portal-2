@@ -84,6 +84,8 @@ Batch 37 tool, mail, and play toys: `anchor`, `mailbox`, `pencil`, `shield`, `sc
 
 Batch 38 play, shop, and tool toys: `target`, `ticket`, `tower`, `frame`, `circus`, `gamepad`, `satellite`, `web`, `bags`, `magnifier`.
 
+Batch 39 play, lab, and home toys: `hourglass`, `ufo`, `microscope`, `lock`, `paperclip`, `couch`, `medal`, `battery`, `scroll`, `thermometer`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
