@@ -359,6 +359,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   ruler: { src: "/art/tokens/ruler.webp", alt: "Ruler" },
   baseball: { src: "/art/tokens/baseball.webp", alt: "Baseball" },
   party: { src: "/art/tokens/party.webp", alt: "Party popper" },
+  anchor: { src: "/art/tokens/anchor.webp", alt: "Anchor" },
+  mailbox: { src: "/art/tokens/mailbox.webp", alt: "Mailbox" },
+  pencil: { src: "/art/tokens/pencil.webp", alt: "Pencil" },
+  shield: { src: "/art/tokens/shield.webp", alt: "Shield" },
+  scale: { src: "/art/tokens/scale.webp", alt: "Scale" },
+  helmet: { src: "/art/tokens/helmet.webp", alt: "Helmet" },
+  flag: { src: "/art/tokens/flag.webp", alt: "Flag" },
+  newspaper: { src: "/art/tokens/newspaper.webp", alt: "Newspaper" },
+  ferris: { src: "/art/tokens/ferris.webp", alt: "Ferris wheel" },
+  snorkel: { src: "/art/tokens/snorkel.webp", alt: "Snorkel" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -664,6 +674,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "📏": "ruler",
   "⚾": "baseball",
   "🎉": "party",
+  "⚓": "anchor",
+  "📫": "mailbox",
+  "✏️": "pencil",
+  "🛡️": "shield",
+  "⚖️": "scale",
+  "⛑️": "helmet",
+  "🚩": "flag",
+  "📰": "newspaper",
+  "🎡": "ferris",
+  "🤿": "snorkel",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
