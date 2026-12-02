@@ -70,6 +70,8 @@ Batch 30 shop, ride, and music toys: `masks`, `shop`, `chair`, `speaker`, `books
 
 Batch 31 party, snack, and music toys: `birthday`, `wave`, `potato`, `pumpkin`, `mic`, `trumpet`, `rose`, `canoe`, `croissant`.
 
+Batch 32 bath, snack, and play toys: `shower`, `melon`, `noodles`, `cap`, `carousel`, `palm`, `flashlight`, `hammer`, `camera`, `tennis`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

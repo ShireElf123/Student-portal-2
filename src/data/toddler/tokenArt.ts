@@ -309,6 +309,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   rose: { src: "/art/tokens/rose.webp", alt: "Rose" },
   canoe: { src: "/art/tokens/canoe.webp", alt: "Canoe" },
   croissant: { src: "/art/tokens/croissant.webp", alt: "Croissant" },
+  shower: { src: "/art/tokens/shower.webp", alt: "Shower" },
+  melon: { src: "/art/tokens/melon.webp", alt: "Melon" },
+  noodles: { src: "/art/tokens/noodles.webp", alt: "Noodles" },
+  cap: { src: "/art/tokens/cap.webp", alt: "Graduation cap" },
+  carousel: { src: "/art/tokens/carousel.webp", alt: "Carousel" },
+  palm: { src: "/art/tokens/palm.webp", alt: "Palm tree" },
+  flashlight: { src: "/art/tokens/flashlight.webp", alt: "Flashlight" },
+  hammer: { src: "/art/tokens/hammer.webp", alt: "Hammer" },
+  camera: { src: "/art/tokens/camera.webp", alt: "Camera" },
+  tennis: { src: "/art/tokens/tennis.webp", alt: "Tennis ball" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -564,6 +574,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🌹": "rose",
   "🛶": "canoe",
   "🥐": "croissant",
+  "🚿": "shower",
+  "🍈": "melon",
+  "🍜": "noodles",
+  "🎓": "cap",
+  "🎠": "carousel",
+  "🌴": "palm",
+  "🔦": "flashlight",
+  "🔨": "hammer",
+  "📸": "camera",
+  "🎾": "tennis",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
