@@ -26,6 +26,8 @@ Batch 8 objects: `house`, `rain`, `rope`, `tag`, `spoon`, `tap`, `scissors`, `tr
 
 Batch 9 safari and farm animals: `cow`, `frog`, `giraffe`, `zebra`, `pig`, `horse`, `hen`, `sheep`, `goat`, `chick`.
 
+Batch 10 jungle, ice, and phonics animals: `parrot`, `tiger`, `snake`, `gorilla`, `penguin`, `cat`, `fox`, `dog`, `bunny`, `fish`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
