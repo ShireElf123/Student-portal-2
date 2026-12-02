@@ -66,6 +66,8 @@ Batch 28 garden, clothes, and ride toys: `vine`, `caterpillar`, `pants`, `bean`,
 
 Batch 29 snack, play, and tool toys: `rice`, `cake`, `dice`, `rugby`, `purse`, `shades`, `speedboat`, `greenapple`, `wrench`, `megaphone`.
 
+Batch 30 shop, ride, and music toys: `masks`, `shop`, `chair`, `speaker`, `books`, `subway`, `lollipop`, `guitar`, `firetruck`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
