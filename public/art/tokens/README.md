@@ -62,6 +62,8 @@ Batch 26 quiz leftovers (ids only; do not steal 🐰🐔🔵🦊🚌💎🍕): `
 
 Batch 27 snack, ride, and festival toys: `sunflower`, `pie`, `fork`, `tea`, `corn`, `ring`, `rex`, `skate`, `snowman`, `lantern`.
 
+Batch 28 garden, clothes, and ride toys: `vine`, `caterpillar`, `pants`, `bean`, `maple`, `goggles`, `ship`, `skewer`, `sunhat`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

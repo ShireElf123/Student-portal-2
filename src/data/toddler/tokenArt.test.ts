@@ -34,6 +34,7 @@ describe("illustrated token art", () => {
       "banana",
       "bat",
       "bead",
+      "bean",
       "bear",
       "bed",
       "bee",
@@ -65,6 +66,7 @@ describe("illustrated token art", () => {
       "carrot",
       "castle",
       "cat",
+      "caterpillar",
       "cave",
       "cheese",
       "chick",
@@ -118,6 +120,7 @@ describe("illustrated token art", () => {
       "gem",
       "giraffe",
       "goat",
+      "goggles",
       "gorilla",
       "grape",
       "grapes",
@@ -157,6 +160,7 @@ describe("illustrated token art", () => {
       "log",
       "m",
       "map",
+      "maple",
       "milk",
       "monkey",
       "moon",
@@ -179,6 +183,7 @@ describe("illustrated token art", () => {
       "p",
       "paint",
       "pan",
+      "pants",
       "parrot",
       "peach",
       "pear",
@@ -220,9 +225,11 @@ describe("illustrated token art", () => {
       "shark",
       "sheep",
       "shell",
+      "ship",
       "shirt",
       "six",
       "skate",
+      "skewer",
       "slice",
       "sloth",
       "slug",
@@ -243,6 +250,7 @@ describe("illustrated token art", () => {
       "stop",
       "sun",
       "sunflower",
+      "sunhat",
       "t",
       "tag",
       "tap",
@@ -267,6 +275,7 @@ describe("illustrated token art", () => {
       "umbrella",
       "v",
       "van",
+      "vine",
       "w",
       "wagon",
       "watermelon",
@@ -530,7 +539,16 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🛹")).toBe("skate");
     expect(tokenIdForEmoji("⛄")).toBe("snowman");
     expect(tokenIdForEmoji("🏮")).toBe("lantern");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(213);
+    expect(tokenIdForEmoji("🌿")).toBe("vine");
+    expect(tokenIdForEmoji("🐛")).toBe("caterpillar");
+    expect(tokenIdForEmoji("👖")).toBe("pants");
+    expect(tokenIdForEmoji("🌰")).toBe("bean");
+    expect(tokenIdForEmoji("🍁")).toBe("maple");
+    expect(tokenIdForEmoji("👓")).toBe("goggles");
+    expect(tokenIdForEmoji("🚢")).toBe("ship");
+    expect(tokenIdForEmoji("🍡")).toBe("skewer");
+    expect(tokenIdForEmoji("👒")).toBe("sunhat");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(222);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
