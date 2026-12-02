@@ -235,6 +235,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   cream: { src: "/art/tokens/cream.webp", alt: "Ice cream" },
   pear: { src: "/art/tokens/pear.webp", alt: "Pear" },
   cube: { src: "/art/tokens/cube.webp", alt: "Ice cube" },
+  peach: { src: "/art/tokens/peach.webp", alt: "Peach" },
+  pretzel: { src: "/art/tokens/pretzel.webp", alt: "Pretzel" },
+  kiwi: { src: "/art/tokens/kiwi.webp", alt: "Kiwi" },
+  sandwich: { src: "/art/tokens/sandwich.webp", alt: "Sandwich" },
+  truck: { src: "/art/tokens/truck.webp", alt: "Truck" },
+  tractor: { src: "/art/tokens/tractor.webp", alt: "Tractor" },
+  shell: { src: "/art/tokens/shell.webp", alt: "Shell" },
+  crab: { src: "/art/tokens/crab.webp", alt: "Crab" },
+  kangaroo: { src: "/art/tokens/kangaroo.webp", alt: "Kangaroo" },
+  tulip: { src: "/art/tokens/tulip.webp", alt: "Tulip" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -420,6 +430,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🍦": "cream",
   "🍐": "pear",
   "🧊": "cube",
+  "🍑": "peach",
+  "🥨": "pretzel",
+  "🥝": "kiwi",
+  "🥪": "sandwich",
+  "🚚": "truck",
+  "🚜": "tractor",
+  "🐚": "shell",
+  "🦀": "crab",
+  "🦘": "kangaroo",
+  "🌷": "tulip",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

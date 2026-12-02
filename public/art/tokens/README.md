@@ -54,6 +54,8 @@ Batch 22 letter toys: `c`, `e`, `g`, `h`, `i`, `j`, `l`, `n`, `p`, `q`.
 
 Batch 23 letter and snack toys: `r`, `u`, `v`, `w`, `x`, `y`, `cream`, `pear`, `cube`.
 
+Batch 24 snack, vehicle, and friend toys: `peach`, `pretzel`, `kiwi`, `sandwich`, `truck`, `tractor`, `shell`, `crab`, `kangaroo`, `tulip`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
