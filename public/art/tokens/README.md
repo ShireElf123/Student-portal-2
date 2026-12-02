@@ -68,6 +68,8 @@ Batch 29 snack, play, and tool toys: `rice`, `cake`, `dice`, `rugby`, `purse`, `
 
 Batch 30 shop, ride, and music toys: `masks`, `shop`, `chair`, `speaker`, `books`, `subway`, `lollipop`, `guitar`, `firetruck`.
 
+Batch 31 party, snack, and music toys: `birthday`, `wave`, `potato`, `pumpkin`, `mic`, `trumpet`, `rose`, `canoe`, `croissant`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
