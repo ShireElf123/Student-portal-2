@@ -166,6 +166,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   bench: { src: "/art/tokens/bench.webp", alt: "Bench" },
   gem: { src: "/art/tokens/gem.webp", alt: "Gem" },
   cave: { src: "/art/tokens/cave.webp", alt: "Cave" },
+  king: { src: "/art/tokens/king.webp", alt: "King" },
+  camel: { src: "/art/tokens/camel.webp", alt: "Camel" },
+  hippo: { src: "/art/tokens/hippo.webp", alt: "Hippo" },
+  dolphin: { src: "/art/tokens/dolphin.webp", alt: "Dolphin" },
+  rhino: { src: "/art/tokens/rhino.webp", alt: "Rhino" },
+  deer: { src: "/art/tokens/deer.webp", alt: "Deer" },
+  rooster: { src: "/art/tokens/rooster.webp", alt: "Rooster" },
+  banana: { src: "/art/tokens/banana.webp", alt: "Banana" },
+  carrot: { src: "/art/tokens/carrot.webp", alt: "Carrot" },
+  rainbow: { src: "/art/tokens/rainbow.webp", alt: "Rainbow" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -288,6 +298,15 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "😊": "smile",
   "💎": "gem",
   "🕳️": "cave",
+  "🐫": "camel",
+  "🦛": "hippo",
+  "🐬": "dolphin",
+  "🦏": "rhino",
+  "🦌": "deer",
+  "🐓": "rooster",
+  "🍌": "banana",
+  "🥕": "carrot",
+  "🌈": "rainbow",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

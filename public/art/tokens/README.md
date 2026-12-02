@@ -40,6 +40,8 @@ Batch 15 kitchen, studio, and home toys: `bread`, `oven`, `paint`, `drum`, `bead
 
 Batch 16 letter, number, park, and cave toys: `ay`, `bee-letter`, `ten`, `dot`, `ess`, `smile`, `towel`, `bench`, `gem`, `cave`.
 
+Batch 17 king, safari, and snack toys: `king`, `camel`, `hippo`, `dolphin`, `rhino`, `deer`, `rooster`, `banana`, `carrot`, `rainbow`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
