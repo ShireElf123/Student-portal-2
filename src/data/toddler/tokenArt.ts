@@ -262,6 +262,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   blue: { src: "/art/tokens/blue.webp", alt: "Blue" },
   diamond: { src: "/art/tokens/diamond.webp", alt: "Diamond" },
   slice: { src: "/art/tokens/slice.webp", alt: "Pizza" },
+  sunflower: { src: "/art/tokens/sunflower.webp", alt: "Sunflower" },
+  pie: { src: "/art/tokens/pie.webp", alt: "Pie" },
+  fork: { src: "/art/tokens/fork.webp", alt: "Fork" },
+  tea: { src: "/art/tokens/tea.webp", alt: "Tea" },
+  corn: { src: "/art/tokens/corn.webp", alt: "Corn" },
+  ring: { src: "/art/tokens/ring.webp", alt: "Ring" },
+  rex: { src: "/art/tokens/rex.webp", alt: "T-rex" },
+  skate: { src: "/art/tokens/skate.webp", alt: "Skateboard" },
+  snowman: { src: "/art/tokens/snowman.webp", alt: "Snowman" },
+  lantern: { src: "/art/tokens/lantern.webp", alt: "Lantern" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -469,6 +479,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🌵": "cactus",
   "🇧": "b",
   "🇫": "f",
+  "🌻": "sunflower",
+  "🥧": "pie",
+  "🍴": "fork",
+  "🍵": "tea",
+  "🌽": "corn",
+  "💍": "ring",
+  "🦖": "rex",
+  "🛹": "skate",
+  "⛄": "snowman",
+  "🏮": "lantern",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

@@ -60,6 +60,8 @@ Batch 25 snack, sea, and ride toys: `baguette`, `cracker`, `donut`, `cheese`, `o
 
 Batch 26 quiz leftovers (ids only; do not steal 🐰🐔🔵🦊🚌💎🍕): `b`, `f`, `rabbit`, `chicken`, `blue`, `diamond`, `slice`.
 
+Batch 27 snack, ride, and festival toys: `sunflower`, `pie`, `fork`, `tea`, `corn`, `ring`, `rex`, `skate`, `snowman`, `lantern`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
