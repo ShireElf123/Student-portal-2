@@ -50,6 +50,8 @@ Batch 20 weather, action, color, and letter toys: `snow`, `run`, `hide`, `wind`,
 
 Batch 21 letter, memory, and color toys: `z`, `o`, `a`, `t`, `k`, `rocket`, `flower`, `white`, `pink`, `zero`.
 
+Batch 22 letter toys: `c`, `e`, `g`, `h`, `i`, `j`, `l`, `n`, `p`, `q`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

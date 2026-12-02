@@ -216,6 +216,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   white: { src: "/art/tokens/white.webp", alt: "White" },
   pink: { src: "/art/tokens/pink.webp", alt: "Pink" },
   zero: { src: "/art/tokens/zero.webp", alt: "Zero" },
+  c: { src: "/art/tokens/c.webp", alt: "C" },
+  e: { src: "/art/tokens/e.webp", alt: "E" },
+  g: { src: "/art/tokens/g.webp", alt: "G" },
+  h: { src: "/art/tokens/h.webp", alt: "H" },
+  i: { src: "/art/tokens/i.webp", alt: "I" },
+  j: { src: "/art/tokens/j.webp", alt: "J" },
+  l: { src: "/art/tokens/l.webp", alt: "L" },
+  n: { src: "/art/tokens/n.webp", alt: "N" },
+  p: { src: "/art/tokens/p.webp", alt: "P" },
+  q: { src: "/art/tokens/q.webp", alt: "Q" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -382,6 +392,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🌼": "flower",
   "⚪": "white",
   "0️⃣": "zero",
+  "🇨": "c",
+  "🇪": "e",
+  "🇬": "g",
+  "🇭": "h",
+  "🇮": "i",
+  "🇯": "j",
+  "🇱": "l",
+  "🇳": "n",
+  "🇵": "p",
+  "🇶": "q",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
