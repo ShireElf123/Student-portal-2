@@ -14,6 +14,8 @@ Batch 2 learning objects: `bus`, `hat`, `loaf`, `cookie`, `bowl`, `backpack`, `b
 
 Batch 3 counting objects: `lemon`, `coin`, `boot`, `peg`, `book`, `star`, `button`, `sun`, `moon`, `crayon`.
 
+Batch 4 neighborhood objects: `box`, `shirt`, `door`, `jam`, `sock`, `pan`, `taxi`, `pot`, `plate`, `ferry`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
