@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { TOKEN_ART, tokenArtFor } from "./tokenArt";
+import { TOKEN_ART, TOKEN_ID_FOR_EMOJI, tokenArtFor, tokenIdForEmoji } from "./tokenArt";
 
 const root = path.resolve(__dirname, "../../..");
 
@@ -19,8 +19,23 @@ function webpHasAlpha(buf: Buffer): boolean {
 }
 
 describe("illustrated token art", () => {
-  it("registers the four pilot animals with files on disk", () => {
-    expect(Object.keys(TOKEN_ART).sort()).toEqual(["duck", "elephant", "lion", "monkey"]);
+  it("registers approved animals and batch-2 objects with files on disk", () => {
+    expect(Object.keys(TOKEN_ART).sort()).toEqual([
+      "apple",
+      "backpack",
+      "bowl",
+      "bun",
+      "bus",
+      "cookie",
+      "cup",
+      "duck",
+      "egg",
+      "elephant",
+      "hat",
+      "lion",
+      "loaf",
+      "monkey",
+    ]);
     for (const [id, entry] of Object.entries(TOKEN_ART)) {
       expect(tokenArtFor(id)).toEqual(entry);
       expect(entry.src.startsWith("/art/tokens/")).toBe(true);
@@ -46,5 +61,24 @@ describe("illustrated token art", () => {
     const themes = fs.readFileSync(path.join(root, "src/data/toddler/toddlerWorldPlayThemes.ts"), "utf8");
     expect(themes).toContain('artSrc: "/safari/hen.jpg"');
     expect(themes).toContain('artSrc: "/safari/king.jpg"');
+  });
+
+  it("maps Phonics and Counting object emoji to batch-2 tokens", () => {
+    expect(tokenIdForEmoji("🚌")).toBe("bus");
+    expect(tokenIdForEmoji("🎩")).toBe("hat");
+    expect(tokenIdForEmoji("🍞")).toBe("loaf");
+    expect(tokenIdForEmoji("🍪")).toBe("cookie");
+    expect(tokenIdForEmoji("🥣")).toBe("bowl");
+    expect(tokenIdForEmoji("🎒")).toBe("backpack");
+    expect(tokenIdForEmoji("🥯")).toBe("bun");
+    expect(tokenIdForEmoji("🥤")).toBe("cup");
+    expect(tokenIdForEmoji("🥚")).toBe("egg");
+    expect(tokenIdForEmoji("🍎")).toBe("apple");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(10);
+    const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
+    const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
+    expect(phonics).toContain("TokenGlyph");
+    expect(counting).toContain("TokenGlyph");
+    expect(counting).toContain("TokenGlyphRow");
   });
 });

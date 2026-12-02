@@ -1,5 +1,5 @@
 import React from "react";
-import { tokenArtFor } from "../../data/toddler/tokenArt";
+import { tokenArtFor, tokenIdForEmoji } from "../../data/toddler/tokenArt";
 
 export function IllustratedToken({
   id,
@@ -35,5 +35,46 @@ export function IllustratedToken({
       className={`object-contain object-center select-none ${className}`.trim()}
       style={{ width: size, height: size, maxWidth: "100%" }}
     />
+  );
+}
+
+/** Phonics/Counting still store emoji; illustrated tokens win when registered. */
+export function TokenGlyph({
+  emoji,
+  size = 40,
+  className = "",
+}: {
+  emoji: string;
+  size?: number;
+  className?: string;
+}) {
+  const id = tokenIdForEmoji(emoji);
+  if (id && tokenArtFor(id)) {
+    return <IllustratedToken id={id} size={size} className={className} />;
+  }
+  return (
+    <span className={className} aria-hidden>
+      {emoji}
+    </span>
+  );
+}
+
+export function TokenGlyphRow({
+  emoji,
+  count,
+  size = 28,
+  className = "",
+}: {
+  emoji: string;
+  count: number;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <span className={`inline-flex flex-wrap items-center justify-center gap-0.5 ${className}`.trim()}>
+      {Array.from({ length: count }, (_, index) => (
+        <TokenGlyph key={index} emoji={emoji} size={size} />
+      ))}
+    </span>
   );
 }

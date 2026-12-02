@@ -17,6 +17,7 @@ import { recordCountingCardTapped } from "../data/toddler/toddlerDailyAdventure"
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
 import { CHARACTER_ART } from "../data/toddler/toddlerArt";
 import { DestModeChip } from "./wonderland/ClayMark";
+import { TokenGlyph, TokenGlyphRow } from "./wonderland/IllustratedToken";
 
 type Mode = "frames" | "more" | "ten" | "peek" | "shapes" | "pattern" | "after";
 
@@ -172,7 +173,7 @@ export function ToddlerCountingBoard({
                 <p className="text-3xl sm:text-4xl font-black count-num">{item.num}</p>
                 <p className="text-sm font-black uppercase">{item.word}</p>
                 <p className="text-2xl mt-1">
-                  {Array.from({ length: Math.min(item.num, 5) }, () => item.emoji).join("")}
+                  <TokenGlyphRow emoji={item.emoji} count={Math.min(item.num, 5)} size={22} />
                   {item.num > 5 ? "…" : ""}
                 </p>
               </button>
@@ -184,7 +185,7 @@ export function ToddlerCountingBoard({
                 <span className="text-6xl font-black text-indigo-600 count-num">{card.num}</span>
                 <div className="min-w-0">
                   <p className="text-2xl font-black">
-                    {card.word} {card.emoji}
+                    {card.word} <TokenGlyph emoji={card.emoji} size={40} />
                   </p>
                   <p className="text-sm font-semibold opacity-80">{card.scene}</p>
                 </div>
@@ -234,7 +235,9 @@ export function ToddlerCountingBoard({
                     soundEffects.playPop();
                   }}
                 >
-                  <span className="wonder-emoji">{Array.from({ length: n }, () => more.emoji).join("")}</span>
+                  <span className="wonder-emoji">
+                    <TokenGlyphRow emoji={more.emoji} count={n} size={26} />
+                  </span>
                   <p className="text-xl font-black mt-2 count-num">{n}</p>
                 </button>
               );
@@ -260,7 +263,8 @@ export function ToddlerCountingBoard({
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-lg font-black mb-3">{ten.spoken}</p>
           <p className="text-sm font-black mb-2">
-            <span className="count-num">{tenFilled}</span> of <span className="count-num">10</span> {ten.emoji}
+            <span className="count-num">{tenFilled}</span> of <span className="count-num">10</span>{" "}
+            <TokenGlyph emoji={ten.emoji} size={28} />
           </p>
           <TenFrames
             filled={tenFilled}
@@ -297,7 +301,7 @@ export function ToddlerCountingBoard({
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-lg font-black mb-3">Look. Then tap how many.</p>
           <p className={`text-5xl min-h-16 mb-4 ${peekHidden ? "opacity-0" : ""}`}>
-            {Array.from({ length: peek.n }, () => peek.emoji).join(" ")}
+            <TokenGlyphRow emoji={peek.emoji} count={peek.n} size={48} />
           </p>
           <div className="flex flex-wrap gap-3">
             {[1, 2, 3, 4, 5].map((n) => (
@@ -329,7 +333,7 @@ export function ToddlerCountingBoard({
 
       {mode === "shapes" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
-          <p className="text-5xl mb-2">{shape.emoji}</p>
+          <p className="text-5xl mb-2"><TokenGlyph emoji={shape.emoji} size={72} /></p>
           <p className="text-lg font-black mb-4">{shape.spoken}</p>
           <div className="flex flex-wrap gap-3">
             {shape.options.map((option) => (
@@ -365,7 +369,7 @@ export function ToddlerCountingBoard({
                 key={`${pattern.id}-${index}`}
                 className="min-h-16 min-w-16 rounded-2xl bg-indigo-50 border-4 border-indigo-200 flex items-center justify-center text-4xl font-black"
               >
-                {item}
+                {item === "?" ? "?" : <TokenGlyph emoji={item} size={40} />}
               </span>
             ))}
           </div>
@@ -387,7 +391,7 @@ export function ToddlerCountingBoard({
                   speakText(`Yes. ${PATTERN_ROUNDS[next].spoken}`, { pitch: 1.16, rate: 0.9 });
                 }}
               >
-                {option}
+                <TokenGlyph emoji={option} size={40} />
               </button>
             ))}
           </div>

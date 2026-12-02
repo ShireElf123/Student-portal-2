@@ -19,6 +19,7 @@ import { ToddlerLetterTrace } from "./ToddlerLetterTrace";
 import { CharacterAnchor } from "./landscape/LandscapeDecorations";
 import { CHARACTER_ART } from "../data/toddler/toddlerArt";
 import { DestModeChip } from "./wonderland/ClayMark";
+import { TokenGlyph } from "./wonderland/IllustratedToken";
 
 type Mode = "letters" | "hunt" | "blend" | "families" | "sight" | "order";
 
@@ -115,7 +116,7 @@ export function ToddlerPhonicsBoard({
                     {item.letter}
                     <span className="text-2xl font-bold opacity-70">{item.letter.toLowerCase()}</span>
                   </span>
-                  <span className="text-3xl">{item.emoji}</span>
+                  <span className="text-3xl"><TokenGlyph emoji={item.emoji} size={36} /></span>
                   <span className="text-sm font-black">{item.word}</span>
                 </button>
               );
@@ -130,7 +131,7 @@ export function ToddlerPhonicsBoard({
                 </span>
                 <div>
                   <p className="text-2xl font-black">
-                    {tile.letter} for {tile.word} {tile.emoji}
+                    {tile.letter} for {tile.word} <TokenGlyph emoji={tile.emoji} size={40} />
                   </p>
                   <p className="text-sm font-semibold opacity-80">{tile.sound}</p>
                 </div>
@@ -150,7 +151,7 @@ export function ToddlerPhonicsBoard({
                     className={`min-h-20 rounded-3xl p-4 text-left border-b-4 ${isMeadow ? "bg-pink-50 border-pink-300" : "bg-white/10 border-pink-400"}`}
                     onClick={() => speakText(`${tile.letter} in ${example.word}.`, { pitch: 1.16, rate: 0.9 })}
                   >
-                    <span className="text-4xl">{example.emoji}</span>
+                    <span className="text-4xl"><TokenGlyph emoji={example.emoji} size={48} /></span>
                     <p className="text-xl font-black">{example.word}</p>
                   </button>
                 ))}
@@ -182,7 +183,7 @@ export function ToddlerPhonicsBoard({
       {mode === "hunt" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-sm font-black uppercase tracking-wide opacity-70">Hear the word. Tap the first letter.</p>
-          <p className="text-5xl my-3">{hunt.emoji}</p>
+          <p className="text-5xl my-3"><TokenGlyph emoji={hunt.emoji} size={72} /></p>
           <p className="text-3xl font-black mb-4">{hunt.word}</p>
           <button
             type="button"
@@ -224,7 +225,7 @@ export function ToddlerPhonicsBoard({
       {mode === "blend" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
           <p className="text-sm font-black uppercase tracking-wide opacity-70">Tap the letters in order. Then the word.</p>
-          <p className="text-5xl my-3">{blendStep >= 3 ? blend.emoji : "◻️"}</p>
+          <p className="text-5xl my-3">{blendStep >= 3 ? <TokenGlyph emoji={blend.emoji} size={72} /> : "◻️"}</p>
           <p className="text-3xl font-black mb-4">{blendStep >= 3 ? blend.word : "· · ·"}</p>
           <div className="flex flex-wrap gap-3">
             {blend.letters.map((letter, index) => (
@@ -283,7 +284,7 @@ export function ToddlerPhonicsBoard({
                 }}
                 className={`min-h-24 rounded-3xl p-4 text-left border-b-4 ${family?.rime === item.rime ? "bg-pink-200 border-pink-600" : ghost}`}
               >
-                <span className="text-3xl">{item.emoji}</span>
+                <span className="text-3xl"><TokenGlyph emoji={item.emoji} size={36} /></span>
                 <p className="text-xl font-black">-{item.rime}</p>
                 <p className="text-sm font-bold">{item.words.map((word) => word.word).join(" · ")}</p>
               </button>
@@ -298,7 +299,7 @@ export function ToddlerPhonicsBoard({
                   className={`min-h-24 rounded-[2rem] p-5 text-left border-4 ${panel}`}
                   onClick={() => speakText(`${word.word}. /${family.rime}/.`, { pitch: 1.16, rate: 0.88 })}
                 >
-                  <span className="text-5xl">{word.emoji}</span>
+                  <span className="text-5xl"><TokenGlyph emoji={word.emoji} size={64} /></span>
                   <p className="text-2xl font-black mt-1">{word.word}</p>
                 </button>
               ))}
@@ -338,7 +339,7 @@ export function ToddlerPhonicsBoard({
 
       {mode === "sight" && (
         <div className={`rounded-[2rem] border-4 p-5 ${panel}`}>
-          <p className="text-5xl my-3">{sight.emoji}</p>
+          <p className="text-5xl my-3"><TokenGlyph emoji={sight.emoji} size={72} /></p>
           <p className="text-lg font-black mb-1">Find {sight.word}</p>
           <p className="text-sm font-semibold mb-4 opacity-80">{sight.spoken}</p>
           <div className="flex flex-wrap gap-2">

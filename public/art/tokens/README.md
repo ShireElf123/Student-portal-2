@@ -3,10 +3,14 @@
 These four files are the **approved visual reference**. Do not replace them.
 Inspect them before generating any new illustration.
 
+Approved animals (do not replace):
+
 - `lion.webp`
 - `elephant.webp`
 - `monkey.webp`
 - `duck.webp`
+
+Batch 2 learning objects: `bus`, `hat`, `loaf`, `cookie`, `bowl`, `backpack`, `bun`, `cup`, `egg`, `apple`.
 
 ## Look
 
