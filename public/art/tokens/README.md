@@ -76,6 +76,8 @@ Batch 33 snack, music, and play toys: `pancake`, `piano`, `sailboat`, `telescope
 
 Batch 34 snack, clothes, and play toys: `cherries`, `pineapple`, `taco`, `burger`, `waffle`, `dress`, `bottle`, `sled`, `broom`, `magnet`.
 
+Batch 35 snack, veggie, and play toys: `avocado`, `broccoli`, `mango`, `coconut`, `hotdog`, `fries`, `kite`, `yoyo`, `basket`, `lettuce`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
