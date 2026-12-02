@@ -21,12 +21,15 @@ function webpHasAlpha(buf: Buffer): boolean {
 describe("illustrated token art", () => {
   it("registers approved animals and object tokens with files on disk", () => {
     expect(Object.keys(TOKEN_ART).sort()).toEqual([
+      "ant",
       "apple",
       "backpack",
       "bag",
       "ball",
       "balloon",
+      "bear",
       "bed",
+      "bee",
       "bell",
       "boat",
       "book",
@@ -36,6 +39,7 @@ describe("illustrated token art", () => {
       "bun",
       "bunny",
       "bus",
+      "butterfly",
       "button",
       "can",
       "cat",
@@ -67,6 +71,7 @@ describe("illustrated token art", () => {
       "ink",
       "jam",
       "key",
+      "ladybug",
       "lamp",
       "lemon",
       "letter",
@@ -78,10 +83,12 @@ describe("illustrated token art", () => {
       "monkey",
       "moon",
       "mop",
+      "mouse",
       "mug",
       "net",
       "nut",
       "orange",
+      "owl",
       "pan",
       "parrot",
       "peg",
@@ -94,6 +101,7 @@ describe("illustrated token art", () => {
       "ribbon",
       "rope",
       "scissors",
+      "seal",
       "seed",
       "sheep",
       "shirt",
@@ -110,10 +118,12 @@ describe("illustrated token art", () => {
       "tiger",
       "tomato",
       "trophy",
+      "turtle",
       "umbrella",
       "van",
       "wagon",
       "watermelon",
+      "whale",
       "zebra",
     ]);
     for (const [id, entry] of Object.entries(TOKEN_ART)) {
@@ -222,7 +232,13 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🐶")).toBe("dog");
     expect(tokenIdForEmoji("🐰")).toBe("bunny");
     expect(tokenIdForEmoji("🐟")).toBe("fish");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(78);
+    expect(tokenIdForEmoji("🐞")).toBe("ladybug");
+    expect(tokenIdForEmoji("🐜")).toBe("ant");
+    expect(tokenIdForEmoji("🐭")).toBe("mouse");
+    expect(tokenIdForEmoji("🐝")).toBe("bee");
+    expect(tokenIdForEmoji("🦋")).toBe("butterfly");
+    expect(tokenIdForEmoji("🦉")).toBe("owl");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(84);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

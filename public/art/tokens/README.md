@@ -28,6 +28,8 @@ Batch 9 safari and farm animals: `cow`, `frog`, `giraffe`, `zebra`, `pig`, `hors
 
 Batch 10 jungle, ice, and phonics animals: `parrot`, `tiger`, `snake`, `gorilla`, `penguin`, `cat`, `fox`, `dog`, `bunny`, `fish`.
 
+Batch 11 ice, bug, and pond animals: `seal`, `bear`, `whale`, `owl`, `bee`, `ladybug`, `ant`, `turtle`, `mouse`, `butterfly`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
