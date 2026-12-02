@@ -5,6 +5,19 @@ import { TOKEN_ART, tokenArtFor } from "./tokenArt";
 
 const root = path.resolve(__dirname, "../../..");
 
+/** VP8X feature flags: bit 4 means the bitstream has an alpha channel. */
+function webpHasAlpha(buf: Buffer): boolean {
+  if (buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") return false;
+  let i = 12;
+  while (i + 8 <= buf.length) {
+    const tag = buf.toString("ascii", i, i + 4);
+    const size = buf.readUInt32LE(i + 4);
+    if (tag === "VP8X") return (buf[i + 8] & 0x10) !== 0;
+    i += 8 + size + (size & 1);
+  }
+  return false;
+}
+
 describe("illustrated token art", () => {
   it("registers the four pilot animals with files on disk", () => {
     expect(Object.keys(TOKEN_ART).sort()).toEqual(["duck", "elephant", "lion", "monkey"]);
@@ -14,6 +27,7 @@ describe("illustrated token art", () => {
       const file = path.join(root, "public", entry.src.replace(/^\//, ""));
       expect(fs.existsSync(file), file).toBe(true);
       expect(fs.statSync(file).size).toBeGreaterThan(8_000);
+      expect(webpHasAlpha(fs.readFileSync(file)), `${id} must be a VP8X alpha WebP`).toBe(true);
     }
   });
 
