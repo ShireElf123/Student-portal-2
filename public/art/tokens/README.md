@@ -30,6 +30,8 @@ Batch 10 jungle, ice, and phonics animals: `parrot`, `tiger`, `snake`, `gorilla`
 
 Batch 11 ice, bug, and pond animals: `seal`, `bear`, `whale`, `owl`, `bee`, `ladybug`, `ant`, `turtle`, `mouse`, `butterfly`.
 
+Batch 12 jungle, bug, night, and park animals: `sloth`, `leopard`, `beetle`, `cricket`, `snail`, `worm`, `dragonfly`, `bat`, `moth`, `squirrel`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
