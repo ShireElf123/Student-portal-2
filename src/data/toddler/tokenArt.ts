@@ -389,6 +389,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   battery: { src: "/art/tokens/battery.webp", alt: "Battery" },
   scroll: { src: "/art/tokens/scroll.webp", alt: "Scroll" },
   thermometer: { src: "/art/tokens/thermometer.webp", alt: "Thermometer" },
+  horn: { src: "/art/tokens/horn.webp", alt: "Horn" },
+  clipboard: { src: "/art/tokens/clipboard.webp", alt: "Clipboard" },
+  siren: { src: "/art/tokens/siren.webp", alt: "Siren" },
+  bolt: { src: "/art/tokens/bolt.webp", alt: "Bolt" },
+  alarm: { src: "/art/tokens/alarm.webp", alt: "Alarm clock" },
+  sundae: { src: "/art/tokens/sundae.webp", alt: "Sundae" },
+  antenna: { src: "/art/tokens/antenna.webp", alt: "Antenna" },
+  postbox: { src: "/art/tokens/postbox.webp", alt: "Post box" },
+  printer: { src: "/art/tokens/printer.webp", alt: "Printer" },
+  flask: { src: "/art/tokens/flask.webp", alt: "Flask" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -727,6 +737,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🔋": "battery",
   "📜": "scroll",
   "🌡️": "thermometer",
+  "📯": "horn",
+  "📋": "clipboard",
+  "🚨": "siren",
+  "🔩": "bolt",
+  "⏰": "alarm",
+  "🍨": "sundae",
+  "📡": "antenna",
+  "📮": "postbox",
+  "🖨️": "printer",
+  "⚗️": "flask",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
