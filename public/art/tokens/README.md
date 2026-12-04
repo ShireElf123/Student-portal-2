@@ -90,6 +90,8 @@ Batch 40 play, lab, and shop toys: `horn`, `clipboard`, `siren`, `bolt`, `alarm`
 
 Batch 41 street, school, and play toys: `loudspeaker`, `office`, `setsquare`, `mantel`, `busstop`, `crane`, `goldmedal`, `bellhop`, `school`, `chime`.
 
+Batch 42 music, screen, and play toys: `sax`, `violin`, `headphones`, `joystick`, `tv`, `compass`, `abacus`, `wand`, `ladder`, `teapot`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

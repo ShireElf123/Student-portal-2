@@ -409,6 +409,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   bellhop: { src: "/art/tokens/bellhop.webp", alt: "Service bell" },
   school: { src: "/art/tokens/school.webp", alt: "School" },
   chime: { src: "/art/tokens/chime.webp", alt: "Wind chime" },
+  sax: { src: "/art/tokens/sax.webp", alt: "Saxophone" },
+  violin: { src: "/art/tokens/violin.webp", alt: "Violin" },
+  headphones: { src: "/art/tokens/headphones.webp", alt: "Headphones" },
+  joystick: { src: "/art/tokens/joystick.webp", alt: "Joystick" },
+  tv: { src: "/art/tokens/tv.webp", alt: "Television" },
+  compass: { src: "/art/tokens/compass.webp", alt: "Compass" },
+  abacus: { src: "/art/tokens/abacus.webp", alt: "Abacus" },
+  wand: { src: "/art/tokens/wand.webp", alt: "Magic wand" },
+  ladder: { src: "/art/tokens/ladder.webp", alt: "Ladder" },
+  teapot: { src: "/art/tokens/teapot.webp", alt: "Teapot" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -767,6 +777,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🛎️": "bellhop",
   "🏫": "school",
   "🎐": "chime",
+  "🎷": "sax",
+  "🎻": "violin",
+  "🎧": "headphones",
+  "🕹️": "joystick",
+  "📺": "tv",
+  "🧭": "compass",
+  "🧮": "abacus",
+  "🪄": "wand",
+  "🪜": "ladder",
+  "🫖": "teapot",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
