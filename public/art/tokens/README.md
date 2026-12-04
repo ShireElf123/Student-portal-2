@@ -102,6 +102,8 @@ Batch 46 town, time, and play toys: `sponge`, `buoy`, `bank`, `store`, `movie`, 
 
 Batch 47 sport, music, and home toys: `bowling`, `football`, `frisbee`, `pingpong`, `iceskate`, `maracas`, `flute`, `clapper`, `toothbrush`, `toolbox`.
 
+Batch 48 sport, town, and play toys: `badminton`, `softball`, `boxing`, `hockey`, `skis`, `harp`, `motorcycle`, `police`, `shovel`, `boomerang`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
