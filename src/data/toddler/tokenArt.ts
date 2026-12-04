@@ -399,6 +399,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   postbox: { src: "/art/tokens/postbox.webp", alt: "Post box" },
   printer: { src: "/art/tokens/printer.webp", alt: "Printer" },
   flask: { src: "/art/tokens/flask.webp", alt: "Flask" },
+  loudspeaker: { src: "/art/tokens/loudspeaker.webp", alt: "Loudspeaker" },
+  office: { src: "/art/tokens/office.webp", alt: "Office building" },
+  setsquare: { src: "/art/tokens/setsquare.webp", alt: "Set square" },
+  mantel: { src: "/art/tokens/mantel.webp", alt: "Mantel clock" },
+  busstop: { src: "/art/tokens/busstop.webp", alt: "Bus stop" },
+  crane: { src: "/art/tokens/crane.webp", alt: "Crane" },
+  goldmedal: { src: "/art/tokens/goldmedal.webp", alt: "Gold medal" },
+  bellhop: { src: "/art/tokens/bellhop.webp", alt: "Service bell" },
+  school: { src: "/art/tokens/school.webp", alt: "School" },
+  chime: { src: "/art/tokens/chime.webp", alt: "Wind chime" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -747,6 +757,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "📮": "postbox",
   "🖨️": "printer",
   "⚗️": "flask",
+  "📢": "loudspeaker",
+  "🏢": "office",
+  "📐": "setsquare",
+  "🕰️": "mantel",
+  "🚏": "busstop",
+  "🏗️": "crane",
+  "🥇": "goldmedal",
+  "🛎️": "bellhop",
+  "🏫": "school",
+  "🎐": "chime",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

@@ -88,6 +88,8 @@ Batch 39 play, lab, and home toys: `hourglass`, `ufo`, `microscope`, `lock`, `pa
 
 Batch 40 play, lab, and shop toys: `horn`, `clipboard`, `siren`, `bolt`, `alarm`, `sundae`, `antenna`, `postbox`, `printer`, `flask`.
 
+Batch 41 street, school, and play toys: `loudspeaker`, `office`, `setsquare`, `mantel`, `busstop`, `crane`, `goldmedal`, `bellhop`, `school`, `chime`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
