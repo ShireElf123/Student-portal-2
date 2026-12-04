@@ -458,6 +458,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   hut: { src: "/art/tokens/hut.webp", alt: "Hut" },
   curling: { src: "/art/tokens/curling.webp", alt: "Curling stone" },
   bookmark: { src: "/art/tokens/bookmark.webp", alt: "Bookmark" },
+  bowling: { src: "/art/tokens/bowling.webp", alt: "Bowling ball" },
+  football: { src: "/art/tokens/football.webp", alt: "Football" },
+  frisbee: { src: "/art/tokens/frisbee.webp", alt: "Flying disc" },
+  pingpong: { src: "/art/tokens/pingpong.webp", alt: "Ping pong paddle" },
+  iceskate: { src: "/art/tokens/iceskate.webp", alt: "Ice skate" },
+  maracas: { src: "/art/tokens/maracas.webp", alt: "Maracas" },
+  flute: { src: "/art/tokens/flute.webp", alt: "Flute" },
+  clapper: { src: "/art/tokens/clapper.webp", alt: "Clapperboard" },
+  toothbrush: { src: "/art/tokens/toothbrush.webp", alt: "Toothbrush" },
+  toolbox: { src: "/art/tokens/toolbox.webp", alt: "Toolbox" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -865,6 +875,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🛖": "hut",
   "🥌": "curling",
   "🔖": "bookmark",
+  "🎳": "bowling",
+  "🏈": "football",
+  "🥏": "frisbee",
+  "🏓": "pingpong",
+  "⛸️": "iceskate",
+  "🪇": "maracas",
+  "🪈": "flute",
+  "🎬": "clapper",
+  "🪥": "toothbrush",
+  "🧰": "toolbox",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
