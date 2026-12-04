@@ -448,6 +448,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   hotel: { src: "/art/tokens/hotel.webp", alt: "Hotel" },
   tram: { src: "/art/tokens/tram.webp", alt: "Tram" },
   discoball: { src: "/art/tokens/discoball.webp", alt: "Disco ball" },
+  sponge: { src: "/art/tokens/sponge.webp", alt: "Sponge" },
+  buoy: { src: "/art/tokens/buoy.webp", alt: "Life ring" },
+  bank: { src: "/art/tokens/bank.webp", alt: "Bank" },
+  store: { src: "/art/tokens/store.webp", alt: "Store" },
+  movie: { src: "/art/tokens/movie.webp", alt: "Movie camera" },
+  stopwatch: { src: "/art/tokens/stopwatch.webp", alt: "Stopwatch" },
+  construction: { src: "/art/tokens/construction.webp", alt: "Construction barrier" },
+  hut: { src: "/art/tokens/hut.webp", alt: "Hut" },
+  curling: { src: "/art/tokens/curling.webp", alt: "Curling stone" },
+  bookmark: { src: "/art/tokens/bookmark.webp", alt: "Bookmark" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -845,6 +855,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🏨": "hotel",
   "🚊": "tram",
   "🪩": "discoball",
+  "🧽": "sponge",
+  "🛟": "buoy",
+  "🏦": "bank",
+  "🏬": "store",
+  "🎥": "movie",
+  "⏱️": "stopwatch",
+  "🚧": "construction",
+  "🛖": "hut",
+  "🥌": "curling",
+  "🔖": "bookmark",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

@@ -98,6 +98,8 @@ Batch 44 town, screen, and play toys: `ambulance`, `church`, `crystal`, `accordi
 
 Batch 45 party, sport, and town toys: `pinata`, `nesting`, `volleyball`, `parachute`, `yarn`, `wheel`, `rollerskate`, `hotel`, `tram`, `discoball`.
 
+Batch 46 town, time, and play toys: `sponge`, `buoy`, `bank`, `store`, `movie`, `stopwatch`, `construction`, `hut`, `curling`, `bookmark`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
