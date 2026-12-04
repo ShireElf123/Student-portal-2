@@ -438,6 +438,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   screwdriver: { src: "/art/tokens/screwdriver.webp", alt: "Screwdriver" },
   pickup: { src: "/art/tokens/pickup.webp", alt: "Pickup truck" },
   eightball: { src: "/art/tokens/eightball.webp", alt: "Eight ball" },
+  pinata: { src: "/art/tokens/pinata.webp", alt: "Pinata" },
+  nesting: { src: "/art/tokens/nesting.webp", alt: "Nesting doll" },
+  volleyball: { src: "/art/tokens/volleyball.webp", alt: "Volleyball" },
+  parachute: { src: "/art/tokens/parachute.webp", alt: "Parachute" },
+  yarn: { src: "/art/tokens/yarn.webp", alt: "Yarn" },
+  wheel: { src: "/art/tokens/wheel.webp", alt: "Wheel" },
+  rollerskate: { src: "/art/tokens/rollerskate.webp", alt: "Roller skate" },
+  hotel: { src: "/art/tokens/hotel.webp", alt: "Hotel" },
+  tram: { src: "/art/tokens/tram.webp", alt: "Tram" },
+  discoball: { src: "/art/tokens/discoball.webp", alt: "Disco ball" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -825,6 +835,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🪛": "screwdriver",
   "🛻": "pickup",
   "🎱": "eightball",
+  "🪅": "pinata",
+  "🪆": "nesting",
+  "🏐": "volleyball",
+  "🪂": "parachute",
+  "🧶": "yarn",
+  "🛞": "wheel",
+  "🛼": "rollerskate",
+  "🏨": "hotel",
+  "🚊": "tram",
+  "🪩": "discoball",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

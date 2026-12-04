@@ -96,6 +96,8 @@ Batch 43 town, tool, and play toys: `hospital`, `factory`, `gear`, `brick`, `saw
 
 Batch 44 town, screen, and play toys: `ambulance`, `church`, `crystal`, `accordion`, `plug`, `racecar`, `computer`, `screwdriver`, `pickup`, `eightball`.
 
+Batch 45 party, sport, and town toys: `pinata`, `nesting`, `volleyball`, `parachute`, `yarn`, `wheel`, `rollerskate`, `hotel`, `tram`, `discoball`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
