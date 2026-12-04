@@ -419,6 +419,15 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   wand: { src: "/art/tokens/wand.webp", alt: "Magic wand" },
   ladder: { src: "/art/tokens/ladder.webp", alt: "Ladder" },
   teapot: { src: "/art/tokens/teapot.webp", alt: "Teapot" },
+  hospital: { src: "/art/tokens/hospital.webp", alt: "Hospital" },
+  factory: { src: "/art/tokens/factory.webp", alt: "Factory" },
+  gear: { src: "/art/tokens/gear.webp", alt: "Gear" },
+  brick: { src: "/art/tokens/brick.webp", alt: "Brick" },
+  saw: { src: "/art/tokens/saw.webp", alt: "Saw" },
+  luggage: { src: "/art/tokens/luggage.webp", alt: "Luggage" },
+  banjo: { src: "/art/tokens/banjo.webp", alt: "Banjo" },
+  slide: { src: "/art/tokens/slide.webp", alt: "Playground slide" },
+  mirror: { src: "/art/tokens/mirror.webp", alt: "Mirror" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -787,6 +796,15 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🪄": "wand",
   "🪜": "ladder",
   "🫖": "teapot",
+  "🏥": "hospital",
+  "🏭": "factory",
+  "⚙️": "gear",
+  "🧱": "brick",
+  "🪚": "saw",
+  "🧳": "luggage",
+  "🪕": "banjo",
+  "🛝": "slide",
+  "🪞": "mirror",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
