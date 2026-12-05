@@ -488,6 +488,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   knot: { src: "/art/tokens/knot.webp", alt: "Knot" },
   stethoscope: { src: "/art/tokens/stethoscope.webp", alt: "Stethoscope" },
   axe: { src: "/art/tokens/axe.webp", alt: "Axe" },
+  fan: { src: "/art/tokens/fan.webp", alt: "Fan" },
+  necktie: { src: "/art/tokens/necktie.webp", alt: "Necktie" },
+  kimono: { src: "/art/tokens/kimono.webp", alt: "Kimono" },
+  volcano: { src: "/art/tokens/volcano.webp", alt: "Volcano" },
+  needle: { src: "/art/tokens/needle.webp", alt: "Needle" },
+  keyboard: { src: "/art/tokens/keyboard.webp", alt: "Keyboard" },
+  christmas: { src: "/art/tokens/christmas.webp", alt: "Christmas tree" },
+  fieldhockey: { src: "/art/tokens/fieldhockey.webp", alt: "Field hockey stick" },
+  bandage: { src: "/art/tokens/bandage.webp", alt: "Bandage" },
+  lotion: { src: "/art/tokens/lotion.webp", alt: "Lotion" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -925,6 +935,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🪢": "knot",
   "🩺": "stethoscope",
   "🪓": "axe",
+  "🪭": "fan",
+  "👔": "necktie",
+  "👘": "kimono",
+  "🌋": "volcano",
+  "🪡": "needle",
+  "⌨️": "keyboard",
+  "🎄": "christmas",
+  "🏑": "fieldhockey",
+  "🩹": "bandage",
+  "🧴": "lotion",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
