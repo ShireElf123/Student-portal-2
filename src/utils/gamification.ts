@@ -18,10 +18,10 @@ export const DEFAULT_BUDDY: BuddyCompanionConfig = {
   id: "buddy-pip",
   name: "Pip",
   archetype: "monster",
-  color: "pink",
+  color: "purple",
   eyeStyle: "cyclops",
-  hat: "explorer",
-  accessory: "bowtie",
+  hat: "none",
+  accessory: "none",
   catchphrase: "Let's explore and discover wonders today!",
 };
 
@@ -157,13 +157,15 @@ export function awardXP(amount: number, reason?: string): { leveledUp: boolean; 
   return { leveledUp, newLevel: newLevelInfo.level };
 }
 
-export function awardStars(amount = 1) {
+export function awardStars(amount = 1, options?: { silent?: boolean }) {
   const nextState: GamificationState = {
     ...currentState,
     starsCount: currentState.starsCount + amount,
   };
   saveState(nextState);
-  soundEffects.playSuccessChime();
+  if (!options?.silent) {
+    soundEffects.playSuccessChime();
+  }
 }
 
 export function awardGems(amount = 5) {
