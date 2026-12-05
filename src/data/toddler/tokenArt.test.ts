@@ -31,6 +31,7 @@ describe("illustrated token art", () => {
       "antenna",
       "apple",
       "avocado",
+      "axe",
       "ay",
       "b",
       "backpack",
@@ -39,6 +40,7 @@ describe("illustrated token art", () => {
       "bags",
       "baguette",
       "ball",
+      "ballet",
       "balloon",
       "banana",
       "banjo",
@@ -119,6 +121,7 @@ describe("illustrated token art", () => {
       "clock",
       "cloud",
       "coaster",
+      "coat",
       "coconut",
       "coin",
       "compass",
@@ -192,6 +195,7 @@ describe("illustrated token art", () => {
       "gem",
       "gift",
       "giraffe",
+      "gloves",
       "goat",
       "goggles",
       "goldmedal",
@@ -235,7 +239,9 @@ describe("illustrated token art", () => {
       "king",
       "kite",
       "kiwi",
+      "knot",
       "l",
+      "lacrosse",
       "ladder",
       "ladybug",
       "lamp",
@@ -366,6 +372,7 @@ describe("illustrated token art", () => {
       "saw",
       "sax",
       "scale",
+      "scarf",
       "school",
       "scissors",
       "scooter",
@@ -412,7 +419,9 @@ describe("illustrated token art", () => {
       "spoon",
       "square",
       "squirrel",
+      "stadium",
       "star",
+      "stethoscope",
       "stew",
       "sticker",
       "stop",
@@ -437,6 +446,7 @@ describe("illustrated token art", () => {
       "tennis",
       "tent",
       "thermometer",
+      "thread",
       "three",
       "ticket",
       "tiger",
@@ -946,7 +956,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🚓")).toBe("police");
     expect(tokenIdForEmoji("🪏")).toBe("shovel");
     expect(tokenIdForEmoji("🪃")).toBe("boomerang");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(423);
+    expect(tokenIdForEmoji("🥍")).toBe("lacrosse");
+    expect(tokenIdForEmoji("🩰")).toBe("ballet");
+    expect(tokenIdForEmoji("🧤")).toBe("gloves");
+    expect(tokenIdForEmoji("🧣")).toBe("scarf");
+    expect(tokenIdForEmoji("🧥")).toBe("coat");
+    expect(tokenIdForEmoji("🏟️")).toBe("stadium");
+    expect(tokenIdForEmoji("🧵")).toBe("thread");
+    expect(tokenIdForEmoji("🪢")).toBe("knot");
+    expect(tokenIdForEmoji("🩺")).toBe("stethoscope");
+    expect(tokenIdForEmoji("🪓")).toBe("axe");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(433);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

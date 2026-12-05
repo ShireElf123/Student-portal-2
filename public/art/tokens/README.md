@@ -104,6 +104,8 @@ Batch 47 sport, music, and home toys: `bowling`, `football`, `frisbee`, `pingpon
 
 Batch 48 sport, town, and play toys: `badminton`, `softball`, `boxing`, `hockey`, `skis`, `harp`, `motorcycle`, `police`, `shovel`, `boomerang`.
 
+Batch 49 clothes, sport, and play toys: `lacrosse`, `ballet`, `gloves`, `scarf`, `coat`, `stadium`, `thread`, `knot`, `stethoscope`, `axe`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
