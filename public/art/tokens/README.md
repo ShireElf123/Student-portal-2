@@ -110,6 +110,8 @@ Batch 50 clothes, town, and play toys: `fan`, `necktie`, `kimono`, `volcano`, `n
 
 Batch 51 clothes, music, and town toys: `labcoat`, `sari`, `shorts`, `hikingboot`, `billedcap`, `trombone`, `longdrum`, `laptop`, `telephone`, `monorail`.
 
+Batch 52 clothes, town, and play toys: `safetyvest`, `socks`, `lipstick`, `briefcase`, `fishingpole`, `sparkler`, `fuelpump`, `trolleybus`, `motorscooter`, `barberpole`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
