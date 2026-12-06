@@ -114,6 +114,8 @@ Batch 52 clothes, town, and play toys: `safetyvest`, `socks`, `lipstick`, `brief
 
 Batch 53 clothes, town, and play toys: `clutch`, `hairpick`, `testtube`, `hook`, `bubbles`, `diyalamp`, `bullettrain`, `confetti`, `station`, `treasurechest`.
 
+Batch 54 clothes, town, and home toys: `flatshoe`, `highheel`, `sandal`, `militaryhelmet`, `prayerbeads`, `notebook`, `calendar`, `plunger`, `elevator`, `fireextinguisher`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

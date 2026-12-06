@@ -528,6 +528,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   confetti: { src: "/art/tokens/confetti.webp", alt: "Confetti" },
   station: { src: "/art/tokens/station.webp", alt: "Station" },
   treasurechest: { src: "/art/tokens/treasurechest.webp", alt: "Treasure chest" },
+  flatshoe: { src: "/art/tokens/flatshoe.webp", alt: "Flat shoe" },
+  highheel: { src: "/art/tokens/highheel.webp", alt: "High heel" },
+  sandal: { src: "/art/tokens/sandal.webp", alt: "Sandal" },
+  militaryhelmet: { src: "/art/tokens/militaryhelmet.webp", alt: "Military helmet" },
+  prayerbeads: { src: "/art/tokens/prayerbeads.webp", alt: "Prayer beads" },
+  notebook: { src: "/art/tokens/notebook.webp", alt: "Notebook" },
+  calendar: { src: "/art/tokens/calendar.webp", alt: "Calendar" },
+  plunger: { src: "/art/tokens/plunger.webp", alt: "Plunger" },
+  elevator: { src: "/art/tokens/elevator.webp", alt: "Elevator" },
+  fireextinguisher: { src: "/art/tokens/fireextinguisher.webp", alt: "Fire extinguisher" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1005,6 +1015,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🎊": "confetti",
   "🚉": "station",
   "\u{1FA8E}": "treasurechest",
+  "🥿": "flatshoe",
+  "👠": "highheel",
+  "👡": "sandal",
+  "🪖": "militaryhelmet",
+  "📿": "prayerbeads",
+  "📓": "notebook",
+  "📅": "calendar",
+  "🪠": "plunger",
+  "🛗": "elevator",
+  "🧯": "fireextinguisher",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
