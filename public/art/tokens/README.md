@@ -112,6 +112,8 @@ Batch 51 clothes, music, and town toys: `labcoat`, `sari`, `shorts`, `hikingboot
 
 Batch 52 clothes, town, and play toys: `safetyvest`, `socks`, `lipstick`, `briefcase`, `fishingpole`, `sparkler`, `fuelpump`, `trolleybus`, `motorscooter`, `barberpole`.
 
+Batch 53 clothes, town, and play toys: `clutch`, `hairpick`, `testtube`, `hook`, `bubbles`, `diyalamp`, `bullettrain`, `confetti`, `station`, `treasurechest`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
