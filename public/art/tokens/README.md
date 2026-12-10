@@ -118,6 +118,8 @@ Batch 54 clothes, town, and home toys: `flatshoe`, `highheel`, `sandal`, `milita
 
 Batch 55 clothes, office, and home toys: `blouse`, `oxford`, `flipflop`, `floppy`, `dvd`, `fountainpen`, `folder`, `filecabinet`, `toilet`, `moai`.
 
+Batch 56 office, charm, and home toys: `vhs`, `projector`, `videocamera`, `pager`, `fax`, `safetypin`, `nazar`, `hamsa`, `paperroll`, `mousetrap`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

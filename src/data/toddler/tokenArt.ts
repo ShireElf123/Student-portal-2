@@ -548,6 +548,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   filecabinet: { src: "/art/tokens/filecabinet.webp", alt: "File cabinet" },
   toilet: { src: "/art/tokens/toilet.webp", alt: "Toilet" },
   moai: { src: "/art/tokens/moai.webp", alt: "Moai" },
+  vhs: { src: "/art/tokens/vhs.webp", alt: "VHS tape" },
+  projector: { src: "/art/tokens/projector.webp", alt: "Projector" },
+  videocamera: { src: "/art/tokens/videocamera.webp", alt: "Video camera" },
+  pager: { src: "/art/tokens/pager.webp", alt: "Pager" },
+  fax: { src: "/art/tokens/fax.webp", alt: "Fax" },
+  safetypin: { src: "/art/tokens/safetypin.webp", alt: "Safety pin" },
+  nazar: { src: "/art/tokens/nazar.webp", alt: "Nazar" },
+  hamsa: { src: "/art/tokens/hamsa.webp", alt: "Hamsa" },
+  paperroll: { src: "/art/tokens/paperroll.webp", alt: "Paper roll" },
+  mousetrap: { src: "/art/tokens/mousetrap.webp", alt: "Mouse trap" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1045,6 +1055,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🗄️": "filecabinet",
   "🚽": "toilet",
   "🗿": "moai",
+  "📼": "vhs",
+  "📽️": "projector",
+  "📹": "videocamera",
+  "📟": "pager",
+  "📠": "fax",
+  "🧷": "safetypin",
+  "🧿": "nazar",
+  "🪬": "hamsa",
+  "🧻": "paperroll",
+  "🪤": "mousetrap",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
