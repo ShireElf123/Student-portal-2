@@ -120,6 +120,8 @@ Batch 55 clothes, office, and home toys: `blouse`, `oxford`, `flipflop`, `floppy
 
 Batch 56 office, charm, and home toys: `vhs`, `projector`, `videocamera`, `pager`, `fax`, `safetypin`, `nazar`, `hamsa`, `paperroll`, `mousetrap`.
 
+Batch 57 office and play toys: `optical`, `minidisc`, `filmframes`, `trackball`, `ledger`, `memo`, `clamp`, `cardindex`, `cardbox`, `roundpin`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

@@ -558,6 +558,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   hamsa: { src: "/art/tokens/hamsa.webp", alt: "Hamsa" },
   paperroll: { src: "/art/tokens/paperroll.webp", alt: "Paper roll" },
   mousetrap: { src: "/art/tokens/mousetrap.webp", alt: "Mouse trap" },
+  optical: { src: "/art/tokens/optical.webp", alt: "Optical disc" },
+  minidisc: { src: "/art/tokens/minidisc.webp", alt: "MiniDisc" },
+  filmframes: { src: "/art/tokens/filmframes.webp", alt: "Film frames" },
+  trackball: { src: "/art/tokens/trackball.webp", alt: "Trackball" },
+  ledger: { src: "/art/tokens/ledger.webp", alt: "Ledger" },
+  memo: { src: "/art/tokens/memo.webp", alt: "Memo" },
+  clamp: { src: "/art/tokens/clamp.webp", alt: "Clamp" },
+  cardindex: { src: "/art/tokens/cardindex.webp", alt: "Card index" },
+  cardbox: { src: "/art/tokens/cardbox.webp", alt: "Card box" },
+  roundpin: { src: "/art/tokens/roundpin.webp", alt: "Round pin" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1065,6 +1075,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🪬": "hamsa",
   "🧻": "paperroll",
   "🪤": "mousetrap",
+  "💿": "optical",
+  "💽": "minidisc",
+  "🎞️": "filmframes",
+  "🖲️": "trackball",
+  "📒": "ledger",
+  "📝": "memo",
+  "🗜️": "clamp",
+  "📇": "cardindex",
+  "🗃️": "cardbox",
+  "📍": "roundpin",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
