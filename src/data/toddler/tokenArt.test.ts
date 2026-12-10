@@ -72,6 +72,7 @@ describe("illustrated token art", () => {
       "bolt",
       "book",
       "bookmark",
+      "bookmarktabs",
       "books",
       "boomerang",
       "boot",
@@ -164,6 +165,7 @@ describe("illustrated token art", () => {
       "dice",
       "dino",
       "discoball",
+      "dividers",
       "diyalamp",
       "dog",
       "dolphin",
@@ -264,6 +266,7 @@ describe("illustrated token art", () => {
       "i",
       "iceskate",
       "igloo",
+      "inbox",
       "ink",
       "j",
       "jam",
@@ -293,6 +296,7 @@ describe("illustrated token art", () => {
       "lettuce",
       "lights",
       "lily",
+      "link",
       "lion",
       "lipstick",
       "loaf",
@@ -324,6 +328,7 @@ describe("illustrated token art", () => {
       "minidisc",
       "mirror",
       "moai",
+      "moneywings",
       "monkey",
       "monorail",
       "moon",
@@ -336,6 +341,7 @@ describe("illustrated token art", () => {
       "movie",
       "mug",
       "mushroom",
+      "musicalscore",
       "n",
       "nazar",
       "necktie",
@@ -352,12 +358,16 @@ describe("illustrated token art", () => {
       "octopus",
       "office",
       "one",
+      "openfolder",
       "optical",
       "orange",
+      "outbox",
       "oven",
       "owl",
       "oxford",
       "p",
+      "page",
+      "pagecurl",
       "pager",
       "paint",
       "palm",
@@ -1126,7 +1136,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("📇")).toBe("cardindex");
     expect(tokenIdForEmoji("🗃️")).toBe("cardbox");
     expect(tokenIdForEmoji("📍")).toBe("roundpin");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(513);
+    expect(tokenIdForEmoji("🎼")).toBe("musicalscore");
+    expect(tokenIdForEmoji("📃")).toBe("pagecurl");
+    expect(tokenIdForEmoji("📄")).toBe("page");
+    expect(tokenIdForEmoji("📑")).toBe("bookmarktabs");
+    expect(tokenIdForEmoji("📂")).toBe("openfolder");
+    expect(tokenIdForEmoji("🗂️")).toBe("dividers");
+    expect(tokenIdForEmoji("📥")).toBe("inbox");
+    expect(tokenIdForEmoji("📤")).toBe("outbox");
+    expect(tokenIdForEmoji("💸")).toBe("moneywings");
+    expect(tokenIdForEmoji("🔗")).toBe("link");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(523);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

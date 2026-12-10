@@ -568,6 +568,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   cardindex: { src: "/art/tokens/cardindex.webp", alt: "Card index" },
   cardbox: { src: "/art/tokens/cardbox.webp", alt: "Card box" },
   roundpin: { src: "/art/tokens/roundpin.webp", alt: "Round pin" },
+  musicalscore: { src: "/art/tokens/musicalscore.webp", alt: "Musical score" },
+  pagecurl: { src: "/art/tokens/pagecurl.webp", alt: "Page with curl" },
+  page: { src: "/art/tokens/page.webp", alt: "Page" },
+  bookmarktabs: { src: "/art/tokens/bookmarktabs.webp", alt: "Bookmark tabs" },
+  openfolder: { src: "/art/tokens/openfolder.webp", alt: "Open folder" },
+  dividers: { src: "/art/tokens/dividers.webp", alt: "Dividers" },
+  inbox: { src: "/art/tokens/inbox.webp", alt: "Inbox" },
+  outbox: { src: "/art/tokens/outbox.webp", alt: "Outbox" },
+  moneywings: { src: "/art/tokens/moneywings.webp", alt: "Money with wings" },
+  link: { src: "/art/tokens/link.webp", alt: "Link" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1085,6 +1095,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "📇": "cardindex",
   "🗃️": "cardbox",
   "📍": "roundpin",
+  "🎼": "musicalscore",
+  "📃": "pagecurl",
+  "📄": "page",
+  "📑": "bookmarktabs",
+  "📂": "openfolder",
+  "🗂️": "dividers",
+  "📥": "inbox",
+  "📤": "outbox",
+  "💸": "moneywings",
+  "🔗": "link",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

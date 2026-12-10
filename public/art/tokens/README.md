@@ -122,6 +122,8 @@ Batch 56 office, charm, and home toys: `vhs`, `projector`, `videocamera`, `pager
 
 Batch 57 office and play toys: `optical`, `minidisc`, `filmframes`, `trackball`, `ledger`, `memo`, `clamp`, `cardindex`, `cardbox`, `roundpin`.
 
+Batch 58 office toys: `musicalscore`, `pagecurl`, `page`, `bookmarktabs`, `openfolder`, `dividers`, `inbox`, `outbox`, `moneywings`, `link`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
