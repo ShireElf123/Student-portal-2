@@ -33,6 +33,8 @@ vi.mock("../utils/speechUtils", () => ({
   speechCoordinator: { subscribe: () => () => {} },
 }));
 
+const sfx = vi.hoisted(() => ({ chimes: 0 }));
+
 vi.mock("canvas-confetti", () => ({ default: () => {} }));
 vi.mock("../utils/learnerBrain", () => ({
   getActiveLearnerId: () => "test-learner",
@@ -41,14 +43,15 @@ vi.mock("../utils/learnerBrain", () => ({
 
 import { ToddlerAnimalSafari } from "./ToddlerAnimalSafari";
 import { ToddlerQuizzesAndGames } from "./ToddlerQuizzesAndGames";
+import { soundEffects } from "../utils/soundEffects";
 
-const EMOJI_FOR_SOUND: Record<string, string> = {
-  "ROAAAR!": "🦁",
-  "PAWOOO!": "🐘",
-  "OOH-OOH AAH-AAH!": "🐵",
-  "QUACK QUACK!": "🦆",
-  "RIBBIT RIBBIT!": "🐸",
-  "MOOO MOOO!": "🐄",
+const FRIEND_FOR_SOUND: Record<string, string> = {
+  "ROAAAR!": "lion",
+  "PAWOOO!": "elephant",
+  "OOH-OOH AAH-AAH!": "monkey",
+  "QUACK QUACK!": "duck",
+  "RIBBIT RIBBIT!": "frog",
+  "MOOO MOOO!": "cow",
 };
 
 const mystery = (container: HTMLElement) =>
@@ -58,12 +61,8 @@ const solved = (container: HTMLElement) =>
   Number(container.textContent?.match(/Solved: (\d+)/)?.[1] ?? 0);
 
 /** Animal card buttons only — the games hub has its own emoji tab buttons. */
-const card = (container: HTMLElement, emoji: string) =>
-  Array.from(container.querySelectorAll("button")).find(
-    (button) =>
-      button.querySelector('div[class*="text-6xl"]') !== null &&
-      button.textContent?.includes(emoji)
-  ) as HTMLButtonElement;
+const card = (container: HTMLElement, friendId: string) =>
+  container.querySelector(`[data-testid="safari-friend-${friendId}"]`) as HTMLButtonElement;
 
 const nextButton = (container: HTMLElement) =>
   Array.from(container.querySelectorAll("button")).find((button) =>
@@ -72,9 +71,9 @@ const nextButton = (container: HTMLElement) =>
 
 /** Taps the animal that matches the mystery sound currently on screen. */
 const solveCurrentMystery = async (container: HTMLElement) => {
-  const emoji = EMOJI_FOR_SOUND[mystery(container)];
-  if (!emoji) throw new Error(`unknown mystery sound: ${mystery(container)}`);
-  fireEvent.click(card(container, emoji));
+  const friendId = FRIEND_FOR_SOUND[mystery(container)];
+  if (!friendId) throw new Error(`unknown mystery sound: ${mystery(container)}`);
+  fireEvent.click(card(container, friendId));
   await flush();
 };
 
@@ -97,6 +96,10 @@ beforeEach(() => {
   vi.useFakeTimers();
   speech.spoken.length = 0;
   speech.reportEnd.value = true;
+  sfx.chimes = 0;
+  vi.spyOn(soundEffects, "playSuccessChime").mockImplementation(() => {
+    sfx.chimes += 1;
+  });
   localStorage.clear();
   // Deterministic "next mystery": always takes the first other animal, so the
   // round order is lion → elephant → lion → …
@@ -118,10 +121,9 @@ describe("Animal Safari detective loop", () => {
 
     await solveCurrentMystery(container);
 
-    // Step 3 of the reported flow: feedback for the animal that was tapped.
-    expect(speech.spoken.some((line) => line.startsWith("Yes! Correct! It's the Brave Lion!"))).toBe(true);
+    // Confirmation is on-screen (ring + score). Safari no longer mixes in Web Speech.
     expect(solved(container)).toBe(1);
-    expect(card(container, "🦁").className).toContain("ring-4");
+    expect(card(container, "lion").className).toContain("ring-4");
 
     // Step 4: the next mystery arrives without any further tap.
     await settle(1200);
@@ -170,7 +172,7 @@ describe("Animal Safari detective loop", () => {
     await settle(300);
 
     await solveCurrentMystery(container);
-    const lion = card(container, "🦁");
+    const lion = card(container, "lion");
     fireEvent.click(lion);
     fireEvent.click(lion);
     fireEvent.click(lion);
@@ -206,8 +208,6 @@ describe("Animal Safari detective loop", () => {
 
     // Not the lion (which the game used to show every single time)…
     expect(mystery(container)).toBe("WHINNY!");
-    // …and the welcome announcement matches what is on screen.
-    expect(speech.spoken[0]).toContain("WHINNY!");
     expect(solved(container)).toBe(0);
   });
 
@@ -216,10 +216,9 @@ describe("Animal Safari detective loop", () => {
     const { container } = render(<ToddlerAnimalSafari onAddStar={(amount) => stars.push(amount ?? 1)} />);
     await settle(300);
 
-    fireEvent.click(card(container, "🦆"));
+    fireEvent.click(card(container, "duck"));
     await flush();
 
-    expect(speech.spoken.at(-1)).toContain("That's the Happy Duck!");
     expect(solved(container)).toBe(0);
     expect(stars).toEqual([]);
 
@@ -248,6 +247,28 @@ describe("Animal Safari detective loop", () => {
     expect(solved(container)).toBe(2);
   });
 
+  it("finishes a Worlds station after three solves, not the first star", async () => {
+    const stars: number[] = [];
+    const completed = vi.fn();
+    const { container } = render(
+      <ToddlerAnimalSafari onAddStar={(amount) => stars.push(amount ?? 1)} onComplete={completed} />,
+    );
+    await settle(300);
+    await solveCurrentMystery(container);
+    expect(completed).not.toHaveBeenCalled();
+    await settle(1200);
+    await solveCurrentMystery(container);
+    expect(completed).not.toHaveBeenCalled();
+    await settle(1200);
+    await solveCurrentMystery(container);
+    expect(completed).toHaveBeenCalledTimes(1);
+    expect(stars).toEqual([2, 2, 2]);
+    await settle(1200);
+    await solveCurrentMystery(container);
+    expect(completed).toHaveBeenCalledTimes(1);
+    expect(stars).toEqual([2, 2, 2, 2]);
+  });
+
   it("leaves free-play explorer mode unchanged", async () => {
     const stars: number[] = [];
     const { container } = render(<ToddlerAnimalSafari onAddStar={(amount) => stars.push(amount ?? 1)} />);
@@ -256,12 +277,13 @@ describe("Animal Safari detective loop", () => {
     fireEvent.click(container.querySelectorAll("button")[1]); // Free Safari Explorer
     await flush();
 
-    fireEvent.click(card(container, "🐸"));
+    fireEvent.click(card(container, "frog"));
     await flush();
-    expect(speech.spoken.at(-1)).toContain("Ribbit ribbit!");
+    expect(container.textContent).toContain("Frogs can breathe through their skin");
     expect(stars).toEqual([1]);
+    expect(sfx.chimes).toBe(0);
 
-    fireEvent.click(card(container, "🐸"));
+    fireEvent.click(card(container, "frog"));
     await flush();
     // Same animal again the same day is free play — discovery pays once.
     expect(stars).toEqual([1]);

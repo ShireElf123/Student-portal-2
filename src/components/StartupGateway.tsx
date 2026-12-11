@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { LearningStage } from "../types";
 import { soundEffects } from "../utils/soundEffects";
+import { persistToddlerExperience, TODDLER_EXPERIENCE_LOCKED } from "../utils/toddlerExperienceGuard";
 
 interface StartupGatewayProps {
   isOpen: boolean;
@@ -80,7 +81,7 @@ const WORKSPACES: WorkspaceOption[] = [
 export function StartupGateway({
   isOpen,
   onSelectStage,
-  currentStage = "primary",
+  currentStage = "toddler",
   onClose,
   isDismissible = true,
 }: StartupGatewayProps) {
@@ -89,11 +90,22 @@ export function StartupGateway({
 
   if (!isOpen) return null;
 
+  const visibleWorkspaces = TODDLER_EXPERIENCE_LOCKED
+    ? WORKSPACES.filter((workspace) => workspace.id === "toddler")
+    : WORKSPACES;
+
   const handleConfirm = (stage: LearningStage) => {
+    if (TODDLER_EXPERIENCE_LOCKED && stage !== "toddler") {
+      persistToddlerExperience();
+      onSelectStage("toddler");
+      if (onClose) onClose();
+      return;
+    }
     if (savePreference) {
       try {
         localStorage.setItem("my_student_portal_gateway_completed", "true");
-        localStorage.setItem("my_student_portal_learning_stage", stage);
+        if (stage === "toddler") persistToddlerExperience();
+        else localStorage.setItem("my_student_portal_learning_stage", stage);
       } catch {
         // ignore
       }
@@ -131,13 +143,17 @@ export function StartupGateway({
                 <Compass size={14} />
                 <span>Workspace Switcher</span>
                 <span className="text-slate-600">·</span>
-                <span className="text-slate-400">Primary Desk is your home default</span>
+                <span className="text-slate-400">
+                  {TODDLER_EXPERIENCE_LOCKED ? "Toddler Wonderland is the child product" : "Primary Desk is your home default"}
+                </span>
               </div>
               <h2 id="workspace-switcher-title" className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Choose Your Active Workspace
+                {TODDLER_EXPERIENCE_LOCKED ? "Toddler Wonderland" : "Choose Your Active Workspace"}
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                Select the experience tailored to who is using the portal right now. You can return to your Primary Homework Desk anytime from the sidebar.
+                {TODDLER_EXPERIENCE_LOCKED
+                  ? "Little learners stay in Wonderland. Grown-up desks stay in the tree until the owner turns them on."
+                  : "Select the experience tailored to who is using the portal right now. You can return to your Primary Homework Desk anytime from the sidebar."}
               </p>
             </div>
 
@@ -155,7 +171,7 @@ export function StartupGateway({
 
           {/* 3 Workspaces Grid */}
           <div className="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-950/40">
-            {WORKSPACES.map((workspace) => {
+            {visibleWorkspaces.map((workspace) => {
               const isSelected = selectedStage === workspace.id;
               const isCurrentActive = currentStage === workspace.id;
 

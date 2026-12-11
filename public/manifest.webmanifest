@@ -1,0 +1,19 @@
+{
+  "name": "Toddler Wonderland",
+  "short_name": "Wonderland",
+  "description": "Play inside. Every land is a new place.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#fffdf7",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

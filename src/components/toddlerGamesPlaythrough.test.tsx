@@ -21,6 +21,19 @@ vi.mock("../utils/speechUtils", () => ({
     if (speech.reportEnd.value && options?.onEnd) setTimeout(() => options.onEnd?.(), 0);
     return true;
   },
+  speakAndThen: (text: string, then: () => void, options?: { onEnd?: () => void }) => {
+    speech.spoken.push(text);
+    let cancelled = false;
+    const finish = () => {
+      if (cancelled) return;
+      options?.onEnd?.();
+      then();
+    };
+    if (speech.reportEnd.value) setTimeout(finish, 80);
+    return () => {
+      cancelled = true;
+    };
+  },
   stopSpeaking: () => {},
   isVoiceMuted: () => false,
   setVoiceMuted: () => {},
@@ -266,6 +279,47 @@ describe("Feed Benny Bunny", () => {
     expect(container.textContent).toContain("0 of 8 Carrots");
     expect(carrotButton()).toBeTruthy();
   });
+
+  it("does not skip the eight-carrot round if Feed Again is tapped while thank-you speech is still ending", async () => {
+    speech.reportEnd.value = true;
+    const { container } = render(
+      <ToddlerQuizzesAndGames starsCount={0} onAddStar={() => undefined} targetActivity="feed-animal" />,
+    );
+    await flush(400);
+
+    const carrotButton = () => buttonsWith(container, "Tap to Feed a Carrot")[0];
+    for (let carrot = 0; carrot < 5; carrot++) {
+      fireEvent.click(carrotButton());
+      await flush(20);
+    }
+
+    expect(container.textContent).toContain("5 of 5 Carrots");
+    expect(container.textContent).toContain("Feed Bunny Again");
+    fireEvent.click(buttonsWith(container, "Feed Bunny Again")[0]);
+    await flush(120);
+    expect(container.textContent).toContain("0 of 8 Carrots");
+    expect(container.textContent).not.toContain("0 of 10 Carrots");
+  });
+
+  it("hub Bubble Pop refills the sky without a More Bubbles tap", async () => {
+    const { container } = render(
+      <ToddlerQuizzesAndGames starsCount={0} onAddStar={() => {}} targetActivity="bubble-pop" />
+    );
+    await flush(400);
+
+    const hubBubbles = () =>
+      Array.from(container.querySelectorAll("button")).filter((button) =>
+        button.className.includes("absolute") && button.className.includes("rounded-full")
+      ) as HTMLButtonElement[];
+
+    expect(hubBubbles().length).toBe(8);
+    while (hubBubbles().length > 0) {
+      fireEvent.click(hubBubbles()[0]);
+      await flush(50);
+    }
+    await flush(600);
+    expect(hubBubbles().length).toBe(8);
+  });
 });
 
 describe("Open-ended toddler games", () => {
@@ -362,6 +416,18 @@ describe("Open-ended toddler games", () => {
 });
 
 describe("K–1 skill studio (curated, AI off)", () => {
+  it("does not fire onComplete until the last picnic round", async () => {
+    const onComplete = vi.fn();
+    const { getByText } = render(<ToddlerK1Studio gameId="picnic-plus" onComplete={onComplete} />);
+    await flush(250);
+    fireEvent.click(getByText("5 berries"));
+    await flush(800);
+    expect(onComplete).not.toHaveBeenCalled();
+    fireEvent.click(getByText("8 pretzels"));
+    await flush(800);
+    expect(onComplete).not.toHaveBeenCalled();
+  });
+
   it("Picnic Plus scores five put-together/take-away rounds and can replay", async () => {
     const { container, getByText } = render(<ToddlerK1Studio gameId="picnic-plus" />);
     await flush(250);

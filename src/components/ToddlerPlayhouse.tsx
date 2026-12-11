@@ -1,15 +1,25 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { PLAYHOUSE_SHOWS, type PlayhouseShow } from "../data/toddler/playhouseShows";
-import { PLAYHOUSE_COVERS } from "../data/pictureBookCovers";
 import { speakText, stopSpeaking } from "../utils/speechUtils";
 import { soundEffects } from "../utils/soundEffects";
+import { payDailyMissionIfMatches } from "../data/toddler/toddlerDailyAdventure";
+import { CharacterAnchor } from "./landscape/LandscapeDecorations";
+import { CHARACTER_ART } from "../data/toddler/toddlerArt";
+
+function coverFor(show: PlayhouseShow): string {
+  return show.coverImage || "/covers/playhouse-curtain.jpg";
+}
 
 export function ToddlerPlayhouse({
   isMeadow,
   onAddStar,
+  openShowId,
+  onOpenShow,
 }: {
   isMeadow: boolean;
   onAddStar: (amount?: number) => void;
+  openShowId?: string | null;
+  onOpenShow?: (id: string | null) => void;
 }) {
   const [show, setShow] = useState<PlayhouseShow | null>(null);
   const [sceneIndex, setSceneIndex] = useState(0);
@@ -18,21 +28,45 @@ export function ToddlerPlayhouse({
 
   const scene = show?.scenes[sceneIndex];
 
-  const openShow = (next: PlayhouseShow) => {
+  const applyShow = (next: PlayhouseShow | null, announce: boolean) => {
     stopSpeaking();
-    soundEffects.playPop();
     setShow(next);
     setSceneIndex(0);
     setDone(false);
     setHeard({});
-    const first = next.scenes[0];
-    if (first?.lines[0]) speakText(`${first.lines[0].speaker} says: ${first.lines[0].line}`, { pitch: 1.12 });
+    if (next && announce) {
+      soundEffects.playPop();
+      const first = next.scenes[0];
+      if (first?.lines[0]) speakText(`${first.lines[0].speaker} says: ${first.lines[0].line}`, { pitch: 1.12 });
+    }
+  };
+
+  useEffect(() => {
+    if (openShowId === undefined) return;
+    if (!openShowId) {
+      if (show) applyShow(null, false);
+      return;
+    }
+    if (show?.id === openShowId) return;
+    const next = PLAYHOUSE_SHOWS.find((item) => item.id === openShowId) ?? null;
+    applyShow(next, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openShowId]);
+
+  const openShow = (next: PlayhouseShow) => {
+    if (onOpenShow) {
+      onOpenShow(next.id);
+      return;
+    }
+    applyShow(next, true);
   };
 
   const closeShow = () => {
-    stopSpeaking();
-    setShow(null);
-    setDone(false);
+    if (onOpenShow) {
+      onOpenShow(null);
+      return;
+    }
+    applyShow(null, false);
   };
 
   const speakLine = (key: string, speaker: string, line: string) => {
@@ -56,6 +90,11 @@ export function ToddlerPlayhouse({
       setDone(true);
       soundEffects.playFanfare();
       onAddStar(3);
+      try {
+        payDailyMissionIfMatches("playhouse");
+      } catch {
+        // ignore
+      }
       speakText("The curtain closes. You watched the whole play!", { pitch: 1.15 });
     }
   };
@@ -63,36 +102,40 @@ export function ToddlerPlayhouse({
   if (!show) {
     return (
       <div className="relative">
-        <div className="mb-4">
-          <h2 className={`text-xl sm:text-2xl font-black flex items-center gap-2 ${isMeadow ? "text-slate-900" : "text-white"}`}>
-            <span>🎭</span> Playhouse
-          </h2>
-          <p className={`text-sm sm:text-base font-semibold ${isMeadow ? "text-slate-800" : "text-white/90"}`}>
-            Short plays with Teddy, Nana, Rosie, Dot, and friends. Tap a line. Hear the voice. No songs — just talking.
-          </p>
+        <div className="hidden sm:block">
+          <CharacterAnchor image={CHARACTER_ART.teddy} title="Teddy" subtitle="The curtain is up." position="top-right" />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <p className="dest-intro text-sm sm:text-base font-black mb-4">
+          Short plays with Teddy, Nana, Rosie, Dot, and friends. Tap a line. Hear the voice.
+        </p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {PLAYHOUSE_SHOWS.map((item) => (
             <button
               key={item.id}
               type="button"
+              data-testid={`playhouse-show-${item.id}`}
               onClick={() => openShow(item)}
-              className={`text-left min-h-40 rounded-[2rem] p-5 border-4 shadow-xl bg-gradient-to-br ${item.coverGradient} text-white`}
+              className="playhouse-poster"
             >
-              {item.coverImage || PLAYHOUSE_COVERS[item.id] ? (
+              <span className="playhouse-poster-art">
                 <img
-                  src={item.coverImage ?? PLAYHOUSE_COVERS[item.id]}
+                  src={coverFor(item)}
                   alt=""
-                  className="h-20 w-20 rounded-2xl object-cover shadow-lg border-2 border-white/50"
+                  width={512}
+                  height={512}
+                  sizes="(max-width: 1024px) 46vw, 22vw"
+                  loading="lazy"
+                  fetchPriority="low"
+                  decoding="async"
                 />
-              ) : (
-                <span className="text-5xl drop-shadow">{item.coverEmoji}</span>
-              )}
-              <p className="mt-3 text-xs font-black uppercase tracking-wider text-white/90">
-                {item.scenes.length} scenes · {item.minutes} min
-              </p>
-              <h3 className="text-xl font-black leading-tight">{item.title}</h3>
-              <p className="text-sm font-semibold text-white/95 line-clamp-2">{item.tagline}</p>
+              </span>
+              <span className="block px-3 py-2.5">
+                <span className={`block text-[10px] font-black uppercase tracking-wider ${isMeadow ? "text-slate-600" : "text-slate-600"}`}>
+                  {item.scenes.length} scenes · {item.minutes} min
+                </span>
+                <span className="block text-base sm:text-lg font-black leading-tight text-slate-900">{item.title}</span>
+                <span className="block text-xs font-semibold text-slate-700 line-clamp-2">{item.tagline}</span>
+              </span>
             </button>
           ))}
         </div>
@@ -101,18 +144,18 @@ export function ToddlerPlayhouse({
   }
 
   return (
-    <div className={`rounded-[2rem] border-4 overflow-hidden shadow-2xl ${isMeadow ? "border-amber-300 bg-amber-50" : "border-white/20 bg-[#16162a]"}`}>
-      <div className={`flex items-center justify-between gap-3 p-4 ${isMeadow ? "bg-amber-100" : "bg-white/5"}`}>
+    <div className="rounded-[2rem] overflow-hidden playhouse-stage">
+      <div className="flex items-center justify-between gap-3 p-4">
         <div className="min-w-0">
-          <p className={`text-xs font-black uppercase ${isMeadow ? "text-amber-800" : "text-amber-300"}`}>
+          <p className="text-xs font-black uppercase text-fuchsia-800">
             Scene {Math.min(sceneIndex + 1, show.scenes.length)} of {show.scenes.length}
           </p>
-          <h3 className={`text-lg sm:text-xl font-black truncate ${isMeadow ? "text-slate-900" : "text-white"}`}>{show.title}</h3>
+          <h3 className="text-lg sm:text-xl font-black truncate text-slate-900">{show.title}</h3>
         </div>
         <button
           type="button"
           onClick={closeShow}
-          className="min-h-12 px-4 rounded-2xl bg-white text-slate-900 font-black text-sm border-b-4 border-slate-300"
+          className="min-h-12 px-4 rounded-2xl dest-ghost text-slate-900 font-black text-sm border-b-4 border-fuchsia-200"
         >
           All plays
         </button>
@@ -120,22 +163,24 @@ export function ToddlerPlayhouse({
 
       {done || !scene ? (
         <div className="p-8 text-center space-y-4">
-          <div className="text-6xl">🎭</div>
-          <h4 className={`text-2xl font-black ${isMeadow ? "text-slate-900" : "text-white"}`}>Curtain.</h4>
-          <p className={isMeadow ? "text-slate-800 font-semibold" : "text-white/90 font-semibold"}>
+          <div className="playhouse-scene-art">
+            <img src={coverFor(show)} alt="" width={800} height={800} decoding="async" />
+          </div>
+          <h4 className="text-2xl font-black text-slate-900">Curtain.</h4>
+          <p className="text-slate-800 font-semibold">
             You watched every scene of {show.title}. +3 stars.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <button
               type="button"
-              className="min-h-12 px-5 rounded-2xl bg-amber-400 text-amber-950 font-black border-b-4 border-amber-700"
-              onClick={() => openShow(show)}
+              className="min-h-12 px-5 rounded-2xl bg-fuchsia-400 text-fuchsia-950 font-black border-b-4 border-fuchsia-700"
+              onClick={() => applyShow(show, true)}
             >
               Watch again
             </button>
             <button
               type="button"
-              className="min-h-12 px-5 rounded-2xl bg-white text-slate-900 font-black border-b-4 border-slate-300"
+              className="min-h-12 px-5 rounded-2xl dest-ghost text-slate-900 font-black border-b-4 border-fuchsia-200"
               onClick={closeShow}
             >
               Another play
@@ -145,7 +190,16 @@ export function ToddlerPlayhouse({
       ) : (
         <div className={`p-5 sm:p-8 space-y-4 bg-gradient-to-b ${scene.bgGradient}`}>
           <div className="text-center">
-            <div className="text-6xl sm:text-8xl mb-2">{scene.illustration}</div>
+            <div className="playhouse-scene-art mb-3 relative" data-testid="playhouse-scene-frame">
+              <img
+                src={coverFor(show)}
+                alt=""
+                width={800}
+                height={800}
+                decoding="async"
+                data-testid="playhouse-scene-art"
+              />
+            </div>
             <p className="text-xs font-black uppercase tracking-wider opacity-80">{scene.setting}</p>
             <h4 className="text-2xl font-black">{scene.title}</h4>
           </div>
@@ -157,13 +211,13 @@ export function ToddlerPlayhouse({
                   key={key}
                   type="button"
                   onClick={() => speakLine(key, line.speaker, line.line)}
-                  className={`w-full text-left min-h-16 rounded-3xl p-4 border-4 flex gap-3 items-start ${
-                    heard[key] ? "bg-white border-emerald-400" : "bg-white/90 border-white"
+                  className={`playhouse-line w-full text-left min-h-16 p-4 flex gap-3 items-start ${
+                    heard[key] ? "is-heard" : ""
                   }`}
                 >
                   <span className="text-3xl">{line.emoji}</span>
                   <span>
-                    <span className="block text-xs font-black uppercase text-amber-800">{line.speaker}</span>
+                    <span className="block text-xs font-black uppercase text-fuchsia-800">{line.speaker}</span>
                     <span className="block text-base sm:text-lg font-black text-slate-900 leading-snug">{line.line}</span>
                   </span>
                 </button>
@@ -179,16 +233,16 @@ export function ToddlerPlayhouse({
                 setSceneIndex((i) => Math.max(0, i - 1));
                 setHeard({});
               }}
-              className="min-h-12 px-4 rounded-2xl bg-white font-black text-sm border-b-4 border-slate-300 disabled:opacity-30"
+              className="min-h-12 px-4 rounded-2xl dest-ghost font-black text-sm border-b-4 border-fuchsia-200 disabled:opacity-30"
             >
               Back
             </button>
             <button
               type="button"
               onClick={nextScene}
-              className="min-h-12 px-6 rounded-2xl bg-amber-400 text-amber-950 font-black text-sm border-b-4 border-amber-700"
+              className="min-h-12 px-6 rounded-2xl bg-fuchsia-400 text-fuchsia-950 font-black text-sm border-b-4 border-fuchsia-700"
             >
-              {sceneIndex === show.scenes.length - 1 ? "Curtain ⭐" : "Next scene"}
+              {sceneIndex < show.scenes.length - 1 ? "Next scene" : "Curtain"}
             </button>
           </div>
         </div>
