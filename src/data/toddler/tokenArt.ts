@@ -578,6 +578,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   outbox: { src: "/art/tokens/outbox.webp", alt: "Outbox" },
   moneywings: { src: "/art/tokens/moneywings.webp", alt: "Money with wings" },
   link: { src: "/art/tokens/link.webp", alt: "Link" },
+  dollar: { src: "/art/tokens/dollar.webp", alt: "Dollar" },
+  yen: { src: "/art/tokens/yen.webp", alt: "Yen" },
+  euro: { src: "/art/tokens/euro.webp", alt: "Euro" },
+  pound: { src: "/art/tokens/pound.webp", alt: "Pound" },
+  creditcard: { src: "/art/tokens/creditcard.webp", alt: "Credit card" },
+  receipt: { src: "/art/tokens/receipt.webp", alt: "Receipt" },
+  incoming: { src: "/art/tokens/incoming.webp", alt: "Incoming envelope" },
+  envelopearrow: { src: "/art/tokens/envelopearrow.webp", alt: "Envelope with arrow" },
+  email: { src: "/art/tokens/email.webp", alt: "E-mail" },
+  unlocked: { src: "/art/tokens/unlocked.webp", alt: "Unlocked" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1105,6 +1115,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "📤": "outbox",
   "💸": "moneywings",
   "🔗": "link",
+  "💵": "dollar",
+  "💴": "yen",
+  "💶": "euro",
+  "💷": "pound",
+  "💳": "creditcard",
+  "🧾": "receipt",
+  "📨": "incoming",
+  "📩": "envelopearrow",
+  "📧": "email",
+  "🔓": "unlocked",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

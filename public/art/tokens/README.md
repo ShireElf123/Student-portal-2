@@ -124,6 +124,8 @@ Batch 57 office and play toys: `optical`, `minidisc`, `filmframes`, `trackball`,
 
 Batch 58 office toys: `musicalscore`, `pagecurl`, `page`, `bookmarktabs`, `openfolder`, `dividers`, `inbox`, `outbox`, `moneywings`, `link`.
 
+Batch 59 money and mail toys: `dollar`, `yen`, `euro`, `pound`, `creditcard`, `receipt`, `incoming`, `envelopearrow`, `email`, `unlocked`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

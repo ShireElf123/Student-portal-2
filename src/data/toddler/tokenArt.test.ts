@@ -151,6 +151,7 @@ describe("illustrated token art", () => {
       "crane",
       "crayon",
       "cream",
+      "creditcard",
       "cricket",
       "croissant",
       "crown",
@@ -168,6 +169,7 @@ describe("illustrated token art", () => {
       "dividers",
       "diyalamp",
       "dog",
+      "dollar",
       "dolphin",
       "donut",
       "door",
@@ -185,7 +187,10 @@ describe("illustrated token art", () => {
       "eightball",
       "elephant",
       "elevator",
+      "email",
+      "envelopearrow",
       "ess",
+      "euro",
       "f",
       "factory",
       "fan",
@@ -267,6 +272,7 @@ describe("illustrated token art", () => {
       "iceskate",
       "igloo",
       "inbox",
+      "incoming",
       "ink",
       "j",
       "jam",
@@ -406,6 +412,7 @@ describe("illustrated token art", () => {
       "postbox",
       "pot",
       "potato",
+      "pound",
       "prayerbeads",
       "pretzel",
       "printer",
@@ -420,6 +427,7 @@ describe("illustrated token art", () => {
       "radio",
       "rain",
       "rainbow",
+      "receipt",
       "red",
       "reed",
       "rex",
@@ -557,6 +565,7 @@ describe("illustrated token art", () => {
       "u",
       "ufo",
       "umbrella",
+      "unlocked",
       "v",
       "van",
       "vhs",
@@ -583,6 +592,7 @@ describe("illustrated token art", () => {
       "y",
       "yarn",
       "yellow",
+      "yen",
       "yoyo",
       "z",
       "zebra",
@@ -1146,7 +1156,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("📤")).toBe("outbox");
     expect(tokenIdForEmoji("💸")).toBe("moneywings");
     expect(tokenIdForEmoji("🔗")).toBe("link");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(523);
+    expect(tokenIdForEmoji("💵")).toBe("dollar");
+    expect(tokenIdForEmoji("💴")).toBe("yen");
+    expect(tokenIdForEmoji("💶")).toBe("euro");
+    expect(tokenIdForEmoji("💷")).toBe("pound");
+    expect(tokenIdForEmoji("💳")).toBe("creditcard");
+    expect(tokenIdForEmoji("🧾")).toBe("receipt");
+    expect(tokenIdForEmoji("📨")).toBe("incoming");
+    expect(tokenIdForEmoji("📩")).toBe("envelopearrow");
+    expect(tokenIdForEmoji("📧")).toBe("email");
+    expect(tokenIdForEmoji("🔓")).toBe("unlocked");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(533);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
