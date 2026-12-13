@@ -128,6 +128,8 @@ Batch 59 money and mail toys: `dollar`, `yen`, `euro`, `pound`, `creditcard`, `r
 
 Batch 60 lock, tool, and home toys: `lockkey`, `oldkey`, `pickaxe`, `bow`, `nutbolt`, `chains`, `petri`, `pill`, `placard`, `idcard`.
 
+Batch 61 play and desk toys: `closedumbrella`, `watch`, `waterpistol`, `chesspawn`, `mousecomp`, `studiomic`, `timerclock`, `mahjong`, `notepad`, `namebadge`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

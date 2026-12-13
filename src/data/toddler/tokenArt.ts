@@ -598,6 +598,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   pill: { src: "/art/tokens/pill.webp", alt: "Pill" },
   placard: { src: "/art/tokens/placard.webp", alt: "Placard" },
   idcard: { src: "/art/tokens/idcard.webp", alt: "ID card" },
+  closedumbrella: { src: "/art/tokens/closedumbrella.webp", alt: "Closed umbrella" },
+  watch: { src: "/art/tokens/watch.webp", alt: "Watch" },
+  waterpistol: { src: "/art/tokens/waterpistol.webp", alt: "Water pistol" },
+  chesspawn: { src: "/art/tokens/chesspawn.webp", alt: "Chess pawn" },
+  mousecomp: { src: "/art/tokens/mousecomp.webp", alt: "Computer mouse" },
+  studiomic: { src: "/art/tokens/studiomic.webp", alt: "Studio microphone" },
+  timerclock: { src: "/art/tokens/timerclock.webp", alt: "Timer clock" },
+  mahjong: { src: "/art/tokens/mahjong.webp", alt: "Mahjong tile" },
+  notepad: { src: "/art/tokens/notepad.webp", alt: "Notepad" },
+  namebadge: { src: "/art/tokens/namebadge.webp", alt: "Name badge" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1144,6 +1154,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "💊": "pill",
   "🪧": "placard",
   "🪪": "idcard",
+  "🌂": "closedumbrella",
+  "⌚": "watch",
+  "🔫": "waterpistol",
+  "♟️": "chesspawn",
+  "🖱️": "mousecomp",
+  "🎙️": "studiomic",
+  "⏲️": "timerclock",
+  "🀄": "mahjong",
+  "🗒️": "notepad",
+  "📛": "namebadge",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
