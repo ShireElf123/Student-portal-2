@@ -588,6 +588,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   envelopearrow: { src: "/art/tokens/envelopearrow.webp", alt: "Envelope with arrow" },
   email: { src: "/art/tokens/email.webp", alt: "E-mail" },
   unlocked: { src: "/art/tokens/unlocked.webp", alt: "Unlocked" },
+  lockkey: { src: "/art/tokens/lockkey.webp", alt: "Locked with key" },
+  oldkey: { src: "/art/tokens/oldkey.webp", alt: "Old key" },
+  pickaxe: { src: "/art/tokens/pickaxe.webp", alt: "Pickaxe" },
+  bow: { src: "/art/tokens/bow.webp", alt: "Bow and arrow" },
+  nutbolt: { src: "/art/tokens/nutbolt.webp", alt: "Nut and bolt" },
+  chains: { src: "/art/tokens/chains.webp", alt: "Chains" },
+  petri: { src: "/art/tokens/petri.webp", alt: "Petri dish" },
+  pill: { src: "/art/tokens/pill.webp", alt: "Pill" },
+  placard: { src: "/art/tokens/placard.webp", alt: "Placard" },
+  idcard: { src: "/art/tokens/idcard.webp", alt: "ID card" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1125,6 +1135,15 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "📩": "envelopearrow",
   "📧": "email",
   "🔓": "unlocked",
+  "🔐": "lockkey",
+  "🗝️": "oldkey",
+  "⛏️": "pickaxe",
+  "🏹": "bow",
+  "⛓️": "chains",
+  "🧫": "petri",
+  "💊": "pill",
+  "🪧": "placard",
+  "🪪": "idcard",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
