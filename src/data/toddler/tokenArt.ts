@@ -608,6 +608,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   mahjong: { src: "/art/tokens/mahjong.webp", alt: "Mahjong tile" },
   notepad: { src: "/art/tokens/notepad.webp", alt: "Notepad" },
   namebadge: { src: "/art/tokens/namebadge.webp", alt: "Name badge" },
+  linkedclips: { src: "/art/tokens/linkedclips.webp", alt: "Linked paperclips" },
+  tearoff: { src: "/art/tokens/tearoff.webp", alt: "Tear-off calendar" },
+  spiralcal: { src: "/art/tokens/spiralcal.webp", alt: "Spiral calendar" },
+  ballot: { src: "/art/tokens/ballot.webp", alt: "Ballot box" },
+  controlknobs: { src: "/art/tokens/controlknobs.webp", alt: "Control knobs" },
+  lowbattery: { src: "/art/tokens/lowbattery.webp", alt: "Low battery" },
+  flowercards: { src: "/art/tokens/flowercards.webp", alt: "Flower cards" },
+  notes: { src: "/art/tokens/notes.webp", alt: "Musical notes" },
+  hourglassdone: { src: "/art/tokens/hourglassdone.webp", alt: "Hourglass done" },
+  whitecane: { src: "/art/tokens/whitecane.webp", alt: "White cane" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1164,6 +1174,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🀄": "mahjong",
   "🗒️": "notepad",
   "📛": "namebadge",
+  "🖇️": "linkedclips",
+  "📆": "tearoff",
+  "🗓️": "spiralcal",
+  "🗳️": "ballot",
+  "🎛️": "controlknobs",
+  "🪫": "lowbattery",
+  "🎴": "flowercards",
+  "🎶": "notes",
+  "⌛": "hourglassdone",
+  "🦯": "whitecane",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

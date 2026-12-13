@@ -130,6 +130,8 @@ Batch 60 lock, tool, and home toys: `lockkey`, `oldkey`, `pickaxe`, `bow`, `nutb
 
 Batch 61 play and desk toys: `closedumbrella`, `watch`, `waterpistol`, `chesspawn`, `mousecomp`, `studiomic`, `timerclock`, `mahjong`, `notepad`, `namebadge`.
 
+Batch 62 desk and play toys: `linkedclips`, `tearoff`, `spiralcal`, `ballot`, `controlknobs`, `lowbattery`, `flowercards`, `notes`, `hourglassdone`, `whitecane`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

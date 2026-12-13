@@ -42,6 +42,7 @@ describe("illustrated token art", () => {
       "ball",
       "ballet",
       "balloon",
+      "ballot",
       "banana",
       "bandage",
       "banjo",
@@ -146,6 +147,7 @@ describe("illustrated token art", () => {
       "computer",
       "confetti",
       "construction",
+      "controlknobs",
       "cookie",
       "corn",
       "couch",
@@ -217,6 +219,7 @@ describe("illustrated token art", () => {
       "flipflop",
       "floppy",
       "flower",
+      "flowercards",
       "flute",
       "folder",
       "football",
@@ -270,6 +273,7 @@ describe("illustrated token art", () => {
       "hotdog",
       "hotel",
       "hourglass",
+      "hourglassdone",
       "house",
       "hut",
       "i",
@@ -308,6 +312,7 @@ describe("illustrated token art", () => {
       "lights",
       "lily",
       "link",
+      "linkedclips",
       "lion",
       "lipstick",
       "loaf",
@@ -318,6 +323,7 @@ describe("illustrated token art", () => {
       "longdrum",
       "lotion",
       "loudspeaker",
+      "lowbattery",
       "luggage",
       "m",
       "magnet",
@@ -369,6 +375,7 @@ describe("illustrated token art", () => {
       "note",
       "notebook",
       "notepad",
+      "notes",
       "nut",
       "nutbolt",
       "o",
@@ -518,6 +525,7 @@ describe("illustrated token art", () => {
       "speaker",
       "speedboat",
       "spider",
+      "spiralcal",
       "sponge",
       "spoon",
       "square",
@@ -545,6 +553,7 @@ describe("illustrated token art", () => {
       "taxi",
       "tea",
       "teapot",
+      "tearoff",
       "teddy",
       "telephone",
       "telescope",
@@ -604,6 +613,7 @@ describe("illustrated token art", () => {
       "whale",
       "wheel",
       "white",
+      "whitecane",
       "wind",
       "window",
       "worm",
@@ -1186,7 +1196,7 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("📩")).toBe("envelopearrow");
     expect(tokenIdForEmoji("📧")).toBe("email");
     expect(tokenIdForEmoji("🔓")).toBe("unlocked");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(552);
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(562);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
