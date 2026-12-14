@@ -638,6 +638,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   hammerwrench: { src: "/art/tokens/hammerwrench.webp", alt: "Hammer and wrench" },
   dna: { src: "/art/tokens/dna.webp", alt: "DNA" },
   xray: { src: "/art/tokens/xray.webp", alt: "X-ray" },
+  departure: { src: "/art/tokens/departure.webp", alt: "Departure" },
+  arrival: { src: "/art/tokens/arrival.webp", alt: "Arrival" },
+  phonearrow: { src: "/art/tokens/phonearrow.webp", alt: "Phone with arrow" },
+  lockpen: { src: "/art/tokens/lockpen.webp", alt: "Lock with pen" },
+  wheelchair: { src: "/art/tokens/wheelchair.webp", alt: "Wheelchair" },
+  motorchair: { src: "/art/tokens/motorchair.webp", alt: "Motorized wheelchair" },
+  passengership: { src: "/art/tokens/passengership.webp", alt: "Passenger ship" },
+  cablecar: { src: "/art/tokens/cablecar.webp", alt: "Cable car" },
+  aerialtram: { src: "/art/tokens/aerialtram.webp", alt: "Aerial tram" },
+  bridge: { src: "/art/tokens/bridge.webp", alt: "Bridge" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1224,6 +1234,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🛠️": "hammerwrench",
   "🧬": "dna",
   "🩻": "xray",
+  "🛫": "departure",
+  "🛬": "arrival",
+  "📲": "phonearrow",
+  "🔏": "lockpen",
+  "🦽": "wheelchair",
+  "🦼": "motorchair",
+  "🛳️": "passengership",
+  "🚠": "cablecar",
+  "🚡": "aerialtram",
+  "🌉": "bridge",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

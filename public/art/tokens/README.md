@@ -136,6 +136,8 @@ Batch 63 ride, book, and medal toys: `goldcoin`, `razor`, `openbook`, `notebookd
 
 Batch 64 book, ride, and lab toys: `redbook`, `bluebook`, `orangebook`, `articulated`, `smallplane`, `oildrum`, `hlight`, `hammerwrench`, `dna`, `xray`.
 
+Batch 65 travel and town toys: `departure`, `arrival`, `phonearrow`, `lockpen`, `wheelchair`, `motorchair`, `passengership`, `cablecar`, `aerialtram`, `bridge`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
