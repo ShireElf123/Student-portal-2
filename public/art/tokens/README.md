@@ -138,6 +138,8 @@ Batch 64 book, ride, and lab toys: `redbook`, `bluebook`, `orangebook`, `articul
 
 Batch 65 travel and town toys: `departure`, `arrival`, `phonearrow`, `lockpen`, `wheelchair`, `motorchair`, `passengership`, `cablecar`, `aerialtram`, `bridge`.
 
+Batch 66 travel and town toys: `hindutemple`, `liberty`, `shrine`, `europost`, `museum`, `townhouses`, `island`, `beach`, `jpcastle`, `railcar`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

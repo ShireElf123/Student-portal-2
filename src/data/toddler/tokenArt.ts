@@ -648,6 +648,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   cablecar: { src: "/art/tokens/cablecar.webp", alt: "Cable car" },
   aerialtram: { src: "/art/tokens/aerialtram.webp", alt: "Aerial tram" },
   bridge: { src: "/art/tokens/bridge.webp", alt: "Bridge" },
+  hindutemple: { src: "/art/tokens/hindutemple.webp", alt: "Hindu temple" },
+  liberty: { src: "/art/tokens/liberty.webp", alt: "Statue of Liberty" },
+  shrine: { src: "/art/tokens/shrine.webp", alt: "Shinto shrine" },
+  europost: { src: "/art/tokens/europost.webp", alt: "European post office" },
+  museum: { src: "/art/tokens/museum.webp", alt: "Museum" },
+  townhouses: { src: "/art/tokens/townhouses.webp", alt: "Townhouses" },
+  island: { src: "/art/tokens/island.webp", alt: "Island" },
+  beach: { src: "/art/tokens/beach.webp", alt: "Beach" },
+  jpcastle: { src: "/art/tokens/jpcastle.webp", alt: "Japanese castle" },
+  railcar: { src: "/art/tokens/railcar.webp", alt: "Railway car" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1244,6 +1254,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🚠": "cablecar",
   "🚡": "aerialtram",
   "🌉": "bridge",
+  "🛕": "hindutemple",
+  "🗽": "liberty",
+  "⛩️": "shrine",
+  "🏤": "europost",
+  "🏛️": "museum",
+  "🏘️": "townhouses",
+  "🏝️": "island",
+  "🏖️": "beach",
+  "🏯": "jpcastle",
+  "🚃": "railcar",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
