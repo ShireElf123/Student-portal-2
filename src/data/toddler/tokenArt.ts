@@ -618,6 +618,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   notes: { src: "/art/tokens/notes.webp", alt: "Musical notes" },
   hourglassdone: { src: "/art/tokens/hourglassdone.webp", alt: "Hourglass done" },
   whitecane: { src: "/art/tokens/whitecane.webp", alt: "White cane" },
+  goldcoin: { src: "/art/tokens/goldcoin.webp", alt: "Gold coin" },
+  razor: { src: "/art/tokens/razor.webp", alt: "Razor" },
+  openbook: { src: "/art/tokens/openbook.webp", alt: "Open book" },
+  notebookdeco: { src: "/art/tokens/notebookdeco.webp", alt: "Decorative notebook" },
+  wood: { src: "/art/tokens/wood.webp", alt: "Wood" },
+  rock: { src: "/art/tokens/rock.webp", alt: "Rock" },
+  suv: { src: "/art/tokens/suv.webp", alt: "SUV" },
+  rickshaw: { src: "/art/tokens/rickshaw.webp", alt: "Rickshaw" },
+  silvermedal: { src: "/art/tokens/silvermedal.webp", alt: "Silver medal" },
+  bronzemedal: { src: "/art/tokens/bronzemedal.webp", alt: "Bronze medal" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1184,6 +1194,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🎶": "notes",
   "⌛": "hourglassdone",
   "🦯": "whitecane",
+  "🪙": "goldcoin",
+  "🪒": "razor",
+  "📖": "openbook",
+  "📔": "notebookdeco",
+  "🪵": "wood",
+  "🪨": "rock",
+  "🚙": "suv",
+  "🛺": "rickshaw",
+  "🥈": "silvermedal",
+  "🥉": "bronzemedal",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
