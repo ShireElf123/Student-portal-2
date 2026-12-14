@@ -30,6 +30,7 @@ describe("illustrated token art", () => {
       "ant",
       "antenna",
       "apple",
+      "articulated",
       "avocado",
       "axe",
       "ay",
@@ -69,6 +70,7 @@ describe("illustrated token art", () => {
       "birthday",
       "blouse",
       "blue",
+      "bluebook",
       "boat",
       "bolt",
       "book",
@@ -175,6 +177,7 @@ describe("illustrated token art", () => {
       "discoball",
       "dividers",
       "diyalamp",
+      "dna",
       "dog",
       "dollar",
       "dolphin",
@@ -255,6 +258,7 @@ describe("illustrated token art", () => {
       "h",
       "hairpick",
       "hammer",
+      "hammerwrench",
       "hamsa",
       "harp",
       "hat",
@@ -267,6 +271,7 @@ describe("illustrated token art", () => {
       "highheel",
       "hikingboot",
       "hippo",
+      "hlight",
       "hockey",
       "hook",
       "horn",
@@ -384,12 +389,14 @@ describe("illustrated token art", () => {
       "o",
       "octopus",
       "office",
+      "oildrum",
       "oldkey",
       "one",
       "openbook",
       "openfolder",
       "optical",
       "orange",
+      "orangebook",
       "outbox",
       "oven",
       "owl",
@@ -457,6 +464,7 @@ describe("illustrated token art", () => {
       "razor",
       "receipt",
       "red",
+      "redbook",
       "reed",
       "rex",
       "rhino",
@@ -518,6 +526,7 @@ describe("illustrated token art", () => {
       "slide",
       "sloth",
       "slug",
+      "smallplane",
       "smile",
       "snail",
       "snake",
@@ -629,6 +638,7 @@ describe("illustrated token art", () => {
       "worm",
       "wrench",
       "x",
+      "xray",
       "y",
       "yarn",
       "yellow",
@@ -1206,7 +1216,7 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("📩")).toBe("envelopearrow");
     expect(tokenIdForEmoji("📧")).toBe("email");
     expect(tokenIdForEmoji("🔓")).toBe("unlocked");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(572);
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(582);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

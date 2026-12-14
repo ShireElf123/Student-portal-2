@@ -628,6 +628,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   rickshaw: { src: "/art/tokens/rickshaw.webp", alt: "Rickshaw" },
   silvermedal: { src: "/art/tokens/silvermedal.webp", alt: "Silver medal" },
   bronzemedal: { src: "/art/tokens/bronzemedal.webp", alt: "Bronze medal" },
+  redbook: { src: "/art/tokens/redbook.webp", alt: "Red book" },
+  bluebook: { src: "/art/tokens/bluebook.webp", alt: "Blue book" },
+  orangebook: { src: "/art/tokens/orangebook.webp", alt: "Orange book" },
+  articulated: { src: "/art/tokens/articulated.webp", alt: "Articulated lorry" },
+  smallplane: { src: "/art/tokens/smallplane.webp", alt: "Small plane" },
+  oildrum: { src: "/art/tokens/oildrum.webp", alt: "Oil drum" },
+  hlight: { src: "/art/tokens/hlight.webp", alt: "Horizontal traffic light" },
+  hammerwrench: { src: "/art/tokens/hammerwrench.webp", alt: "Hammer and wrench" },
+  dna: { src: "/art/tokens/dna.webp", alt: "DNA" },
+  xray: { src: "/art/tokens/xray.webp", alt: "X-ray" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1204,6 +1214,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🛺": "rickshaw",
   "🥈": "silvermedal",
   "🥉": "bronzemedal",
+  "📕": "redbook",
+  "📘": "bluebook",
+  "📙": "orangebook",
+  "🚛": "articulated",
+  "🛩️": "smallplane",
+  "🛢️": "oildrum",
+  "🚥": "hlight",
+  "🛠️": "hammerwrench",
+  "🧬": "dna",
+  "🩻": "xray",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

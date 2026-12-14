@@ -134,6 +134,8 @@ Batch 62 desk and play toys: `linkedclips`, `tearoff`, `spiralcal`, `ballot`, `c
 
 Batch 63 ride, book, and medal toys: `goldcoin`, `razor`, `openbook`, `notebookdeco`, `wood`, `rock`, `suv`, `rickshaw`, `silvermedal`, `bronzemedal`.
 
+Batch 64 book, ride, and lab toys: `redbook`, `bluebook`, `orangebook`, `articulated`, `smallplane`, `oildrum`, `hlight`, `hammerwrench`, `dna`, `xray`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
