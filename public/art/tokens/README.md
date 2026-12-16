@@ -140,6 +140,8 @@ Batch 65 travel and town toys: `departure`, `arrival`, `phonearrow`, `lockpen`, 
 
 Batch 66 travel and town toys: `hindutemple`, `liberty`, `shrine`, `europost`, `museum`, `townhouses`, `island`, `beach`, `jpcastle`, `railcar`.
 
+Batch 67 town and snack toys: `mosque`, `synagogue`, `kaaba`, `wedding`, `jppost`, `cucumber`, `dumpling`, `garlic`, `onion`, `chocolate`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

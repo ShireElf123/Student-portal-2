@@ -136,6 +136,7 @@ describe("illustrated token art", () => {
       "chick",
       "chicken",
       "chime",
+      "chocolate",
       "christmas",
       "church",
       "circle",
@@ -171,6 +172,7 @@ describe("illustrated token art", () => {
       "crown",
       "crystal",
       "cube",
+      "cucumber",
       "cup",
       "cupcake",
       "curling",
@@ -196,6 +198,7 @@ describe("illustrated token art", () => {
       "drop",
       "drum",
       "duck",
+      "dumpling",
       "dvd",
       "e",
       "egg",
@@ -246,6 +249,7 @@ describe("illustrated token art", () => {
       "fuelpump",
       "g",
       "gamepad",
+      "garlic",
       "gear",
       "gem",
       "gift",
@@ -303,7 +307,9 @@ describe("illustrated token art", () => {
       "jam",
       "joystick",
       "jpcastle",
+      "jppost",
       "k",
+      "kaaba",
       "kangaroo",
       "key",
       "keyboard",
@@ -371,6 +377,7 @@ describe("illustrated token art", () => {
       "monorail",
       "moon",
       "mop",
+      "mosque",
       "moth",
       "motorchair",
       "motorcycle",
@@ -406,6 +413,7 @@ describe("illustrated token art", () => {
       "oildrum",
       "oldkey",
       "one",
+      "onion",
       "openbook",
       "openfolder",
       "optical",
@@ -581,6 +589,7 @@ describe("illustrated token art", () => {
       "sunflower",
       "sunhat",
       "suv",
+      "synagogue",
       "t",
       "taco",
       "tag",
@@ -647,6 +656,7 @@ describe("illustrated token art", () => {
       "waterpistol",
       "wave",
       "web",
+      "wedding",
       "whale",
       "wheel",
       "wheelchair",
@@ -1236,7 +1246,7 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("📩")).toBe("envelopearrow");
     expect(tokenIdForEmoji("📧")).toBe("email");
     expect(tokenIdForEmoji("🔓")).toBe("unlocked");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(602);
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(612);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
