@@ -718,6 +718,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   groundumb: { src: "/art/tokens/groundumb.webp", alt: "Beach umbrella" },
   squid: { src: "/art/tokens/squid.webp", alt: "Squid" },
   rainumb: { src: "/art/tokens/rainumb.webp", alt: "Umbrella with rain" },
+  cutmeat: { src: "/art/tokens/cutmeat.webp", alt: "Cut of meat" },
+  meatbone: { src: "/art/tokens/meatbone.webp", alt: "Meat on a bone" },
+  takeout: { src: "/art/tokens/takeout.webp", alt: "Takeout box" },
+  juice: { src: "/art/tokens/juice.webp", alt: "Juice box" },
+  cellphone: { src: "/art/tokens/cellphone.webp", alt: "Cell phone" },
+  photocam: { src: "/art/tokens/photocam.webp", alt: "Camera" },
+  armchair: { src: "/art/tokens/armchair.webp", alt: "Armchair" },
+  barsoap: { src: "/art/tokens/barsoap.webp", alt: "Bar of soap" },
+  puptent: { src: "/art/tokens/puptent.webp", alt: "Tent" },
+  lightrail: { src: "/art/tokens/lightrail.webp", alt: "Light rail" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1384,6 +1394,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "⛱️": "groundumb",
   "🦑": "squid",
   "☔": "rainumb",
+  "🥩": "cutmeat",
+  "🍖": "meatbone",
+  "🥡": "takeout",
+  "🧃": "juice",
+  "📱": "cellphone",
+  "📷": "photocam",
+  "🪑": "armchair",
+  "🧼": "barsoap",
+  "⛺": "puptent",
+  "🚈": "lightrail",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

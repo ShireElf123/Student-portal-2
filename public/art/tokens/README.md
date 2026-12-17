@@ -152,6 +152,8 @@ Batch 71 snack, nature, and play toys: `mate`, `redpacket`, `planet`, `feather`,
 
 Batch 72 snack, nature, and play toys: `shavedice`, `oden`, `hotpepper`, `oyster`, `coral`, `nesteggs`, `crutch`, `groundumb`, `squid`, `rainumb`.
 
+Batch 73 snack, home, and ride toys: `cutmeat`, `meatbone`, `takeout`, `juice`, `cellphone`, `photocam`, `armchair`, `barsoap`, `puptent`, `lightrail`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
