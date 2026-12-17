@@ -708,6 +708,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   fishcake: { src: "/art/tokens/fishcake.webp", alt: "Fish cake" },
   lobster: { src: "/art/tokens/lobster.webp", alt: "Lobster" },
   drumstick: { src: "/art/tokens/drumstick.webp", alt: "Drumstick" },
+  shavedice: { src: "/art/tokens/shavedice.webp", alt: "Shaved ice" },
+  oden: { src: "/art/tokens/oden.webp", alt: "Oden" },
+  hotpepper: { src: "/art/tokens/hotpepper.webp", alt: "Hot pepper" },
+  oyster: { src: "/art/tokens/oyster.webp", alt: "Oyster" },
+  coral: { src: "/art/tokens/coral.webp", alt: "Coral" },
+  nesteggs: { src: "/art/tokens/nesteggs.webp", alt: "Nest with eggs" },
+  crutch: { src: "/art/tokens/crutch.webp", alt: "Crutch" },
+  groundumb: { src: "/art/tokens/groundumb.webp", alt: "Beach umbrella" },
+  squid: { src: "/art/tokens/squid.webp", alt: "Squid" },
+  rainumb: { src: "/art/tokens/rainumb.webp", alt: "Umbrella with rain" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1364,6 +1374,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🍥": "fishcake",
   "🦞": "lobster",
   "🍗": "drumstick",
+  "🍧": "shavedice",
+  "🍢": "oden",
+  "🌶️": "hotpepper",
+  "🦪": "oyster",
+  "🪸": "coral",
+  "🪺": "nesteggs",
+  "🩼": "crutch",
+  "⛱️": "groundumb",
+  "🦑": "squid",
+  "☔": "rainumb",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

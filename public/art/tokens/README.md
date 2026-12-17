@@ -150,6 +150,8 @@ Batch 70 snack, flower, and play toys: `curry`, `spaghetti`, `sweetpotato`, `cus
 
 Batch 71 snack, nature, and play toys: `mate`, `redpacket`, `planet`, `feather`, `lotus`, `bento`, `shrimp`, `fishcake`, `lobster`, `drumstick`.
 
+Batch 72 snack, nature, and play toys: `shavedice`, `oden`, `hotpepper`, `oyster`, `coral`, `nesteggs`, `crutch`, `groundumb`, `squid`, `rainumb`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
