@@ -27,6 +27,7 @@ describe("illustrated token art", () => {
       "aerialtram",
       "alarm",
       "ambulance",
+      "amphora",
       "anchor",
       "ant",
       "antenna",
@@ -128,6 +129,7 @@ describe("illustrated token art", () => {
       "cardbox",
       "cardindex",
       "carousel",
+      "carp",
       "carrot",
       "castle",
       "cat",
@@ -153,6 +155,7 @@ describe("illustrated token art", () => {
       "clock",
       "closedumbrella",
       "cloud",
+      "clover",
       "clutch",
       "coaster",
       "coat",
@@ -182,6 +185,8 @@ describe("illustrated token art", () => {
       "cup",
       "cupcake",
       "curling",
+      "curry",
+      "custard",
       "d",
       "deer",
       "departure",
@@ -263,6 +268,7 @@ describe("illustrated token art", () => {
       "garlic",
       "gear",
       "gem",
+      "gi",
       "gift",
       "giraffe",
       "gloves",
@@ -289,6 +295,7 @@ describe("illustrated token art", () => {
       "heli",
       "helmet",
       "hen",
+      "hibiscus",
       "hide",
       "highheel",
       "hikingboot",
@@ -582,6 +589,7 @@ describe("illustrated token art", () => {
       "socks",
       "softball",
       "sowbug",
+      "spaghetti",
       "sparkler",
       "speaker",
       "speedboat",
@@ -608,6 +616,8 @@ describe("illustrated token art", () => {
       "sunhat",
       "sushi",
       "suv",
+      "sweetpotato",
+      "swimsuit",
       "synagogue",
       "t",
       "taco",
@@ -1266,7 +1276,7 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("📩")).toBe("envelopearrow");
     expect(tokenIdForEmoji("📧")).toBe("email");
     expect(tokenIdForEmoji("🔓")).toBe("unlocked");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(632);
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(642);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

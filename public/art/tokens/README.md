@@ -146,6 +146,8 @@ Batch 68 snack toys: `bacon`, `pita`, `fortune`, `chopsticks`, `mooncake`, `salt
 
 Batch 69 snack toys: `olive`, `pepper`, `flatbread`, `tamale`, `fondue`, `beans`, `jar`, `eggplant`, `riceball`, `sushi`.
 
+Batch 70 snack, flower, and play toys: `curry`, `spaghetti`, `sweetpotato`, `custard`, `hibiscus`, `clover`, `gi`, `swimsuit`, `amphora`, `carp`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
