@@ -668,6 +668,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   garlic: { src: "/art/tokens/garlic.webp", alt: "Garlic" },
   onion: { src: "/art/tokens/onion.webp", alt: "Onion" },
   chocolate: { src: "/art/tokens/chocolate.webp", alt: "Chocolate" },
+  bacon: { src: "/art/tokens/bacon.webp", alt: "Bacon" },
+  pita: { src: "/art/tokens/pita.webp", alt: "Pita" },
+  fortune: { src: "/art/tokens/fortune.webp", alt: "Fortune cookie" },
+  chopsticks: { src: "/art/tokens/chopsticks.webp", alt: "Chopsticks" },
+  mooncake: { src: "/art/tokens/mooncake.webp", alt: "Mooncake" },
+  salt: { src: "/art/tokens/salt.webp", alt: "Salt shaker" },
+  falafel: { src: "/art/tokens/falafel.webp", alt: "Falafel" },
+  butter: { src: "/art/tokens/butter.webp", alt: "Butter" },
+  boba: { src: "/art/tokens/boba.webp", alt: "Bubble tea" },
+  blueberries: { src: "/art/tokens/blueberries.webp", alt: "Blueberries" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1284,6 +1294,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🧄": "garlic",
   "🧅": "onion",
   "🍫": "chocolate",
+  "🥓": "bacon",
+  "🥙": "pita",
+  "🥠": "fortune",
+  "🥢": "chopsticks",
+  "🥮": "mooncake",
+  "🧂": "salt",
+  "🧆": "falafel",
+  "🧈": "butter",
+  "🧋": "boba",
+  "🫐": "blueberries",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {

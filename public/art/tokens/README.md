@@ -142,6 +142,8 @@ Batch 66 travel and town toys: `hindutemple`, `liberty`, `shrine`, `europost`, `
 
 Batch 67 town and snack toys: `mosque`, `synagogue`, `kaaba`, `wedding`, `jppost`, `cucumber`, `dumpling`, `garlic`, `onion`, `chocolate`.
 
+Batch 68 snack toys: `bacon`, `pita`, `fortune`, `chopsticks`, `mooncake`, `salt`, `falafel`, `butter`, `boba`, `blueberries`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
