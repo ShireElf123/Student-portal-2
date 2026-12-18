@@ -74,6 +74,7 @@ describe("illustrated token art", () => {
       "bento",
       "berry",
       "bike",
+      "bikini",
       "billedcap",
       "bird",
       "birthday",
@@ -84,6 +85,7 @@ describe("illustrated token art", () => {
       "boat",
       "boba",
       "bolt",
+      "bone",
       "book",
       "bookmark",
       "bookmarktabs",
@@ -206,6 +208,7 @@ describe("illustrated token art", () => {
       "dna",
       "dog",
       "dollar",
+      "dolls",
       "dolphin",
       "donut",
       "door",
@@ -244,6 +247,7 @@ describe("illustrated token art", () => {
       "filmframes",
       "fireextinguisher",
       "firetruck",
+      "fireworks",
       "fish",
       "fishcake",
       "fishingpole",
@@ -286,6 +290,7 @@ describe("illustrated token art", () => {
       "goggles",
       "goldcoin",
       "goldmedal",
+      "golf",
       "gorilla",
       "grape",
       "grapes",
@@ -390,6 +395,7 @@ describe("illustrated token art", () => {
       "magnifier",
       "mahjong",
       "mailbox",
+      "mailboxopen",
       "mango",
       "mantel",
       "map",
@@ -479,6 +485,7 @@ describe("illustrated token art", () => {
       "parachute",
       "parrot",
       "party",
+      "passenger",
       "passengership",
       "peach",
       "pear",
@@ -586,6 +593,7 @@ describe("illustrated token art", () => {
       "sheep",
       "shell",
       "shield",
+      "shinkansen",
       "ship",
       "shirt",
       "shop",
@@ -653,6 +661,7 @@ describe("illustrated token art", () => {
       "tag",
       "takeout",
       "tamale",
+      "tanabata",
       "tap",
       "target",
       "taxi",
@@ -683,6 +692,7 @@ describe("illustrated token art", () => {
       "tractor",
       "train",
       "tram",
+      "tramcar",
       "treasurechest",
       "triangle",
       "trolleybus",
@@ -1316,7 +1326,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🧼")).toBe("barsoap");
     expect(tokenIdForEmoji("⛺")).toBe("puptent");
     expect(tokenIdForEmoji("🚈")).toBe("lightrail");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(672);
+    expect(tokenIdForEmoji("🎆")).toBe("fireworks");
+    expect(tokenIdForEmoji("👙")).toBe("bikini");
+    expect(tokenIdForEmoji("🦴")).toBe("bone");
+    expect(tokenIdForEmoji("🎎")).toBe("dolls");
+    expect(tokenIdForEmoji("🎋")).toBe("tanabata");
+    expect(tokenIdForEmoji("⛳")).toBe("golf");
+    expect(tokenIdForEmoji("🚄")).toBe("shinkansen");
+    expect(tokenIdForEmoji("🚆")).toBe("passenger");
+    expect(tokenIdForEmoji("📬")).toBe("mailboxopen");
+    expect(tokenIdForEmoji("🚋")).toBe("tramcar");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(682);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");
