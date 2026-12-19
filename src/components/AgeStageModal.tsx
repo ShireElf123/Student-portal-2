@@ -15,6 +15,7 @@ import {
 import { LearningStage, UserRole } from "../types";
 import { soundEffects } from "../utils/soundEffects";
 import { speakText } from "../utils/speechUtils";
+import { TODDLER_EXPERIENCE_LOCKED } from "../utils/toddlerExperienceGuard";
 
 interface AgeStageModalProps {
   isOpen: boolean;
@@ -110,6 +111,11 @@ export function AgeStageModal({
   if (!isOpen) return null;
 
   const handleStagePick = (stage: StageDetail) => {
+    if (TODDLER_EXPERIENCE_LOCKED && stage.id !== "toddler") {
+      onSelectStage("toddler");
+      onClose();
+      return;
+    }
     if (stage.id === "toddler") {
       soundEffects.playStarSparkle();
       speakText("Welcome to Toddler Wonderland! Let's read and play!", { pitch: 1.25 });
@@ -128,6 +134,8 @@ export function AgeStageModal({
 
     onClose();
   };
+
+  const visibleStages = TODDLER_EXPERIENCE_LOCKED ? STAGES.filter((stage) => stage.id === "toddler") : STAGES;
 
   return (
     <AnimatePresence>
@@ -170,7 +178,7 @@ export function AgeStageModal({
 
             {/* 3 Interactive Pathway Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {STAGES.map((stage) => {
+              {visibleStages.map((stage) => {
                 const isSelected = currentStage === stage.id;
 
                 return (

@@ -79,6 +79,14 @@ import type { DailyRouteItem } from "./utils/dailyLearningRoute";
 import type { GameBlueprint } from "./contentEngine/types";
 import { buildContentGenerationRequest } from "./contentEngine/learnerContext";
 import { canConsumeAI, recordAIConsumption } from "./services/aiUsageService";
+import {
+  TODDLER_EXPERIENCE_LOCKED,
+  coerceLearningStage,
+  coerceNavigationTab,
+  persistToddlerExperience,
+  readBootLearningStage,
+  readBootNavigationTab,
+} from "./utils/toddlerExperienceGuard";
 
 // Storage keys
 const NOTEBOOKS_KEY = "my_student_portal_notebooks_v3";
@@ -147,38 +155,23 @@ function loadScopedRole(accountId: string = getActiveAccountId()): UserRole {
 }
 
 export default function App() {
-  const [learningStage, setLearningStage] = useState<LearningStage>(() => {
-    try {
-      const saved = localStorage.getItem("my_student_portal_learning_stage");
-      if (saved && ["toddler", "primary", "educator"].includes(saved)) {
-        return saved as LearningStage;
-      }
-    } catch {
-      // ignore
-    }
-    return "primary";
-  });
+  const [learningStage, setLearningStageState] = useState<LearningStage>(() => readBootLearningStage());
+  const setLearningStage = (stage: LearningStage) => {
+    setLearningStageState(coerceLearningStage(stage));
+  };
 
-  const [activeTab, setActiveTab] = useState<NavigationTab>(() => {
-    try {
-      const stage = localStorage.getItem("my_student_portal_learning_stage");
-      if (stage === "toddler") return "toddler";
-      if (stage === "educator") return "parent";
-      if (stage === "primary") return "homework";
-    } catch {
-      // ignore
-    }
-    return "homework";
-  });
+  const [activeTab, setActiveTabState] = useState<NavigationTab>(() => readBootNavigationTab());
+  const setActiveTab = (tab: NavigationTab) => {
+    setActiveTabState(coerceNavigationTab(tab));
+  };
 
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [cloudModule, setCloudModule] = useState<typeof import("./firebase") | null>(null);
   const [firestoreSdk, setFirestoreSdk] = useState<typeof FirestoreSdk | null>(null);
 
-  // Primary Homework Desk is the default landing experience.
-  // The workspace switcher is opened on-demand via the sidebar switcher or profile action,
-  // so strangers and signed-in users land directly on their desk.
+  // Toddler Wonderland is the only child-facing product on this branch.
+  // Primary / Educator stay in the tree but cannot boot from gate, URL, or saved stage.
   const [isStartupGatewayOpen, setIsStartupGatewayOpen] = useState<boolean>(false);
   const [isParentalGateOpen, setIsParentalGateOpen] = useState<boolean>(false);
   const [pendingStageSwitch, setPendingStageSwitch] = useState<LearningStage | null>(null);
@@ -191,26 +184,16 @@ export default function App() {
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState<boolean>(false);
 
   const handleSelectLearningStage = (stage: LearningStage) => {
-    setLearningStage(stage);
+    const next = coerceLearningStage(stage);
+    setLearningStage(next);
+    persistToddlerExperience();
     try {
-      localStorage.setItem("my_student_portal_learning_stage", stage);
       localStorage.setItem("my_student_portal_gateway_completed", "true");
     } catch {
       // ignore
     }
-    if (stage === "toddler") {
-      soundEffects.playStarSparkle();
-      setActiveTab("toddler");
-    } else if (stage === "primary") {
-      soundEffects.playSuccessChime();
-      setActiveTab("homework");
-    } else if (stage === "educator") {
-      soundEffects.playPop();
-      if (userRole === "student") {
-        setUserRole("parent");
-      }
-      setActiveTab("parent");
-    }
+    soundEffects.playStarSparkle();
+    setActiveTab("toddler");
     setIsStartupGatewayOpen(false);
   };
 
@@ -220,12 +203,12 @@ export default function App() {
   };
 
   const handleParentalGateSuccess = () => {
-    if (pendingStageSwitch) {
-      handleSelectLearningStage(pendingStageSwitch);
-      setPendingStageSwitch(null);
-    } else {
-      setIsStartupGatewayOpen(true);
-    }
+    setPendingStageSwitch(null);
+    persistToddlerExperience();
+    setLearningStage("toddler");
+    setActiveTab("toddler");
+    setIsStartupGatewayOpen(false);
+    setIsVoiceModalOpen(true);
   };
 
   const handleSelectRole = (newRole: UserRole) => {
@@ -633,6 +616,9 @@ export default function App() {
     generatedBlueprint?: GameBlueprint,
     generatedBlueprintLearnerId?: string
   ) => {
+    if (TODDLER_EXPERIENCE_LOCKED && request.targetTab !== "toddler") {
+      return;
+    }
     const activity = resolveActivityDefinition(request.activityId);
     if (activity.experienceId !== request.experienceId || activity.launch.route !== request.targetTab ||
       activity.launch.targetId !== request.targetId || !activity.skillIds.includes(request.skillId)) {
@@ -1036,7 +1022,7 @@ export default function App() {
   const isToddlerActive = learningStage === "toddler" || activeTab === "toddler";
 
   return (
-    <div className="h-screen w-screen bg-[#050507] text-white flex flex-col md:flex-row overflow-hidden font-sans selection:bg-indigo-500/30">
+    <div className={`${isToddlerActive ? "h-dvh max-h-dvh" : "h-screen"} w-screen bg-[#050507] text-white flex flex-col md:flex-row overflow-hidden font-sans selection:bg-indigo-500/30`}>
       <a href="#workspace-main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-slate-950">Skip to main content</a>
       {/* Desktop Sidebar Navigation - Hidden in Toddler mode for 100% immersive wonderland */}
       {!isToddlerActive && (
@@ -1061,11 +1047,11 @@ export default function App() {
       {/* Main Workspace Area */}
       <main id="workspace-main" tabIndex={-1} className={`flex-1 flex flex-col min-w-0 min-h-0 ${
         isToddlerActive 
-          ? "bg-[#0c0d14]" 
+          ? "bg-[#0c0d14] overflow-y-auto overflow-x-hidden" 
           : learningStage === "primary"
-          ? "bg-[#f8fafc] text-slate-900"
-          : "bg-[#0b0f19] text-white"
-      } relative overflow-hidden ${isToddlerActive ? "pb-0" : "pb-16 md:pb-0"}`}>
+          ? "bg-[#f8fafc] text-slate-900 overflow-hidden"
+          : "bg-[#0b0f19] text-white overflow-hidden"
+      } relative ${isToddlerActive ? "pb-0" : "pb-16 md:pb-0"}`}>
         {/* Top Control Bar - Only displayed for Primary & Educator stages (Toddler has its own child-proof top bar) */}
         {!isToddlerActive && (
           <div
@@ -1200,12 +1186,6 @@ export default function App() {
               initialSkillId={pendingLearningLaunch?.targetTab === "toddler" ? pendingLearningLaunch.skillId : undefined}
               initialBlueprint={pendingLearningLaunch?.targetTab === "toddler" ? pendingLearningLaunch.generatedBlueprint : undefined}
               initialBlueprintLearnerId={pendingLearningLaunch?.targetTab === "toddler" ? pendingLearningLaunch.generatedBlueprintLearnerId : undefined}
-              onStartAssessment={(asmtId) => {
-                setSelectedAssessmentId(asmtId);
-                setActiveTab("assessment");
-              }}
-              onSwitchToPrimary={() => handleRequestExitToddler("primary")}
-              onSwitchToEducator={() => handleRequestExitToddler("educator")}
               onRequestExit={() => handleRequestExitToddler()}
             />
           </div>

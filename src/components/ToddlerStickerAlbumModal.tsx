@@ -27,7 +27,10 @@ export function ToddlerStickerAlbumModal({
       soundEffects.playStarSparkle();
       speakText(`${sticker.name}! ${sticker.description}`, { pitch: 1.15 });
     } else {
-      speakText(`Locked sticker: ${sticker.name}. Earn ${sticker.requiredStars} stars to unlock this sticker! You have ${starsCount} stars.`, { pitch: 1.1 });
+      speakText(
+        `Locked sticker: ${sticker.name}. Earn ${sticker.requiredStars} stars to unlock this sticker!`,
+        { pitch: 1.1 },
+      );
     }
   };
 
@@ -54,7 +57,7 @@ export function ToddlerStickerAlbumModal({
                   </span>
                 </h2>
                 <p className="text-white/60 text-xs sm:text-sm">
-                  Rank: <span className="font-bold text-amber-300">{currentRank.title}</span> {currentRank.emoji} • Total Stars: <span className="text-yellow-300 font-bold">{starsCount} ⭐</span>
+                  Rank: <span className="font-bold text-amber-300">{currentRank.title}</span> {currentRank.emoji} • Total Stars: <span className="text-yellow-300 font-bold"><span className="count-num">{starsCount}</span> ⭐</span>
                 </p>
               </div>
             </div>
@@ -112,7 +115,7 @@ export function ToddlerStickerAlbumModal({
                         </span>
                       ) : (
                         <span className="text-amber-300 flex items-center gap-0.5 justify-center">
-                          <Star size={10} fill="currentColor" /> {sticker.requiredStars}
+                          <Star size={10} fill="currentColor" /> <span className="count-num">{sticker.requiredStars}</span>
                         </span>
                       )}
                     </div>
