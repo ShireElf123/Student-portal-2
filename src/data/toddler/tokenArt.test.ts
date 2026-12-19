@@ -144,6 +144,7 @@ describe("illustrated token art", () => {
       "cellphone",
       "chains",
       "chair",
+      "checkflag",
       "cheese",
       "cherries",
       "chesspawn",
@@ -185,6 +186,7 @@ describe("illustrated token art", () => {
       "cream",
       "creditcard",
       "cricket",
+      "cricketbat",
       "croissant",
       "crown",
       "crutch",
@@ -310,6 +312,7 @@ describe("illustrated token art", () => {
       "hat",
       "headphones",
       "heart",
+      "heartsuit",
       "heli",
       "helmet",
       "hen",
@@ -397,8 +400,10 @@ describe("illustrated token art", () => {
       "m",
       "magnet",
       "magnifier",
+      "magright",
       "mahjong",
       "mailbox",
+      "mailboxlow",
       "mailboxopen",
       "mango",
       "mantel",
@@ -563,6 +568,7 @@ describe("illustrated token art", () => {
       "ring",
       "rock",
       "rocket",
+      "rollednews",
       "rollerskate",
       "rooster",
       "rope",
@@ -633,6 +639,7 @@ describe("illustrated token art", () => {
       "socks",
       "softball",
       "sowbug",
+      "spade",
       "spaghetti",
       "sparkler",
       "speaker",
@@ -660,6 +667,7 @@ describe("illustrated token art", () => {
       "sunflower",
       "sunhat",
       "sushi",
+      "suspension",
       "suv",
       "sweetpotato",
       "swimsuit",
@@ -687,6 +695,7 @@ describe("illustrated token art", () => {
       "thread",
       "three",
       "ticket",
+      "tickets",
       "tiger",
       "timerclock",
       "toilet",
@@ -706,6 +715,7 @@ describe("illustrated token art", () => {
       "trolleybus",
       "trombone",
       "trophy",
+      "tropical",
       "truck",
       "trumpet",
       "tulip",
@@ -1356,7 +1366,17 @@ describe("illustrated token art", () => {
     expect(tokenIdForEmoji("🥃")).toBe("tumbler");
     expect(tokenIdForEmoji("🃏")).toBe("joker");
     expect(tokenIdForEmoji("🎗️")).toBe("reminder");
-    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(692);
+    expect(tokenIdForEmoji("🍹")).toBe("tropical");
+    expect(tokenIdForEmoji("♠️")).toBe("spade");
+    expect(tokenIdForEmoji("♥️")).toBe("heartsuit");
+    expect(tokenIdForEmoji("🗞️")).toBe("rollednews");
+    expect(tokenIdForEmoji("📪")).toBe("mailboxlow");
+    expect(tokenIdForEmoji("🔎")).toBe("magright");
+    expect(tokenIdForEmoji("🏏")).toBe("cricketbat");
+    expect(tokenIdForEmoji("🎟️")).toBe("tickets");
+    expect(tokenIdForEmoji("🏁")).toBe("checkflag");
+    expect(tokenIdForEmoji("🚟")).toBe("suspension");
+    expect(Object.keys(TOKEN_ID_FOR_EMOJI).sort()).toHaveLength(702);
     const phonics = fs.readFileSync(path.join(root, "src/components/ToddlerPhonicsBoard.tsx"), "utf8");
     const counting = fs.readFileSync(path.join(root, "src/components/ToddlerCountingBoard.tsx"), "utf8");
     expect(phonics).toContain("TokenGlyph");

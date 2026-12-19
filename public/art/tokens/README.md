@@ -158,6 +158,8 @@ Batch 74 festival, ride, and play toys: `fireworks`, `bikini`, `bone`, `dolls`, 
 
 Batch 75 festival, clothes, and ride toys: `kadomatsu`, `moonview`, `firecracker`, `briefs`, `runningshirt`, `windowpane`, `mountainrail`, `tumbler`, `joker`, `reminder`.
 
+Batch 76 play, mail, and ride toys: `tropical`, `spade`, `heartsuit`, `rollednews`, `mailboxlow`, `magright`, `cricketbat`, `tickets`, `checkflag`, `suspension`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,
