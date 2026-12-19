@@ -156,6 +156,8 @@ Batch 73 snack, home, and ride toys: `cutmeat`, `meatbone`, `takeout`, `juice`, 
 
 Batch 74 festival, ride, and play toys: `fireworks`, `bikini`, `bone`, `dolls`, `tanabata`, `golf`, `shinkansen`, `passenger`, `mailboxopen`, `tramcar`.
 
+Batch 75 festival, clothes, and ride toys: `kadomatsu`, `moonview`, `firecracker`, `briefs`, `runningshirt`, `windowpane`, `mountainrail`, `tumbler`, `joker`, `reminder`.
+
 ## Look
 
 Chunky 3D preschool toys: rounded volumes, friendly faces, soft lighting,

@@ -738,6 +738,16 @@ export const TOKEN_ART: Record<string, TokenArtEntry> = {
   passenger: { src: "/art/tokens/passenger.webp", alt: "Passenger train" },
   mailboxopen: { src: "/art/tokens/mailboxopen.webp", alt: "Open mailbox" },
   tramcar: { src: "/art/tokens/tramcar.webp", alt: "Tram car" },
+  kadomatsu: { src: "/art/tokens/kadomatsu.webp", alt: "Kadomatsu" },
+  moonview: { src: "/art/tokens/moonview.webp", alt: "Moon-viewing dango" },
+  firecracker: { src: "/art/tokens/firecracker.webp", alt: "Firecracker" },
+  briefs: { src: "/art/tokens/briefs.webp", alt: "Briefs" },
+  runningshirt: { src: "/art/tokens/runningshirt.webp", alt: "Running shirt" },
+  windowpane: { src: "/art/tokens/windowpane.webp", alt: "Window" },
+  mountainrail: { src: "/art/tokens/mountainrail.webp", alt: "Mountain railway" },
+  tumbler: { src: "/art/tokens/tumbler.webp", alt: "Tumbler" },
+  joker: { src: "/art/tokens/joker.webp", alt: "Joker card" },
+  reminder: { src: "/art/tokens/reminder.webp", alt: "Reminder ribbon" },
 };
 
 /** Phonics/Counting boards key objects by emoji; map those glyphs to token ids. */
@@ -1424,6 +1434,16 @@ export const TOKEN_ID_FOR_EMOJI: Record<string, string> = {
   "🚆": "passenger",
   "📬": "mailboxopen",
   "🚋": "tramcar",
+  "🎍": "kadomatsu",
+  "🎑": "moonview",
+  "🧨": "firecracker",
+  "🩲": "briefs",
+  "🎽": "runningshirt",
+  "🪟": "windowpane",
+  "🚞": "mountainrail",
+  "🥃": "tumbler",
+  "🃏": "joker",
+  "🎗️": "reminder",
 };
 
 export function tokenArtFor(id: string): TokenArtEntry | undefined {
